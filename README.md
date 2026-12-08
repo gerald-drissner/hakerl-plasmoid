@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" alt="Hakerl logo" width="96">
+
 # Hakerl
 
 *Hakerl* is Austrian for the little check mark ✔ you put next to something that is done.
