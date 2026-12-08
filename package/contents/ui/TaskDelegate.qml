@@ -65,7 +65,7 @@ Item {
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         onClicked: mouse => {
             if (mouse.button === Qt.RightButton) {
-                contextMenu.popup()
+                row.openContextMenu()
             } else if (!row.editing) {
                 root.expandedHref = row.expanded ? "" : row.model.href
             }
@@ -446,92 +446,110 @@ Item {
         }
     }
 
-    PlasmaComponents3.Menu {
-        id: contextMenu
-        PlasmaComponents3.MenuItem {
-            text: row.model.done ? i18n("Mark as not done") : i18n("Mark as done")
-            icon.name: row.model.done ? "edit-undo" : "checkmark"
-            onTriggered: root.setDone(row.model.href, !row.model.done)
+    // The context menu is built on right click and destroyed when it closes,
+    // so a long list does not keep a full menu with submenus for every row.
+    function openContextMenu() {
+        const menu = contextMenuComponent.createObject(row)
+        if (menu) {
+            menu.popup()
         }
-        PlasmaComponents3.MenuItem {
-            text: i18n("Edit…")
-            icon.name: "document-edit"
-            onTriggered: {
-                root.expandedHref = row.model.href
-                root.editingHref = row.model.href
-            }
-        }
+    }
+
+    Component {
+        id: contextMenuComponent
         PlasmaComponents3.Menu {
-            title: i18n("Due")
+            id: contextMenu
+            // Plasma's own delegate for submenu entries reads parent.width
+            // before the entry has a parent and logs a TypeError each time.
+            delegate: PlasmaComponents3.MenuItem {
+                width: parent ? parent.width : implicitWidth
+            }
+            onClosed: destroy()
             PlasmaComponents3.MenuItem {
-                text: i18n("Today")
-                onTriggered: root.updateTask(row.model.href, { due: root.quickDue("today") })
+                text: row.model.done ? i18n("Mark as not done") : i18n("Mark as done")
+                icon.name: row.model.done ? "edit-undo" : "checkmark"
+                onTriggered: root.setDone(row.model.href, !row.model.done)
             }
             PlasmaComponents3.MenuItem {
-                text: i18n("Tomorrow")
-                onTriggered: root.updateTask(row.model.href, { due: root.quickDue("tomorrow") })
+                text: i18n("Edit…")
+                icon.name: "document-edit"
+                onTriggered: {
+                    root.expandedHref = row.model.href
+                    root.editingHref = row.model.href
+                }
+            }
+            PlasmaComponents3.Menu {
+                title: i18n("Due")
+                PlasmaComponents3.MenuItem {
+                    text: i18n("Today")
+                    onTriggered: root.updateTask(row.model.href, { due: root.quickDue("today") })
+                }
+                PlasmaComponents3.MenuItem {
+                    text: i18n("Tomorrow")
+                    onTriggered: root.updateTask(row.model.href, { due: root.quickDue("tomorrow") })
+                }
+                PlasmaComponents3.MenuItem {
+                    text: i18n("This weekend")
+                    onTriggered: root.updateTask(row.model.href, { due: root.quickDue("weekend") })
+                }
+                PlasmaComponents3.MenuItem {
+                    text: i18n("Next week")
+                    onTriggered: root.updateTask(row.model.href, { due: root.quickDue("nextweek") })
+                }
+                PlasmaComponents3.MenuSeparator {}
+                PlasmaComponents3.MenuItem {
+                    text: i18n("No date")
+                    enabled: row.model.hasDue
+                    onTriggered: root.updateTask(row.model.href, { due: null })
+                }
+            }
+            PlasmaComponents3.Menu {
+                id: statusMenu
+                title: i18n("Status")
+                Instantiator {
+                    model: ["", "NEEDS-ACTION", "IN-PROCESS", "COMPLETED", "CANCELLED"]
+                    delegate: PlasmaComponents3.MenuItem {
+                        required property string modelData
+                        text: root.statusLabel(modelData)
+                        checkable: true
+                        checked: row.model.status === modelData
+                        onTriggered: root.setStatus(row.model.href, modelData)
+                    }
+                    onObjectAdded: (index, object) => statusMenu.insertItem(index, object)
+                    onObjectRemoved: (index, object) => statusMenu.removeItem(object)
+                }
+            }
+            PlasmaComponents3.Menu {
+                title: i18n("Priority")
+                PlasmaComponents3.MenuItem {
+                    text: i18n("High")
+                    onTriggered: root.updateTask(row.model.href, { priority: 1 })
+                }
+                PlasmaComponents3.MenuItem {
+                    text: i18n("Medium")
+                    onTriggered: root.updateTask(row.model.href, { priority: 5 })
+                }
+                PlasmaComponents3.MenuItem {
+                    text: i18n("Low")
+                    onTriggered: root.updateTask(row.model.href, { priority: 9 })
+                }
+                PlasmaComponents3.MenuItem {
+                    text: i18n("None")
+                    onTriggered: root.updateTask(row.model.href, { priority: 0 })
+                }
             }
             PlasmaComponents3.MenuItem {
-                text: i18n("This weekend")
-                onTriggered: root.updateTask(row.model.href, { due: root.quickDue("weekend") })
-            }
-            PlasmaComponents3.MenuItem {
-                text: i18n("Next week")
-                onTriggered: root.updateTask(row.model.href, { due: root.quickDue("nextweek") })
+                text: i18n("Add subtask…")
+                icon.name: "list-add"
+                visible: row.model.uid !== ""
+                onTriggered: root.expandedHref = row.model.href
             }
             PlasmaComponents3.MenuSeparator {}
             PlasmaComponents3.MenuItem {
-                text: i18n("No date")
-                enabled: row.model.hasDue
-                onTriggered: root.updateTask(row.model.href, { due: null })
+                text: i18n("Delete…")
+                icon.name: "edit-delete"
+                onTriggered: row.askDelete()
             }
-        }
-        PlasmaComponents3.Menu {
-            id: statusMenu
-            title: i18n("Status")
-            Instantiator {
-                model: ["", "NEEDS-ACTION", "IN-PROCESS", "COMPLETED", "CANCELLED"]
-                delegate: PlasmaComponents3.MenuItem {
-                    required property string modelData
-                    text: root.statusLabel(modelData)
-                    checkable: true
-                    checked: row.model.status === modelData
-                    onTriggered: root.setStatus(row.model.href, modelData)
-                }
-                onObjectAdded: (index, object) => statusMenu.insertItem(index, object)
-                onObjectRemoved: (index, object) => statusMenu.removeItem(object)
-            }
-        }
-        PlasmaComponents3.Menu {
-            title: i18n("Priority")
-            PlasmaComponents3.MenuItem {
-                text: i18n("High")
-                onTriggered: root.updateTask(row.model.href, { priority: 1 })
-            }
-            PlasmaComponents3.MenuItem {
-                text: i18n("Medium")
-                onTriggered: root.updateTask(row.model.href, { priority: 5 })
-            }
-            PlasmaComponents3.MenuItem {
-                text: i18n("Low")
-                onTriggered: root.updateTask(row.model.href, { priority: 9 })
-            }
-            PlasmaComponents3.MenuItem {
-                text: i18n("None")
-                onTriggered: root.updateTask(row.model.href, { priority: 0 })
-            }
-        }
-        PlasmaComponents3.MenuItem {
-            text: i18n("Add subtask…")
-            icon.name: "list-add"
-            visible: row.model.uid !== ""
-            onTriggered: root.expandedHref = row.model.href
-        }
-        PlasmaComponents3.MenuSeparator {}
-        PlasmaComponents3.MenuItem {
-            text: i18n("Delete…")
-            icon.name: "edit-delete"
-            onTriggered: row.askDelete()
         }
     }
 }

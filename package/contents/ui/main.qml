@@ -566,8 +566,8 @@ PlasmoidItem {
         }
     }
 
-    onExpandedChanged: {
-        if (expanded && cfg.refreshOnOpen && configured && !loading
+    onExpandedChanged: () => {
+        if (root.expanded && cfg.refreshOnOpen && configured && !loading
                 && Date.now() / 1000 - fetchedAt > 60) {
             reload()
         }

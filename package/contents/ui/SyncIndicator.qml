@@ -20,10 +20,11 @@ Item {
     implicitWidth: Kirigami.Units.iconSizes.small
     implicitHeight: implicitWidth
 
-    readonly property color dotColor: syncState === "error" ? Kirigami.Theme.negativeTextColor
-                                    : syncState === "stale" ? Kirigami.Theme.neutralTextColor
+    // Same colours as the labels in the list, own colours included.
+    readonly property color dotColor: syncState === "error" ? root.toneColor("overdue", Kirigami.Theme)
+                                    : syncState === "stale" ? root.toneColor("today", Kirigami.Theme)
                                     : syncState === "busy" ? Kirigami.Theme.highlightColor
-                                    : Kirigami.Theme.positiveTextColor
+                                    : root.toneColor("progress", Kirigami.Theme)
 
     Canvas {
         id: ring

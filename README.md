@@ -8,6 +8,13 @@ Works with any standards compliant CalDAV server: Baïkal, Radicale, Nextcloud, 
 
 *Deutsch weiter unten.*
 
+<p>
+  <img src="docs/screenshots/list.png" alt="Task list grouped by due date, with status and list colours" width="420">
+  <img src="docs/screenshots/edit.png" alt="A task opened for editing: title, notes, due date, status and priority" width="420">
+</p>
+
+<img src="docs/screenshots/help.png" alt="The help page in the widget settings" width="720">
+
 ## Features
 
 - **Panel and desktop.** In the panel an icon with a number (overdue and due today, or all open tasks). On the desktop the full list.
@@ -75,6 +82,7 @@ Cache: `~/.cache/caldav-tasks/` (task data for the offline view, readable only b
 ```bash
 python3 tests/run_tests.py          # integration tests against a CalDAV server, see the file header
 bash tools/build.sh                 # translations + dist/hakerl-<version>.plasmoid
+python3 tools/gen_cfg_props.py      # after a change to main.xml: updates the cfg_ declarations of the config pages
 python3 tools/demo_data.py --url URL --user NAME create   # demo lists "Work" and "Home" for screenshots
 python3 tools/demo_data.py --url URL --user NAME remove   # removes exactly these two lists
 ```

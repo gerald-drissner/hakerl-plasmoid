@@ -3,6 +3,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
+python3 tools/gen_cfg_props.py --check >/dev/null || { python3 tools/gen_cfg_props.py --check; exit 1; }
 python3 tools/build_po.py
 VERSION="$(python3 -c 'import json;print(json.load(open("package/metadata.json"))["KPlugin"]["Version"])')"
 grep -q "^VERSION = \"$VERSION\"" package/contents/code/caldav_tasks.py || { echo "Version mismatch with caldav_tasks.py"; exit 1; }

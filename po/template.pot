@@ -35,12 +35,12 @@ msgid "No writable list"
 msgstr ""
 
 #: contents/ui/AddBar.qml:69 contents/ui/AddBar.qml:72
-#: contents/ui/config/ConfigDisplay.qml:74
+#: contents/ui/config/ConfigDisplay.qml:75
 msgid "Due date"
 msgstr ""
 
 #: contents/ui/AddBar.qml:82 contents/ui/AddBar.qml:85
-#: contents/ui/TaskDelegate.qml:506 contents/ui/config/ConfigDisplay.qml:75
+#: contents/ui/TaskDelegate.qml:523 contents/ui/config/ConfigDisplay.qml:76
 msgid "Priority"
 msgstr ""
 
@@ -49,7 +49,7 @@ msgid "List: %1"
 msgstr ""
 
 #: contents/ui/AddBar.qml:94 contents/ui/AddBar.qml:97
-#: contents/ui/config/ConfigDisplay.qml:89
+#: contents/ui/config/ConfigDisplay.qml:90
 msgid "List"
 msgstr ""
 
@@ -57,25 +57,25 @@ msgstr ""
 msgid "Add task"
 msgstr ""
 
-#: contents/ui/AddBar.qml:124 contents/ui/TaskDelegate.qml:467
-#: contents/ui/config/ConfigBehavior.qml:31
-#: contents/ui/config/ConfigDisplay.qml:236
-#: contents/ui/config/ConfigDisplay.qml:238 contents/ui/main.qml:388
+#: contents/ui/AddBar.qml:124 contents/ui/TaskDelegate.qml:484
+#: contents/ui/config/ConfigBehavior.qml:32
+#: contents/ui/config/ConfigDisplay.qml:237
+#: contents/ui/config/ConfigDisplay.qml:239 contents/ui/main.qml:388
 #: contents/ui/main.qml:412
 msgid "Today"
 msgstr ""
 
-#: contents/ui/AddBar.qml:129 contents/ui/TaskDelegate.qml:471
-#: contents/ui/config/ConfigBehavior.qml:32 contents/ui/main.qml:390
+#: contents/ui/AddBar.qml:129 contents/ui/TaskDelegate.qml:488
+#: contents/ui/config/ConfigBehavior.qml:33 contents/ui/main.qml:390
 #: contents/ui/main.qml:413
 msgid "Tomorrow"
 msgstr ""
 
-#: contents/ui/AddBar.qml:133 contents/ui/TaskDelegate.qml:475
+#: contents/ui/AddBar.qml:133 contents/ui/TaskDelegate.qml:492
 msgid "This weekend"
 msgstr ""
 
-#: contents/ui/AddBar.qml:137 contents/ui/TaskDelegate.qml:479
+#: contents/ui/AddBar.qml:137 contents/ui/TaskDelegate.qml:496
 msgid "Next week"
 msgstr ""
 
@@ -85,27 +85,27 @@ msgstr ""
 
 #: contents/ui/AddBar.qml:147 contents/ui/DatePicker.qml:168
 #: contents/ui/TaskDelegate.qml:376 contents/ui/TaskDelegate.qml:383
-#: contents/ui/TaskDelegate.qml:386 contents/ui/TaskDelegate.qml:484
-#: contents/ui/config/ConfigBehavior.qml:30
+#: contents/ui/TaskDelegate.qml:386 contents/ui/TaskDelegate.qml:501
+#: contents/ui/config/ConfigBehavior.qml:31
 msgid "No date"
 msgstr ""
 
 #: contents/ui/AddBar.qml:157 contents/ui/TaskDelegate.qml:413
-#: contents/ui/TaskDelegate.qml:508
+#: contents/ui/TaskDelegate.qml:525
 msgid "High"
 msgstr ""
 
 #: contents/ui/AddBar.qml:163 contents/ui/TaskDelegate.qml:413
-#: contents/ui/TaskDelegate.qml:512
+#: contents/ui/TaskDelegate.qml:529
 msgid "Medium"
 msgstr ""
 
 #: contents/ui/AddBar.qml:169 contents/ui/TaskDelegate.qml:413
-#: contents/ui/TaskDelegate.qml:516
+#: contents/ui/TaskDelegate.qml:533
 msgid "Low"
 msgstr ""
 
-#: contents/ui/AddBar.qml:175 contents/ui/TaskDelegate.qml:520
+#: contents/ui/AddBar.qml:175 contents/ui/TaskDelegate.qml:537
 msgid "None"
 msgstr ""
 
@@ -136,7 +136,7 @@ msgid "OK"
 msgstr ""
 
 #: contents/ui/FullRepresentation.qml:43
-#: contents/ui/config/ConfigDisplay.qml:47 contents/ui/main.qml:63
+#: contents/ui/config/ConfigDisplay.qml:48 contents/ui/main.qml:63
 msgid "Tasks"
 msgstr ""
 
@@ -258,7 +258,7 @@ msgstr ""
 msgid "Due:"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:394 contents/ui/config/ConfigDisplay.qml:165
+#: contents/ui/TaskDelegate.qml:394 contents/ui/config/ConfigDisplay.qml:166
 msgid "Status:"
 msgstr ""
 
@@ -274,31 +274,31 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:452
+#: contents/ui/TaskDelegate.qml:469
 msgid "Mark as not done"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:452
+#: contents/ui/TaskDelegate.qml:469
 msgid "Mark as done"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:457
+#: contents/ui/TaskDelegate.qml:474
 msgid "Edit…"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:465
+#: contents/ui/TaskDelegate.qml:482
 msgid "Due"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:491
+#: contents/ui/TaskDelegate.qml:508
 msgid "Status"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:525
+#: contents/ui/TaskDelegate.qml:542
 msgid "Add subtask…"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:532
+#: contents/ui/TaskDelegate.qml:549
 msgid "Delete…"
 msgstr ""
 
@@ -426,333 +426,333 @@ msgstr ""
 msgid "Unknown error (%1)."
 msgstr ""
 
-#: contents/ui/config/ConfigBehavior.qml:26
+#: contents/ui/config/ConfigBehavior.qml:27
 msgid "New tasks are due:"
 msgstr ""
 
-#: contents/ui/config/ConfigBehavior.qml:39
+#: contents/ui/config/ConfigBehavior.qml:40
 msgid "Status of new tasks:"
 msgstr ""
 
-#: contents/ui/config/ConfigBehavior.qml:43 contents/ui/main.qml:462
+#: contents/ui/config/ConfigBehavior.qml:44 contents/ui/main.qml:462
 msgctxt "task status"
 msgid "No status"
 msgstr ""
 
-#: contents/ui/config/ConfigBehavior.qml:44 contents/ui/main.qml:461
+#: contents/ui/config/ConfigBehavior.qml:45 contents/ui/main.qml:461
 msgctxt "task status"
 msgid "Needs action"
 msgstr ""
 
-#: contents/ui/config/ConfigBehavior.qml:54
+#: contents/ui/config/ConfigBehavior.qml:55
 msgid "Also used when you uncheck a completed task."
 msgstr ""
 
-#: contents/ui/config/ConfigBehavior.qml:59
+#: contents/ui/config/ConfigBehavior.qml:60
 msgid "Recurring tasks:"
 msgstr ""
 
-#: contents/ui/config/ConfigBehavior.qml:60
+#: contents/ui/config/ConfigBehavior.qml:61
 msgid "Checking off moves them to the next date"
 msgstr ""
 
-#: contents/ui/config/ConfigBehavior.qml:67
+#: contents/ui/config/ConfigBehavior.qml:68
 msgid ""
 "Works for daily, weekly, monthly and yearly rules with an interval. Other "
 "rules are simply completed."
 msgstr ""
 
-#: contents/ui/config/ConfigBehavior.qml:72
+#: contents/ui/config/ConfigBehavior.qml:73
 msgid "Keep checked tasks visible for:"
 msgstr ""
 
-#: contents/ui/config/ConfigBehavior.qml:75
+#: contents/ui/config/ConfigBehavior.qml:76
 msgid "%1 second"
 msgid_plural "%1 seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: contents/ui/config/ConfigBehavior.qml:83
+#: contents/ui/config/ConfigBehavior.qml:84
 msgid "Time to undo a click by mistake before the list is refreshed."
 msgstr ""
 
-#: contents/ui/config/ConfigBehavior.qml:88
+#: contents/ui/config/ConfigBehavior.qml:89
 msgid "Deleting:"
 msgstr ""
 
-#: contents/ui/config/ConfigBehavior.qml:89
+#: contents/ui/config/ConfigBehavior.qml:90
 msgid "Ask before deleting a task"
 msgstr ""
 
-#: contents/ui/config/ConfigBehavior.qml:94
+#: contents/ui/config/ConfigBehavior.qml:95
 msgid "Refresh:"
 msgstr ""
 
-#: contents/ui/config/ConfigBehavior.qml:95
+#: contents/ui/config/ConfigBehavior.qml:96
 msgid "When the popup opens"
 msgstr ""
 
-#: contents/ui/config/ConfigBehavior.qml:100
+#: contents/ui/config/ConfigBehavior.qml:101
 msgid "Notifications"
 msgstr ""
 
-#: contents/ui/config/ConfigBehavior.qml:105
+#: contents/ui/config/ConfigBehavior.qml:106
 msgid "When a task with a time becomes due"
 msgstr ""
 
-#: contents/ui/config/ConfigBehavior.qml:110
+#: contents/ui/config/ConfigBehavior.qml:111
 msgid "Daily overview from"
 msgstr ""
 
-#: contents/ui/config/ConfigBehavior.qml:126
+#: contents/ui/config/ConfigBehavior.qml:127
 msgid ""
 "The overview appears once a day, at the first refresh after this hour, if "
 "something is due or overdue."
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:46
+#: contents/ui/config/ConfigDisplay.qml:47
 msgid "Title:"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:52
-#: contents/ui/config/ConfigDisplay.qml:148
-#: contents/ui/config/ConfigServer.qml:260
+#: contents/ui/config/ConfigDisplay.qml:53
+#: contents/ui/config/ConfigDisplay.qml:149
+#: contents/ui/config/ConfigServer.qml:261
 msgid "Show:"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:53
+#: contents/ui/config/ConfigDisplay.qml:54
 msgid "Header with title and buttons"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:57
+#: contents/ui/config/ConfigDisplay.qml:58
 msgid "Field for new tasks"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:61
+#: contents/ui/config/ConfigDisplay.qml:62
 msgid "Time of the last sync"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:66
+#: contents/ui/config/ConfigDisplay.qml:67
 msgid "Order and filter"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:70
+#: contents/ui/config/ConfigDisplay.qml:71
 msgid "Sort by:"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:76
+#: contents/ui/config/ConfigDisplay.qml:77
 msgid "Title"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:77
+#: contents/ui/config/ConfigDisplay.qml:78
 msgid "Newest first"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:84
+#: contents/ui/config/ConfigDisplay.qml:85
 msgid "Group by:"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:88
+#: contents/ui/config/ConfigDisplay.qml:89
 msgid "Due (overdue, today, tomorrow …)"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:90
+#: contents/ui/config/ConfigDisplay.qml:91
 msgid "No groups"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:97
+#: contents/ui/config/ConfigDisplay.qml:98
 msgid "Completed tasks:"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:101
-#: contents/ui/config/ConfigDisplay.qml:135
+#: contents/ui/config/ConfigDisplay.qml:102
+#: contents/ui/config/ConfigDisplay.qml:136
 msgid "Hide"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:102
+#: contents/ui/config/ConfigDisplay.qml:103
 msgid "Show those completed today"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:103
+#: contents/ui/config/ConfigDisplay.qml:104
 msgid "Show those of the last 7 days"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:104
+#: contents/ui/config/ConfigDisplay.qml:105
 msgid "Show all"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:112
+#: contents/ui/config/ConfigDisplay.qml:113
 msgid "Only due within:"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:115
+#: contents/ui/config/ConfigDisplay.qml:116
 msgid "no limit"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:115
+#: contents/ui/config/ConfigDisplay.qml:116
 msgid "%1 day"
 msgid_plural "%1 days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: contents/ui/config/ConfigDisplay.qml:121
+#: contents/ui/config/ConfigDisplay.qml:122
 msgid "Show tasks without a due date"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:125
+#: contents/ui/config/ConfigDisplay.qml:126
 msgid "Hide tasks that start later"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:129
+#: contents/ui/config/ConfigDisplay.qml:130
 msgid "Subtasks:"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:133
+#: contents/ui/config/ConfigDisplay.qml:134
 msgid "Indented below their parent"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:134
+#: contents/ui/config/ConfigDisplay.qml:135
 msgid "As normal tasks"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:143
+#: contents/ui/config/ConfigDisplay.qml:144
 msgid "Each task"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:149
+#: contents/ui/config/ConfigDisplay.qml:150
 msgid "List name (with several lists)"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:153
+#: contents/ui/config/ConfigDisplay.qml:154
 msgid "Priority mark"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:157
+#: contents/ui/config/ConfigDisplay.qml:158
 msgid "First line of the notes"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:161
+#: contents/ui/config/ConfigDisplay.qml:162
 msgid "Categories"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:169
+#: contents/ui/config/ConfigDisplay.qml:170
 msgid "Only “In progress” and “Cancelled”"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:170
+#: contents/ui/config/ConfigDisplay.qml:171
 msgid "Always"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:171
+#: contents/ui/config/ConfigDisplay.qml:172
 msgid "Never"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:179
+#: contents/ui/config/ConfigDisplay.qml:180
 msgid "Dates:"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:180
+#: contents/ui/config/ConfigDisplay.qml:181
 msgid "Relative (today, tomorrow, 2 days overdue)"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:183
+#: contents/ui/config/ConfigDisplay.qml:184
 msgid "Date format:"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:186
+#: contents/ui/config/ConfigDisplay.qml:187
 msgid "automatic"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:190
+#: contents/ui/config/ConfigDisplay.qml:191
 msgid "Example: %1"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:192 contents/ui/main.qml:376
+#: contents/ui/config/ConfigDisplay.qml:193 contents/ui/main.qml:376
 msgctxt "date format of this year, Qt syntax"
 msgid "ddd d MMM"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:201
+#: contents/ui/config/ConfigDisplay.qml:202
 msgid "Qt date format, for example dd.MM.yyyy or ddd, d. MMMM"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:206
+#: contents/ui/config/ConfigDisplay.qml:207
 msgid "Highlight:"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:207
+#: contents/ui/config/ConfigDisplay.qml:208
 msgid "Overdue tasks in red"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:211
+#: contents/ui/config/ConfigDisplay.qml:212
 msgid "Tasks due today in orange"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:216
+#: contents/ui/config/ConfigDisplay.qml:217
 msgid "Colours:"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:220
+#: contents/ui/config/ConfigDisplay.qml:221
 msgid "From the colour scheme (recommended)"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:221
+#: contents/ui/config/ConfigDisplay.qml:222
 msgid "Own colours"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:231
-#: contents/ui/config/ConfigDisplay.qml:233 contents/ui/main.qml:411
+#: contents/ui/config/ConfigDisplay.qml:232
+#: contents/ui/config/ConfigDisplay.qml:234 contents/ui/main.qml:411
 msgid "Overdue"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:241
-#: contents/ui/config/ConfigDisplay.qml:243 contents/ui/main.qml:458
+#: contents/ui/config/ConfigDisplay.qml:242
+#: contents/ui/config/ConfigDisplay.qml:244 contents/ui/main.qml:458
 msgctxt "task status"
 msgid "In progress"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:247
+#: contents/ui/config/ConfigDisplay.qml:248
 msgid "Background tint:"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:251
+#: contents/ui/config/ConfigDisplay.qml:252
 msgid "none, coloured text only"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:259
+#: contents/ui/config/ConfigDisplay.qml:260
 msgid ""
 "Colours from the colour scheme follow light and dark themes by themselves. "
 "On light backgrounds the text in the coloured labels is darkened for better "
 "contrast."
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:264
+#: contents/ui/config/ConfigDisplay.qml:265
 msgid "Layout:"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:265
+#: contents/ui/config/ConfigDisplay.qml:266
 msgid "Compact rows"
 msgstr ""
 
-#: contents/ui/config/ConfigDisplay.qml:269
+#: contents/ui/config/ConfigDisplay.qml:270
 msgid "Text size:"
 msgstr ""
 
-#: contents/ui/config/ConfigHelp.qml:60
+#: contents/ui/config/ConfigHelp.qml:61
 msgid "Version %1 · your CalDAV tasks in the panel and on the desktop"
 msgstr ""
 
-#: contents/ui/config/ConfigHelp.qml:70
+#: contents/ui/config/ConfigHelp.qml:71
 msgid ""
 "“Hakerl” is Austrian for the little check mark ✔ you put next to something "
 "that is done."
 msgstr ""
 
-#: contents/ui/config/ConfigHelp.qml:75
+#: contents/ui/config/ConfigHelp.qml:76
 msgid "Getting started"
 msgstr ""
 
-#: contents/ui/config/ConfigHelp.qml:76
+#: contents/ui/config/ConfigHelp.qml:77
 msgid ""
 "<ol><li>Open <b>Server</b> and enter the address of your CalDAV server and "
 "your user name.</li><li>Click <b>Store in KWallet…</b> and type your "
@@ -761,11 +761,11 @@ msgid ""
 "both.</li></ol>"
 msgstr ""
 
-#: contents/ui/config/ConfigHelp.qml:80
+#: contents/ui/config/ConfigHelp.qml:81
 msgid "Server addresses"
 msgstr ""
 
-#: contents/ui/config/ConfigHelp.qml:81
+#: contents/ui/config/ConfigHelp.qml:82
 msgid ""
 "The host name is often enough. If no lists are found, enter the full "
 "address:<ul><li><b>Baïkal:</b> "
@@ -776,11 +776,11 @@ msgid ""
 "offers one."
 msgstr ""
 
-#: contents/ui/config/ConfigHelp.qml:85
+#: contents/ui/config/ConfigHelp.qml:86
 msgid "The same tasks on your other devices"
 msgstr ""
 
-#: contents/ui/config/ConfigHelp.qml:86
+#: contents/ui/config/ConfigHelp.qml:87
 msgid ""
 "Everything stays on your CalDAV server, so every app that speaks CalDAV sees"
 " the same tasks:<ul><li><b>Android:</b> DAVx⁵ syncs the lists, jtx Board or "
@@ -794,11 +794,11 @@ msgid ""
 "tasks only."
 msgstr ""
 
-#: contents/ui/config/ConfigHelp.qml:90
+#: contents/ui/config/ConfigHelp.qml:91
 msgid "What you need"
 msgstr ""
 
-#: contents/ui/config/ConfigHelp.qml:91
+#: contents/ui/config/ConfigHelp.qml:92
 msgid ""
 "Plasma 6, <b>python3</b> and <b>kdialog</b> (to enter the password). "
 "Recommended: <b>python3-dbus</b>. The <b>Server</b> page checks this for you"
@@ -806,11 +806,11 @@ msgid ""
 " apt install python3 kdialog python3-dbus</tt>"
 msgstr ""
 
-#: contents/ui/config/ConfigHelp.qml:95
+#: contents/ui/config/ConfigHelp.qml:96
 msgid "Tips"
 msgstr ""
 
-#: contents/ui/config/ConfigHelp.qml:96
+#: contents/ui/config/ConfigHelp.qml:97
 msgid ""
 "<ul><li>Click a task to see the details and to edit it.</li><li>Right click "
 "a task: status, due date, priority, subtask, delete.</li><li>Middle click on"
@@ -820,235 +820,235 @@ msgid ""
 "tasks move to their next date when you check them off.</li></ul>"
 msgstr ""
 
-#: contents/ui/config/ConfigHelp.qml:100
+#: contents/ui/config/ConfigHelp.qml:101
 msgid "Privacy"
 msgstr ""
 
-#: contents/ui/config/ConfigHelp.qml:101
+#: contents/ui/config/ConfigHelp.qml:102
 msgid ""
 "Your tasks travel only between this computer and your server. The password "
 "stays in KWallet. For the offline view a copy of the last list is kept in "
 "<tt>~/.cache/caldav-tasks/</tt>, readable only by you."
 msgstr ""
 
-#: contents/ui/config/ConfigHelp.qml:105
+#: contents/ui/config/ConfigHelp.qml:106
 msgid "License"
 msgstr ""
 
-#: contents/ui/config/ConfigHelp.qml:106
+#: contents/ui/config/ConfigHelp.qml:107
 msgid ""
 "Free software under the GPL 3.0 or later. Source code, bug reports and "
 "translations: <a href=\"%1\">%1</a>"
 msgstr ""
 
-#: contents/ui/config/ConfigHelp.qml:107
+#: contents/ui/config/ConfigHelp.qml:108
 msgid "Free software under the GPL 3.0 or later."
 msgstr ""
 
-#: contents/ui/config/ConfigPanel.qml:31
+#: contents/ui/config/ConfigPanel.qml:32
 msgid "Icon:"
 msgstr ""
 
-#: contents/ui/config/ConfigPanel.qml:37
+#: contents/ui/config/ConfigPanel.qml:38
 msgid "Choose icon"
 msgstr ""
 
-#: contents/ui/config/ConfigPanel.qml:46
+#: contents/ui/config/ConfigPanel.qml:47
 msgid "Default"
 msgstr ""
 
-#: contents/ui/config/ConfigPanel.qml:54
+#: contents/ui/config/ConfigPanel.qml:55
 msgid "Number on the icon:"
 msgstr ""
 
-#: contents/ui/config/ConfigPanel.qml:58
+#: contents/ui/config/ConfigPanel.qml:59
 msgid "Overdue and due today"
 msgstr ""
 
-#: contents/ui/config/ConfigPanel.qml:59
+#: contents/ui/config/ConfigPanel.qml:60
 msgid "Overdue only"
 msgstr ""
 
-#: contents/ui/config/ConfigPanel.qml:60
+#: contents/ui/config/ConfigPanel.qml:61
 msgid "All open tasks"
 msgstr ""
 
-#: contents/ui/config/ConfigPanel.qml:61
+#: contents/ui/config/ConfigPanel.qml:62
 msgid "No number"
 msgstr ""
 
-#: contents/ui/config/ConfigPanel.qml:69
+#: contents/ui/config/ConfigPanel.qml:70
 msgid "Hide the number when it is zero"
 msgstr ""
 
-#: contents/ui/config/ConfigPanel.qml:75
+#: contents/ui/config/ConfigPanel.qml:76
 msgid "Tooltip:"
 msgstr ""
 
-#: contents/ui/config/ConfigPanel.qml:76
+#: contents/ui/config/ConfigPanel.qml:77
 msgid "List overdue and today's tasks"
 msgstr ""
 
-#: contents/ui/config/ConfigPanel.qml:84
+#: contents/ui/config/ConfigPanel.qml:85
 msgid ""
 "The number turns red as soon as a task is overdue. A middle click on the "
 "icon refreshes the list."
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:69
+#: contents/ui/config/ConfigServer.qml:70
 msgid "Connecting…"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:75
+#: contents/ui/config/ConfigServer.qml:76
 msgid "Connected, but this account has no task lists."
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:78
+#: contents/ui/config/ConfigServer.qml:79
 msgid "Connected. %1 task list found."
 msgid_plural "Connected. %1 task lists found."
 msgstr[0] ""
 msgstr[1] ""
 
-#: contents/ui/config/ConfigServer.qml:92
+#: contents/ui/config/ConfigServer.qml:93
 msgid "Enter the password in the dialog that just opened."
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:93
+#: contents/ui/config/ConfigServer.qml:94
 msgid "Password for %1"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:96
+#: contents/ui/config/ConfigServer.qml:97
 msgid "Password stored in KWallet."
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:112
+#: contents/ui/config/ConfigServer.qml:113
 msgid "Kubuntu, Debian, Ubuntu: %1"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:113
+#: contents/ui/config/ConfigServer.qml:114
 msgid "Fedora: %1"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:114
+#: contents/ui/config/ConfigServer.qml:115
 msgid "Arch, Manjaro: %1"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:115
+#: contents/ui/config/ConfigServer.qml:116
 msgid "openSUSE: %1"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:139
+#: contents/ui/config/ConfigServer.qml:140
 msgid ""
 "Python 3 is missing. Install the package python3 and open the settings "
 "again."
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:144
+#: contents/ui/config/ConfigServer.qml:145
 msgid "<b>kdialog</b> is missing. It is needed to enter the password."
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:147
+#: contents/ui/config/ConfigServer.qml:148
 msgid ""
 "No password store found. Hakerl needs KWallet (or a Secret Service such as "
 "GNOME Keyring with secret-tool)."
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:150
+#: contents/ui/config/ConfigServer.qml:151
 msgid ""
 "Recommended: <b>python3-dbus</b>, so the password goes to KWallet without a "
 "detour."
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:156
+#: contents/ui/config/ConfigServer.qml:157
 msgid "Check again"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:165
+#: contents/ui/config/ConfigServer.qml:166
 msgid "✓ Everything this widget needs is installed."
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:172
+#: contents/ui/config/ConfigServer.qml:173
 msgid "Server address:"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:175
+#: contents/ui/config/ConfigServer.qml:176
 msgctxt "example url"
 msgid "https://dav.example.com"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:184
+#: contents/ui/config/ConfigServer.qml:185
 msgid ""
 "The address of the server is usually enough. If it is not found, use the "
 "full CalDAV address, for Baïkal for example https://dav.example.com/dav.php/"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:189
+#: contents/ui/config/ConfigServer.qml:190
 msgid "User name:"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:195
+#: contents/ui/config/ConfigServer.qml:196
 msgid "Password:"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:197
+#: contents/ui/config/ConfigServer.qml:198
 msgid "Store in KWallet…"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:209
+#: contents/ui/config/ConfigServer.qml:210
 msgid ""
 "The password is kept in KWallet only, never in the widget settings. Store it"
 " again after you change it on the server."
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:214
+#: contents/ui/config/ConfigServer.qml:215
 msgid "Login method:"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:218
+#: contents/ui/config/ConfigServer.qml:219
 msgid "Automatic"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:219
+#: contents/ui/config/ConfigServer.qml:220
 msgid "Digest"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:220
+#: contents/ui/config/ConfigServer.qml:221
 msgid "Basic"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:228
+#: contents/ui/config/ConfigServer.qml:229
 msgid "Check the server certificate (recommended)"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:233
+#: contents/ui/config/ConfigServer.qml:234
 msgid "Test connection and load lists"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:256
+#: contents/ui/config/ConfigServer.qml:257
 msgid "Task lists"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:265
+#: contents/ui/config/ConfigServer.qml:266
 msgid "Test the connection to see your lists."
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:280
+#: contents/ui/config/ConfigServer.qml:281
 msgid "%1 (read only)"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:290
+#: contents/ui/config/ConfigServer.qml:291
 msgid "New tasks go to:"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:301
+#: contents/ui/config/ConfigServer.qml:302
 msgid "Sync"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:306
+#: contents/ui/config/ConfigServer.qml:307
 msgid "Refresh every:"
 msgstr ""
 
-#: contents/ui/config/ConfigServer.qml:309
+#: contents/ui/config/ConfigServer.qml:310
 msgid "%1 minute"
 msgid_plural "%1 minutes"
 msgstr[0] ""

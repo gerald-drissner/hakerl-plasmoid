@@ -5,7 +5,9 @@ The server needs a user "tester" with password "geheim" and two task lists named
 "Aufgaben" and "Privat" (plus optionally an event-only calendar, which must be ignored).
   TEST_URL   server address (default http://127.0.0.1:8088/dav.php/, a local Baïkal via php -S)
   TEST_AUTH  auto | digest | basic
+  TEST_DB    optional: SQLite file of a throwaway local Baïkal, cleared before the run
 Never run this against a server with real data: it creates and deletes tasks."""
+from pathlib import Path
 import base64, json, os, subprocess, sys, sqlite3
 HELPER = os.path.join(os.path.dirname(__file__), "..", "package", "contents", "code", "caldav_tasks.py")
 URL = os.environ.get("TEST_URL", "http://127.0.0.1:8088/dav.php/")
@@ -24,6 +26,12 @@ def check(name, cond, detail=""):
     global fails
     print(("ok   " if cond else "FAIL ") + name + ("" if cond else f"  -> {detail}"))
     if not cond: fails += 1
+
+# TEST_DB: SQLite file of a throwaway local Baïkal; its tasks are cleared first
+if os.environ.get("TEST_DB"):
+    with sqlite3.connect(os.environ["TEST_DB"]) as db:
+        db.execute("DELETE FROM calendarobjects")
+        db.execute("DELETE FROM calendarchanges")
 
 r = call("lists"); check("lists ok", r["ok"], r)
 names = [l["name"] for l in r.get("lists", [])]
@@ -127,5 +135,9 @@ ENV["CALDAV_TASKS_PASSWORD"] = "geheim"
 r = call("lists", url="http://127.0.0.1:1/"); check("network error code", not r["ok"] and r["error"] in ("network",), r)
 r = call("lists", url=""); check("no_url", r["error"] == "no_url", r)
 r = call("lists", user=""); check("no_user", r["error"] == "no_user", r)
+# static: every config page declares every key Plasma passes to it
+gen = subprocess.run([sys.executable, str(Path(__file__).resolve().parent.parent / "tools/gen_cfg_props.py"), "--check"],
+                     capture_output=True, text=True)
+check("config pages declare all keys", gen.returncode == 0, gen.stdout + gen.stderr)
 print("\nFAILURES:", fails)
 sys.exit(1 if fails else 0)
