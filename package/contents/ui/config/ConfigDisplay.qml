@@ -1,0 +1,277 @@
+// SPDX-FileCopyrightText: 2026 Gerald Drißner
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Controls as QQC2
+import org.kde.kirigami as Kirigami
+import org.kde.kcmutils as KCM
+import org.kde.kquickcontrols as KQuickControls
+
+KCM.SimpleKCM {
+    id: page
+
+    property alias cfg_title: titleField.text
+    property alias cfg_showHeader: headerBox.checked
+    property alias cfg_showAddField: addBox.checked
+    property alias cfg_showFooter: footerBox.checked
+    property string cfg_sortOrder: "due"
+    property string cfg_groupBy: "due"
+    property string cfg_showCompleted: "today"
+    property alias cfg_dueWithinDays: withinSpin.value
+    property alias cfg_showUndated: undatedBox.checked
+    property alias cfg_hideFutureStart: futureBox.checked
+    property string cfg_subtasks: "indent"
+    property alias cfg_showListName: listNameBox.checked
+    property alias cfg_showPriority: priorityBox.checked
+    property alias cfg_showDescription: descBox.checked
+    property alias cfg_showCategories: catBox.checked
+    property string cfg_statusDisplay: "special"
+    property alias cfg_relativeDates: relativeBox.checked
+    property alias cfg_dateFormat: formatField.text
+    property alias cfg_highlightOverdue: overdueBox.checked
+    property alias cfg_highlightToday: todayBox.checked
+    property string cfg_colorMode: "theme"
+    property alias cfg_colorOverdue: overdueColor.color
+    property alias cfg_colorToday: todayColor.color
+    property alias cfg_colorProgress: progressColor.color
+    property alias cfg_tintStrength: tintSpin.value
+    property alias cfg_compactRows: compactBox.checked
+    property alias cfg_fontScale: fontSpin.value
+
+    Kirigami.FormLayout {
+
+        QQC2.TextField {
+            id: titleField
+            Kirigami.FormData.label: i18n("Title:")
+            placeholderText: i18n("Tasks")
+        }
+
+        QQC2.CheckBox {
+            id: headerBox
+            Kirigami.FormData.label: i18n("Show:")
+            text: i18n("Header with title and buttons")
+        }
+        QQC2.CheckBox {
+            id: addBox
+            text: i18n("Field for new tasks")
+        }
+        QQC2.CheckBox {
+            id: footerBox
+            text: i18n("Time of the last sync")
+        }
+
+        Kirigami.Separator {
+            Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("Order and filter")
+        }
+
+        QQC2.ComboBox {
+            Kirigami.FormData.label: i18n("Sort by:")
+            textRole: "text"
+            valueRole: "value"
+            model: [
+                { text: i18n("Due date"), value: "due" },
+                { text: i18n("Priority"), value: "priority" },
+                { text: i18n("Title"), value: "title" },
+                { text: i18n("Newest first"), value: "created" }
+            ]
+            currentIndex: Math.max(0, indexOfValue(page.cfg_sortOrder))
+            onActivated: page.cfg_sortOrder = currentValue
+        }
+
+        QQC2.ComboBox {
+            Kirigami.FormData.label: i18n("Group by:")
+            textRole: "text"
+            valueRole: "value"
+            model: [
+                { text: i18n("Due (overdue, today, tomorrow …)"), value: "due" },
+                { text: i18n("List"), value: "list" },
+                { text: i18n("No groups"), value: "none" }
+            ]
+            currentIndex: Math.max(0, indexOfValue(page.cfg_groupBy))
+            onActivated: page.cfg_groupBy = currentValue
+        }
+
+        QQC2.ComboBox {
+            Kirigami.FormData.label: i18n("Completed tasks:")
+            textRole: "text"
+            valueRole: "value"
+            model: [
+                { text: i18n("Hide"), value: "never" },
+                { text: i18n("Show those completed today"), value: "today" },
+                { text: i18n("Show those of the last 7 days"), value: "week" },
+                { text: i18n("Show all"), value: "always" }
+            ]
+            currentIndex: Math.max(0, indexOfValue(page.cfg_showCompleted))
+            onActivated: page.cfg_showCompleted = currentValue
+        }
+
+        QQC2.SpinBox {
+            id: withinSpin
+            Kirigami.FormData.label: i18n("Only due within:")
+            from: 0
+            to: 365
+            textFromValue: (value, locale) => value === 0 ? i18n("no limit") : i18np("%1 day", "%1 days", value)
+            valueFromText: (text, locale) => parseInt(text) || 0
+        }
+
+        QQC2.CheckBox {
+            id: undatedBox
+            text: i18n("Show tasks without a due date")
+        }
+        QQC2.CheckBox {
+            id: futureBox
+            text: i18n("Hide tasks that start later")
+        }
+
+        QQC2.ComboBox {
+            Kirigami.FormData.label: i18n("Subtasks:")
+            textRole: "text"
+            valueRole: "value"
+            model: [
+                { text: i18n("Indented below their parent"), value: "indent" },
+                { text: i18n("As normal tasks"), value: "flat" },
+                { text: i18n("Hide"), value: "hide" }
+            ]
+            currentIndex: Math.max(0, indexOfValue(page.cfg_subtasks))
+            onActivated: page.cfg_subtasks = currentValue
+        }
+
+        Kirigami.Separator {
+            Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("Each task")
+        }
+
+        QQC2.CheckBox {
+            id: listNameBox
+            Kirigami.FormData.label: i18n("Show:")
+            text: i18n("List name (with several lists)")
+        }
+        QQC2.CheckBox {
+            id: priorityBox
+            text: i18n("Priority mark")
+        }
+        QQC2.CheckBox {
+            id: descBox
+            text: i18n("First line of the notes")
+        }
+        QQC2.CheckBox {
+            id: catBox
+            text: i18n("Categories")
+        }
+
+        QQC2.ComboBox {
+            Kirigami.FormData.label: i18n("Status:")
+            textRole: "text"
+            valueRole: "value"
+            model: [
+                { text: i18n("Only “In progress” and “Cancelled”"), value: "special" },
+                { text: i18n("Always"), value: "always" },
+                { text: i18n("Never"), value: "never" }
+            ]
+            currentIndex: Math.max(0, indexOfValue(page.cfg_statusDisplay))
+            onActivated: page.cfg_statusDisplay = currentValue
+        }
+
+        QQC2.CheckBox {
+            id: relativeBox
+            Kirigami.FormData.label: i18n("Dates:")
+            text: i18n("Relative (today, tomorrow, 2 days overdue)")
+        }
+        RowLayout {
+            Kirigami.FormData.label: i18n("Date format:")
+            QQC2.TextField {
+                id: formatField
+                placeholderText: i18n("automatic")
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 8
+            }
+            QQC2.Label {
+                text: i18n("Example: %1", formatField.text.trim() !== ""
+                           ? Qt.formatDate(new Date(), formatField.text.trim())
+                           : Qt.formatDate(new Date(), i18nc("date format of this year, Qt syntax", "ddd d MMM")))
+                opacity: 0.75
+            }
+        }
+        QQC2.Label {
+            Layout.maximumWidth: Kirigami.Units.gridUnit * 22
+            wrapMode: Text.Wrap
+            font: Kirigami.Theme.smallFont
+            opacity: 0.75
+            text: i18n("Qt date format, for example dd.MM.yyyy or ddd, d. MMMM")
+        }
+
+        QQC2.CheckBox {
+            id: overdueBox
+            Kirigami.FormData.label: i18n("Highlight:")
+            text: i18n("Overdue tasks in red")
+        }
+        QQC2.CheckBox {
+            id: todayBox
+            text: i18n("Tasks due today in orange")
+        }
+
+        QQC2.ComboBox {
+            id: colorModeCombo
+            Kirigami.FormData.label: i18n("Colours:")
+            textRole: "text"
+            valueRole: "value"
+            model: [
+                { text: i18n("From the colour scheme (recommended)"), value: "theme" },
+                { text: i18n("Own colours"), value: "custom" }
+            ]
+            currentIndex: Math.max(0, indexOfValue(page.cfg_colorMode))
+            onActivated: page.cfg_colorMode = currentValue
+        }
+        RowLayout {
+            visible: page.cfg_colorMode === "custom"
+            spacing: Kirigami.Units.largeSpacing
+            KQuickControls.ColorButton {
+                id: overdueColor
+                dialogTitle: i18n("Overdue")
+            }
+            QQC2.Label { text: i18n("Overdue") }
+            KQuickControls.ColorButton {
+                id: todayColor
+                dialogTitle: i18n("Today")
+            }
+            QQC2.Label { text: i18n("Today") }
+            KQuickControls.ColorButton {
+                id: progressColor
+                dialogTitle: i18nc("task status", "In progress")
+            }
+            QQC2.Label { text: i18nc("task status", "In progress") }
+        }
+        QQC2.SpinBox {
+            id: tintSpin
+            Kirigami.FormData.label: i18n("Background tint:")
+            from: 0
+            to: 40
+            stepSize: 2
+            textFromValue: (value, locale) => value === 0 ? i18n("none, coloured text only") : value + " %"
+            valueFromText: (text, locale) => parseInt(text) || 0
+        }
+        QQC2.Label {
+            Layout.maximumWidth: Kirigami.Units.gridUnit * 22
+            wrapMode: Text.Wrap
+            font: Kirigami.Theme.smallFont
+            opacity: 0.75
+            text: i18n("Colours from the colour scheme follow light and dark themes by themselves. On light backgrounds the text in the coloured labels is darkened for better contrast.")
+        }
+
+        QQC2.CheckBox {
+            id: compactBox
+            Kirigami.FormData.label: i18n("Layout:")
+            text: i18n("Compact rows")
+        }
+        QQC2.SpinBox {
+            id: fontSpin
+            Kirigami.FormData.label: i18n("Text size:")
+            from: 70
+            to: 160
+            stepSize: 5
+            textFromValue: (value, locale) => value + " %"
+            valueFromText: (text, locale) => parseInt(text) || 100
+        }
+    }
+}

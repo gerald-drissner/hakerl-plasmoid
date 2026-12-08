@@ -1,0 +1,24 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Gerald Drißner",
+                "Name[de]": "Gerald Drißner"
+            }
+        ],
+        "Category": "Utilities",
+        "Description": "Your CalDAV tasks in the panel and on the desktop: see, check off, add. Works with Baïkal, Radicale, Nextcloud, mailbox.org and other CalDAV servers.",
+        "Description[de]": "Deine CalDAV-Aufgaben im Panel und auf dem Desktop: ansehen, abhaken, neu anlegen. Mit Baïkal, Radicale, Nextcloud, mailbox.org und anderen CalDAV-Servern.",
+        "EnabledByDefault": true,
+        "Icon": "view-calendar-tasks",
+        "Id": "media.drissner.caldavtasks",
+        "License": "GPL-3.0-or-later",
+        "Name": "Hakerl",
+        "Name[de]": "Hakerl",
+        "Version": "1.0.0",
+        "Website": "https://github.com/gerald-drissner/hakerl-plasmoid",
+        "BugReportUrl": "https://github.com/gerald-drissner/hakerl-plasmoid/issues"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
