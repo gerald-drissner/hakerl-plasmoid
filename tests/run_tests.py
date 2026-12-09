@@ -13,6 +13,9 @@ HELPER = os.path.join(os.path.dirname(__file__), "..", "package", "contents", "c
 URL = os.environ.get("TEST_URL", "http://127.0.0.1:8088/dav.php/")
 ENV = dict(os.environ, CALDAV_TASKS_PASSWORD=os.environ.get("TEST_PW", "geheim"), XDG_CACHE_HOME="/tmp/ct-cache")
 fails = 0
+import datetime as _dt
+TODAY = _dt.date.today().isoformat()
+TOMORROW = (_dt.date.today() + _dt.timedelta(days=1)).isoformat()  # a timed task must not turn overdue during the run
 def call(cmd, **args):
     base = {"url": URL, "user": "tester", "auth": os.environ.get("TEST_AUTH", "auto")}
     base.update(args)
@@ -40,9 +43,9 @@ auf = [l for l in r["lists"] if l["name"] == "Aufgaben"][0]
 if "8088" in URL: check("color normalized", auf["color"] == "#FF0000", auf)
 priv = [l for l in r["lists"] if l["name"] == "Privat"][0]
 
-r = call("add", list=auf["href"], summary="Einkaufen; Milch, Brot \\ Test äöü ß " + "x"*80, due={"date": "2026-12-09", "time": ""}, priority=1)
+r = call("add", list=auf["href"], summary="Einkaufen; Milch, Brot \\ Test äöü ß " + "x"*80, due={"date": TODAY, "time": ""}, priority=1)
 check("add all-day", r["ok"], r); h1 = r.get("href")
-r = call("add", list=auf["href"], summary="Termin mit Uhrzeit", due={"date": "2026-12-09", "time": "09:30"}, description="Zeile 1\nZeile 2")
+r = call("add", list=auf["href"], summary="Termin mit Uhrzeit", due={"date": TOMORROW, "time": "09:30"}, description="Zeile 1\nZeile 2")
 check("add timed", r["ok"], r); h2 = r.get("href")
 r = call("add", list=priv["href"], summary="Ohne Datum")
 check("add undated", r["ok"], r); h3 = r.get("href")
@@ -54,7 +57,7 @@ check("tasks ok", r["ok"], r)
 by = {t["summary"][:10]: t for t in r["tasks"]}
 t1 = [t for t in r["tasks"] if t["summary"].startswith("Einkaufen")][0]
 check("summary roundtrip", t1["summary"] == "Einkaufen; Milch, Brot \\ Test äöü ß " + "x"*80, repr(t1["summary"]))
-check("due all-day", t1["due"]["allDay"] and t1["due"]["date"] == "2026-12-09", t1["due"])
+check("due all-day", t1["due"]["allDay"] and t1["due"]["date"] == TODAY, t1["due"])
 check("priority", t1["priority"] == 1, t1["priority"])
 t2 = [t for t in r["tasks"] if t["summary"] == "Termin mit Uhrzeit"][0]
 check("due timed local", t2["due"]["time"] == "09:30" and not t2["due"]["allDay"], t2["due"])
@@ -127,6 +130,79 @@ check("recurring props before alarm", body.index("DUE;") < body.index("BEGIN:VAL
 # delete
 r = call("delete", href=h3); check("delete", r["ok"], r)
 r = call("delete", href=h3); check("delete twice", r["ok"] and r.get("alreadyGone"), r)
+# notes and journal entries (VJOURNAL, as jtx Board writes them)
+r = call("lists"); jl = r.get("journalLists", [])
+check("journal lists reported", r["ok"] and len(jl) >= 1, r)
+if "8088" in URL: check("journal lists: only Notizen", [l["name"] for l in jl] == ["Notizen"], [l["name"] for l in jl])
+notiz = [l for l in jl if l["name"] == "Notizen"][0] if any(l["name"] == "Notizen" for l in jl) else jl[0]
+r = call("entry-add", list=notiz["href"], kind="note", summary="Einkaufsliste; Brot, Milch",
+         description="Zeile 1\nZeile 2 äöü", categories="Haushalt, privat, haushalt")
+check("note add", r["ok"], r); n1 = r.get("href")
+r = call("entry-add", list=notiz["href"], kind="note", description="Nur Text ohne Titel")
+check("note add without title", r["ok"], r); n2 = r.get("href")
+r = call("entry-add", list=notiz["href"], kind="journal", summary="Heute erlebt")
+check("journal add today", r["ok"], r); j1 = r.get("href")
+r = call("entry-add", list=notiz["href"], kind="journal", summary="Alter Eintrag", date={"date": "2026-01-01", "time": "08:15"})
+check("journal add dated", r["ok"], r); j2 = r.get("href")
+r = call("entry-add", list=notiz["href"], kind="note", summary="  ")
+check("empty entry refused", not r["ok"] and r["error"] == "no_summary", r)
+r = call("entry-add", list=notiz["href"], kind="memo", summary="x")
+check("bad kind refused", not r["ok"] and r["error"] == "bad_request", r)
+r = call("tasks", notes=True, journal=True, journalDays=0)
+check("tasks with entries ok", r["ok"], r)
+notes = {e["href"]: e for e in r.get("notes", [])}; jour = r.get("journal", [])
+check("notes returned", n1 in notes and n2 in notes and notes[n1]["kind"] == "note", list(notes))
+e1 = notes.get(n1, {})
+check("note roundtrip", e1.get("summary") == "Einkaufsliste; Brot, Milch" and e1.get("description") == "Zeile 1\nZeile 2 äöü", e1)
+check("note categories unique", e1.get("categories") == "Haushalt, privat", e1.get("categories"))
+check("note list name", e1.get("listName") == notiz["name"], e1.get("listName"))
+check("journal order newest first", [e["href"] for e in jour][:2] == [j1, j2], [(e["summary"], e["section"]) for e in jour])
+jt = [e for e in jour if e["href"] == j1][0]
+check("journal today date-only", jt["date"]["allDay"] and jt["section"] == jt["date"]["date"], jt["date"])
+jd = [e for e in jour if e["href"] == j2][0]
+check("journal timed", jd["date"]["date"] == "2026-01-01" and jd["date"]["time"] == "08:15", jd["date"])
+check("tasks untouched by entries", all(t["href"] not in (n1, n2, j1, j2) for t in r["tasks"]), "")
+check("entry counts", r["counts"]["notes"] == len(r["notes"]) and r["counts"]["journal"] == len(jour), r["counts"])
+r = call("tasks", notes=True, journal=True, journalDays=30)
+check("journal days filter", j2 not in [e["href"] for e in r["journal"]] and j1 in [e["href"] for e in r["journal"]], [e["summary"] for e in r["journal"]])
+r = call("tasks")
+check("entries off by default", r["notes"] == [] and r["journal"] == [] and r["counts"]["notes"] == 0, {k: r.get(k) for k in ("notes", "journal")})
+r = call("tasks", notes=True, notesSort="title", journalLists=[notiz["href"]])
+titles = [(e["summary"] or e["description"]) for e in r["notes"]]
+check("notes sorted by title", titles == sorted(titles, key=str.casefold), titles)
+r = call("entry-update", href=n1, set={"summary": "Neuer Titel", "description": "", "categories": ["Arbeit"]})
+check("note update", r["ok"], r)
+r = call("tasks", notes=True); e1 = [e for e in r["notes"] if e["href"] == n1][0]
+check("note update applied", e1["summary"] == "Neuer Titel" and e1["description"] == "" and e1["categories"] == "Arbeit", e1)
+r = call("entry-update", href=n1, set={"summary": "", "description": ""})
+check("emptying both refused", not r["ok"] and r["error"] == "no_summary", r)
+r = call("entry-update", href=j2, set={"date": {"date": "2026-12-01", "time": ""}})
+check("journal date update", r["ok"], r)
+r = call("tasks", journal=True, journalDays=0); d = [e for e in r["journal"] if e["href"] == j2][0]
+check("journal date applied", d["date"]["date"] == "2026-12-01" and d["date"]["allDay"], d["date"])
+# a jtx Board style entry keeps everything Hakerl does not edit
+jtx = ("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:+//IDN bitfire.at//ical4android (at.techbee.jtx)\r\nBEGIN:VJOURNAL\r\n"
+       "UID:jtx-1\r\nDTSTAMP:20261201T100000Z\r\nCREATED:20261201T100000Z\r\nLAST-MODIFIED:20261201T100000Z\r\n"
+       "SUMMARY:Besprechung\r\nDESCRIPTION:Protokoll\r\nDTSTART;VALUE=DATE:20261201\r\nSTATUS:FINAL\r\nCLASS:PUBLIC\r\n"
+       "ATTENDEE;CN=\"Mey\":mailto:mey@example.org\r\nRELATED-TO;RELTYPE=PARENT:abc\r\nX-JTX-COLOR:-1234\r\n"
+       "X-CUSTOM;X-P=\"a:b\":keep me\r\nEND:VJOURNAL\r\nEND:VCALENDAR\r\n")
+jtxh = notiz["href"] + "jtx-1.ics"
+op.open(urllib.request.Request(jtxh, data=jtx.encode(), method="PUT", headers={"Content-Type": "text/calendar"}))
+r = call("entry-update", href=jtxh, set={"summary": "Besprechung (ergänzt)"})
+check("jtx entry update", r["ok"], r)
+body = op.open(urllib.request.Request(jtxh)).read().decode()
+check("jtx entry keeps its fields", all(x in body for x in ("STATUS:FINAL", "CLASS:PUBLIC", "mailto:mey@example.org",
+      "RELATED-TO;RELTYPE=PARENT:abc", "X-JTX-COLOR:-1234", "X-CUSTOM;X-P=\"a:b\":keep me", "DTSTART;VALUE=DATE:20261201",
+      "SUMMARY:Besprechung (ergänzt)")), body)
+r = call("tasks", journal=True, journalDays=0); d = [e for e in r["journal"] if e["href"] == jtxh]
+check("jtx entry listed", d and d[0]["status"] == "FINAL", d)
+r = call("entry-update", href=h1, set={"summary": "x"})
+check("task is no journal entry", not r["ok"] and r["error"] == "no_vjournal", r)
+for h in (n1, n2, j1, j2, jtxh):
+    r = call("delete", href=h)
+check("entries deleted", r["ok"], r)
+r = call("tasks", notes=True, journal=True, journalDays=0)
+check("no entries left", r["notes"] == [] and all(e["href"] not in (n1, n2, j1, j2, jtxh) for e in r["journal"]), r["notes"])
 # wrong password
 ENV["CALDAV_TASKS_PASSWORD"] = "falsch"
 r = call("lists"); check("auth_failed code", not r["ok"] and r["error"] == "auth_failed", r)

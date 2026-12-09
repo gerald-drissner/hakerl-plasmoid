@@ -19,26 +19,90 @@ PlasmaExtras.Representation {
                                     || Plasmoid.formFactor === PlasmaCore.Types.Vertical
     // Height the empty-state message needs (icon, heading, text, button) plus header and margins,
     // so its button is never cut off, neither in the popup nor on a small desktop widget.
-    readonly property real placeholderHeight: placeholder.visible
-        ? placeholder.implicitHeight + (full.header && full.header.visible ? full.header.implicitHeight : 0)
-          + Kirigami.Units.gridUnit * 3
+    // Before setup there is only the task view with its "Not set up yet" message.
+    readonly property bool tasksView: root.currentView === "tasks" || !root.configured
+    readonly property real emptyMessageHeight: placeholder.visible ? placeholder.implicitHeight
+                                             : entryView.emptyVisible ? entryView.emptyHeight : 0
+    readonly property real placeholderHeight: emptyMessageHeight > 0
+        ? emptyMessageHeight + (full.header && full.header.visible ? full.header.implicitHeight : 0)
+          + (viewTabs.visible ? viewTabs.implicitHeight : 0) + Kirigami.Units.gridUnit * 3
         : 0
+    readonly property real activeContentHeight: tasksView ? list.contentHeight : entryView.listContentHeight
     Layout.minimumWidth: Kirigami.Units.gridUnit * 14
     Layout.minimumHeight: Math.ceil(Math.max(Kirigami.Units.gridUnit * 12, placeholderHeight))
     Layout.preferredWidth: Kirigami.Units.gridUnit * 22
     Layout.preferredHeight: inPopup
         ? Math.round(Math.max(Kirigami.Units.gridUnit * 14, placeholderHeight,
-                              Math.min(Kirigami.Units.gridUnit * 32, list.contentHeight + Kirigami.Units.gridUnit * 8)))
+                              Math.min(Kirigami.Units.gridUnit * 32, activeContentHeight + Kirigami.Units.gridUnit * 8)))
         : Math.max(Kirigami.Units.gridUnit * 28, placeholderHeight)
 
     collapseMarginsHint: true
     focus: true
+
+    // Setting "own panel" on the desktop: Plasma draws no frame, the widget
+    // draws its own panel with the chosen opacity and keeps its content off
+    // the rounded edges. Never in a popup (panel, or a desktop widget too
+    // small for the full list).
+    readonly property bool ownPanel: root.ownBackground && !inPopup
+        && Plasmoid.formFactor === PlasmaCore.Types.Planar
+        && !(Window.window instanceof PlasmaCore.AppletPopup)
+        && !(Window.window instanceof PlasmaCore.Dialog)
+    readonly property real panelPadding: Kirigami.Units.largeSpacing
+
+    background: Rectangle {
+        visible: full.ownPanel
+        radius: Kirigami.Units.smallSpacing * 1.5
+        color: Qt.rgba(Kirigami.Theme.backgroundColor.r, Kirigami.Theme.backgroundColor.g,
+                       Kirigami.Theme.backgroundColor.b, root.ownBackgroundOpacity)
+        border.width: 1
+        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g,
+                              Kirigami.Theme.textColor.b, 0.15 * root.ownBackgroundOpacity)
+    }
+
+    // Only while ownPanel; afterwards the bindings of Representation and
+    // PlasmoidHeading come back unchanged.
+    Binding {
+        target: full; property: "leftPadding"; value: full.panelPadding
+        when: full.ownPanel; restoreMode: Binding.RestoreBindingOrValue
+    }
+    Binding {
+        target: full; property: "rightPadding"; value: full.panelPadding
+        when: full.ownPanel; restoreMode: Binding.RestoreBindingOrValue
+    }
+    Binding {
+        target: full; property: "bottomPadding"; value: full.panelPadding
+        when: full.ownPanel; restoreMode: Binding.RestoreBindingOrValue
+    }
+    Binding {
+        target: full; property: "topPadding"
+        value: heading.visible ? 0 : full.panelPadding
+        when: full.ownPanel; restoreMode: Binding.RestoreBindingOrValue
+    }
+    Binding {
+        target: heading; property: "leftPadding"; value: full.panelPadding
+        when: full.ownPanel; restoreMode: Binding.RestoreBindingOrValue
+    }
+    Binding {
+        target: heading; property: "rightPadding"; value: full.panelPadding
+        when: full.ownPanel; restoreMode: Binding.RestoreBindingOrValue
+    }
+    Binding {
+        target: heading; property: "topPadding"; value: full.panelPadding
+        when: full.ownPanel; restoreMode: Binding.RestoreBindingOrValue
+    }
+    // The heading band reaches past the widget edges to meet Plasma's frame;
+    // without that frame it would stick out of the own panel.
+    Binding {
+        target: heading.background; property: "visible"; value: false
+        when: full.ownPanel; restoreMode: Binding.RestoreBindingOrValue
+    }
 
     function openSettings() {
         Plasmoid.internalAction("configure").trigger()
     }
 
     header: PlasmaExtras.PlasmoidHeading {
+        id: heading
         visible: root.cfg.showHeader
         contentItem: RowLayout {
             spacing: Kirigami.Units.smallSpacing
@@ -52,10 +116,17 @@ PlasmaExtras.Representation {
             }
             PlasmaComponents3.Label {
                 visible: root.configured && root.loadedOnce
-                text: root.counts.overdue > 0
-                      ? i18n("%1 open · %2 overdue", root.counts.open, root.counts.overdue)
-                      : i18np("%1 open", "%1 open", root.counts.open)
-                color: root.counts.overdue > 0 ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.disabledTextColor
+                text: {
+                    switch (root.currentView) {
+                    case "notes": return i18np("%1 note", "%1 notes", root.counts.notes || 0)
+                    case "journal": return i18np("%1 entry", "%1 entries", root.counts.journal || 0)
+                    default:
+                        return root.counts.overdue > 0
+                               ? i18n("%1 open · %2 overdue", root.counts.open, root.counts.overdue)
+                               : i18np("%1 open", "%1 open", root.counts.open)
+                    }
+                }
+                color: full.tasksView && root.counts.overdue > 0 ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.disabledTextColor
                 font: Kirigami.Theme.smallFont
             }
             PlasmaComponents3.ToolButton {
@@ -130,14 +201,40 @@ PlasmaExtras.Representation {
             text: i18np("One list could not be loaded.", "%1 lists could not be loaded.", root.listErrors.length)
         }
 
+        // Only when notes or journal are switched on in the settings.
+        PlasmaComponents3.TabBar {
+            id: viewTabs
+            Layout.fillWidth: true
+            visible: root.configured && root.views.length > 1
+            currentIndex: Math.max(0, root.views.indexOf(root.currentView))
+            Repeater {
+                model: root.views
+                PlasmaComponents3.TabButton {
+                    required property string modelData
+                    text: root.viewLabel(modelData)
+                    icon.name: root.viewIcon(modelData)
+                    onClicked: root.showView(modelData)
+                }
+            }
+        }
+
         AddBar {
             id: addBar
             Layout.fillWidth: true
-            visible: root.configured && root.cfg.showAddField && root.loadedOnce
+            visible: full.tasksView && root.configured && root.cfg.showAddField && root.loadedOnce
+        }
+
+        EntryView {
+            id: entryView
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            visible: !full.tasksView
+            kind: root.currentView === "journal" ? "journal" : "notes"
         }
 
         Item {
             id: listArea
+            visible: full.tasksView
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.minimumHeight: placeholder.visible ? placeholder.implicitHeight + Kirigami.Units.largeSpacing * 2 : 0
@@ -288,8 +385,13 @@ PlasmaExtras.Representation {
     Connections {
         target: root
         function onExpandedChanged() {
-            if (root.expanded && addBar.visible) {
+            if (!root.expanded) {
+                return
+            }
+            if (addBar.visible) {
                 addBar.focusInput()
+            } else if (entryView.visible) {
+                entryView.focusInput()
             }
         }
     }

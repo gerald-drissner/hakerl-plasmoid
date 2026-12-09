@@ -7,7 +7,7 @@ import QtQuick
 
 QtObject {
     readonly property string appName: "Hakerl"
-    readonly property string version: "1.0.1"
+    readonly property string version: "1.1.0"
     readonly property string website: "https://drissner.media"
     readonly property string projectUrl: "https://github.com/gerald-drissner/hakerl-plasmoid"
 
@@ -41,6 +41,10 @@ QtObject {
         case "no_list": return i18n("There is no writable task list.")
         case "no_summary": return i18n("The task needs a title.")
         case "bad_date": return i18n("The date is not valid.")
+        case "no_journal_list": return i18n("There is no writable list for notes and journal entries.")
+        case "no_text": return i18n("A note needs a title or some text.")
+        case "no_vtodo": return i18n("This entry is not a task.")
+        case "no_vjournal": return i18n("This entry is not a note or journal entry.")
         case "python_missing": return i18n("Python 3 is missing. Please install the package python3.")
         case "helper_output": return i18n("The helper program failed: %1", message)
         default: return message ? i18n("Error: %1", message) : i18n("Unknown error (%1).", code)

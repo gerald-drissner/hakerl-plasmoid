@@ -165,6 +165,15 @@ KCM.SimpleKCM {
     property var cfg_tintStrength
     property var cfg_compactRows
     property var cfg_fontScale
+    property var cfg_backgroundStyle
+    property var cfg_backgroundOpacity
+    property var cfg_showNotes
+    property var cfg_showJournal
+    property var cfg_selectedJournalLists
+    property var cfg_defaultJournalList
+    property var cfg_journalDays
+    property var cfg_notesSort
+    property var cfg_lastView
     property var cfg_icon
     property var cfg_badgeMode
     property var cfg_hideBadgeWhenZero
@@ -205,6 +214,15 @@ KCM.SimpleKCM {
     property var cfg_tintStrengthDefault
     property var cfg_compactRowsDefault
     property var cfg_fontScaleDefault
+    property var cfg_backgroundStyleDefault
+    property var cfg_backgroundOpacityDefault
+    property var cfg_showNotesDefault
+    property var cfg_showJournalDefault
+    property var cfg_selectedJournalListsDefault
+    property var cfg_defaultJournalListDefault
+    property var cfg_journalDaysDefault
+    property var cfg_notesSortDefault
+    property var cfg_lastViewDefault
     property var cfg_iconDefault
     property var cfg_badgeModeDefault
     property var cfg_hideBadgeWhenZeroDefault
@@ -259,6 +277,15 @@ KCM.SimpleKCM {
         cfg_tintStrength = Plasmoid.configuration.tintStrength
         cfg_compactRows = Plasmoid.configuration.compactRows
         cfg_fontScale = Plasmoid.configuration.fontScale
+        cfg_backgroundStyle = Plasmoid.configuration.backgroundStyle
+        cfg_backgroundOpacity = Plasmoid.configuration.backgroundOpacity
+        cfg_showNotes = Plasmoid.configuration.showNotes
+        cfg_showJournal = Plasmoid.configuration.showJournal
+        cfg_selectedJournalLists = Plasmoid.configuration.selectedJournalLists
+        cfg_defaultJournalList = Plasmoid.configuration.defaultJournalList
+        cfg_journalDays = Plasmoid.configuration.journalDays
+        cfg_notesSort = Plasmoid.configuration.notesSort
+        cfg_lastView = Plasmoid.configuration.lastView
         cfg_icon = Plasmoid.configuration.icon
         cfg_badgeMode = Plasmoid.configuration.badgeMode
         cfg_hideBadgeWhenZero = Plasmoid.configuration.hideBadgeWhenZero

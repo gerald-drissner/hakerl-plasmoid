@@ -4,9 +4,11 @@
 
 *Hakerl* is Austrian for the little check mark ✔ you put next to something that is done.
 
-A KDE Plasma 6 widget for your CalDAV tasks. It sits in the panel or on the desktop and does three things well: show your tasks, check them off, add new ones.
+A to-do list for KDE Plasma 6 that keeps your tasks on your own CalDAV server. It sits in the panel or on the desktop and does three things well: show your tasks, check them off, add new ones.
 
-Works with any standards compliant CalDAV server: Baïkal, Radicale, Nextcloud, mailbox.org and others. No Akonadi, no PIM suite.
+Made for a self-hosted [Baïkal](https://sabre.io/baikal/), and just as much at home with Nextcloud, Radicale, mailbox.org or any other standards compliant CalDAV server. No Akonadi, no PIM suite.
+
+On Android, [DAVx⁵](https://www.davx5.com/) syncs the same lists to [jtx Board](https://jtx.techbee.at/) or [Tasks.org](https://tasks.org/). Check a task off on the phone and it is checked off on the desktop. Due dates, priorities and subtasks come along, and jtx Board shares the status too. Switch on notes and journal in the settings and the widget shows jtx Board’s notes and journal entries as well.
 
 *Deutsch weiter unten.*
 
@@ -28,6 +30,8 @@ Works with any standards compliant CalDAV server: Baïkal, Radicale, Nextcloud, 
 - **Several lists** from one account, each with its color.
 - **Offline view:** the last known state stays visible when the server is out of reach.
 - **Sync dot:** green when everything is synced, with a ring that fills up until the next sync. Orange offline, red error. Click to sync now.
+- **Notes and journal** (optional, off by default): the VJOURNAL entries of jtx Board, notes without a date and journal entries with one. Tabs switch between tasks, notes and journal. Quick field for a new note or today’s journal entry, editor for title, text, date and categories.
+- **Widget background on the desktop:** Plasma theme (frosted glass with Breeze), translucent, own panel with adjustable opacity, or none (with or without shadow). Stays in step with Plasma’s “Show/Hide background” button.
 - **Help page** in the settings: setup, server addresses, companion apps for Android, iOS, macOS and desktop.
 - **Notifications** (optional): when a timed task is due, and a daily overview.
 - Many settings: sorting, filters, completed tasks, date format, colours (from the colour scheme or your own, with adjustable tint), row size, text size, icon, badge.
@@ -99,7 +103,9 @@ GPL-3.0-or-later. © 2026 Gerald Drißner
 
 ## Deutsch
 
-**Hakerl** ist österreichisch für Häkchen. Ein Widget für KDE Plasma 6, das deine CalDAV-Aufgaben im Panel und auf dem Desktop zeigt. Ansehen, abhaken, neu anlegen. Mit Baïkal, Radicale, Nextcloud, mailbox.org und jedem anderen CalDAV-Server. Ohne Akonadi.
+**Hakerl** ist österreichisch für Häkchen. Eine To-do-Liste für KDE Plasma 6, die deine Aufgaben auf deinem eigenen CalDAV-Server hält, im Panel und auf dem Desktop. Ansehen, abhaken, neu anlegen. Gemacht für ein selbst gehostetes Baïkal, genauso zu Hause bei Nextcloud, Radicale, mailbox.org und jedem anderen CalDAV-Server. Ohne Akonadi.
+
+Auf Android bringt DAVx⁵ dieselben Listen zu jtx Board oder Tasks.org. Was du am Handy abhakst, ist auch am Desktop abgehakt. Fälligkeit, Priorität und Unteraufgaben gehen mit, bei jtx Board auch der Status. Auf Wunsch zeigt das Widget auch die Notizen und Journaleinträge aus jtx Board: einschalten unter Einstellungen → Notizen und Journal.
 
 **Einrichten:** Einstellungen → Server → Adresse und Benutzername eintragen → *In KWallet speichern …* → *Verbindung testen und Listen laden*.
 

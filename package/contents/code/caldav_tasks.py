@@ -40,7 +40,7 @@ try:
 except ImportError:  # pragma: no cover
     ZoneInfo = None  # type: ignore
 
-VERSION = "1.0.1"
+VERSION = "1.1.0"
 APP_ID = "CalDAV Tasks"  # KWallet application name; kept stable so stored passwords stay valid
 WALLET_FOLDER = "CalDAV Tasks"
 PRODID = f"-//drissner.media//Hakerl {VERSION}//EN"
@@ -527,7 +527,9 @@ def discover_lists(dav: Dav) -> list[dict]:
         names = []
         if comps is not None:
             names = [c.get("name", "").upper() for c in comps.findall(f"{{{CALDAV}}}comp")]
-        if names and "VTODO" not in names:
+        has_tasks = not names or "VTODO" in names
+        has_journal = not names or "VJOURNAL" in names
+        if not has_tasks and not has_journal:
             continue
         name_el = props.get(f"{{{DAV}}}displayname")
         color_el = props.get(f"{{{APPLE}}}calendar-color")
@@ -547,6 +549,8 @@ def discover_lists(dav: Dav) -> list[dict]:
             "color": normalize_color(color_el.text if color_el is not None else None),
             "writable": writable,
             "onlyTasks": names == ["VTODO"],
+            "tasks": has_tasks,
+            "journal": has_journal,
         })
     lists.sort(key=lambda l: l["name"].lower())
     return lists
@@ -614,9 +618,12 @@ def split_line(line: str) -> tuple[str, dict, str]:
 
 
 class Todo:
-    """Line based view on one calendar object; changes only what it must."""
+    """Line based view on one calendar object; changes only what it must.
+    kind is the component it works on: VTODO for tasks, VJOURNAL for notes
+    and journal entries."""
 
-    def __init__(self, text: str):
+    def __init__(self, text: str, kind: str = "VTODO"):
+        self.kind = kind
         self.lines = unfold(text)
         self.start, self.end = self._find()
 
@@ -625,7 +632,7 @@ class Todo:
         depth = 0
         for i, line in enumerate(self.lines):
             upper = line.upper()
-            if upper == "BEGIN:VTODO" and start is None:
+            if upper == "BEGIN:" + self.kind and start is None:
                 start = i
                 depth = 0
                 continue
@@ -633,10 +640,10 @@ class Todo:
                 if upper.startswith("BEGIN:"):
                     depth += 1
                 elif upper.startswith("END:"):
-                    if depth == 0 and upper == "END:VTODO":
+                    if depth == 0 and upper == "END:" + self.kind:
                         return start, i
                     depth -= 1
-        raise Fail("no_vtodo")
+        raise Fail("no_" + self.kind.lower())
 
     def _top_level(self):
         depth = 0
@@ -774,9 +781,7 @@ def todo_to_dict(todo: Todo, href: str, etag: str, list_href: str) -> dict:
         if params.get("RELTYPE", "PARENT").upper() == "PARENT":
             parent = value.strip()
             break
-    categories = []
-    for _params, value in todo.get_all("CATEGORIES"):
-        categories += [unesc_text(c).strip() for c in re.split(r"(?<!\\),", value) if c.strip()]
+    categories = categories_of(todo)
     rrule = todo.get("RRULE")
     return {
         "href": href,
@@ -799,6 +804,62 @@ def todo_to_dict(todo: Todo, href: str, etag: str, list_href: str) -> dict:
         "parent": parent,
         "categories": categories,
         "recurring": rrule is not None,
+    }
+
+
+def categories_of(obj: Todo) -> list[str]:
+    out = []
+    for _params, value in obj.get_all("CATEGORIES"):
+        out += [unesc_text(c).strip() for c in re.split(r"(?<!\\),", value) if c.strip()]
+    return out
+
+
+def clean_categories(value) -> list[str]:
+    """List or comma separated text -> unique, non-empty names in their order."""
+    if isinstance(value, str):
+        value = value.split(",")
+    out = []
+    for item in value or []:
+        name = str(item).strip()
+        if name and name.casefold() not in {o.casefold() for o in out}:
+            out.append(name)
+    return out
+
+
+def journal_to_dict(obj: Todo, href: str, etag: str, list_href: str) -> dict:
+    """VJOURNAL as jtx Board uses it: without DTSTART a note, with DTSTART a journal entry."""
+    def text(name):
+        got = obj.get(name)
+        return unesc_text(got[1]) if got else ""
+
+    def stamp(name):
+        got = obj.get(name)
+        parsed = parse_when(got[1], got[0]) if got else None
+        if not parsed:
+            return 0
+        kind, val = parsed
+        return int(val.timestamp()) if kind == "datetime" else day_start(val)
+
+    start = obj.get("DTSTART")
+    parsed = parse_when(start[1], start[0]) if start else None
+    sort_ts = 0
+    if parsed:
+        sort_ts = int(parsed[1].timestamp()) if parsed[0] == "datetime" else day_start(parsed[1])
+    return {
+        "href": href,
+        "etag": etag,
+        "list": list_href,
+        "uid": text("UID"),
+        "kind": "journal" if start is not None else "note",
+        "summary": text("SUMMARY"),
+        "description": text("DESCRIPTION"),
+        "status": text("STATUS").upper(),
+        "categories": categories_of(obj),
+        "date": when_info(parsed),
+        "recurring": obj.get("RRULE") is not None,
+        "sortTs": sort_ts,
+        "modifiedTs": stamp("LAST-MODIFIED") or stamp("DTSTAMP") or stamp("CREATED"),
+        "createdTs": stamp("CREATED"),
     }
 
 
@@ -906,29 +967,35 @@ REPORT_TODOS = (
     '</c:comp-filter></c:filter></c:calendar-query>').encode("utf-8")
 
 
-def fetch_list(dav: Dav, list_href: str) -> list[dict]:
-    status, _h, data, final = dav.request("REPORT", list_href, REPORT_TODOS, depth="1")
+REPORT_JOURNALS = REPORT_TODOS.replace(b'name="VTODO"', b'name="VJOURNAL"')
+
+
+def fetch_list(dav: Dav, list_href: str, kind: str = "VTODO") -> list[dict]:
+    """All tasks (VTODO) or all notes and journal entries (VJOURNAL) of one list."""
+    body = REPORT_JOURNALS if kind == "VJOURNAL" else REPORT_TODOS
+    to_dict = journal_to_dict if kind == "VJOURNAL" else todo_to_dict
+    status, _h, data, final = dav.request("REPORT", list_href, body, depth="1")
     dav.check(status, data)
-    tasks = []
+    items = []
     for href, props in parse_multistatus(data):
         cal = props.get(f"{{{CALDAV}}}calendar-data")
         if cal is None or not cal.text:
             continue
         etag_el = props.get(f"{{{DAV}}}getetag")
         try:
-            todo = Todo(cal.text)
+            obj = Todo(cal.text, kind)
         except Fail:
             continue
         abs_href = urllib.parse.urljoin(final, quote_href(href))
-        tasks.append(todo_to_dict(todo, abs_href, (etag_el.text or "") if etag_el is not None else "",
-                                  list_href))
-    return tasks
+        items.append(to_dict(obj, abs_href, (etag_el.text or "") if etag_el is not None else "",
+                             list_href))
+    return items
 
 
-def load_object(dav: Dav, href: str) -> tuple[Todo, str]:
+def load_object(dav: Dav, href: str, kind: str = "VTODO") -> tuple[Todo, str]:
     status, headers, data, _f = dav.request("GET", href, headers={"Accept": "text/calendar"})
     dav.check(status, data, (200,))
-    return Todo(data.decode("utf-8", "replace")), headers.get("ETag", "")
+    return Todo(data.decode("utf-8", "replace"), kind), headers.get("ETag", "")
 
 
 def save_object(dav: Dav, href: str, todo: Todo, etag: str):
@@ -939,10 +1006,10 @@ def save_object(dav: Dav, href: str, todo: Todo, etag: str):
     dav.check(status, data, (200, 201, 204))
 
 
-def modify(dav: Dav, href: str, change) -> dict:
+def modify(dav: Dav, href: str, change, kind: str = "VTODO") -> dict:
     """GET -> change -> PUT with If-Match. One retry on a concurrent change."""
     for attempt in range(2):
-        todo, etag = load_object(dav, href)
+        todo, etag = load_object(dav, href, kind)
         result = change(todo) or {}
         todo.touch()
         try:
@@ -1118,6 +1185,43 @@ def prepare(tasks: list[dict], lists: list[dict], opts: dict) -> tuple[list[dict
     return out, counts
 
 
+def prepare_entries(entries: list[dict], lists: list[dict], opts: dict) -> tuple[list[dict], list[dict]]:
+    """Notes (newest change first, or by title or creation) and journal entries
+    (newest date first, only the last journalDays days; 0 = all)."""
+    info = {l["href"]: l for l in lists}
+    try:
+        days = max(0, int(opts.get("journalDays", 30) or 0))
+    except (TypeError, ValueError):
+        days = 30
+    since = (date.today() - timedelta(days=days)).isoformat() if days > 0 else ""
+    order = str(opts.get("notesSort") or "modified")
+    notes, journal = [], []
+    for e in entries:
+        l = info.get(e["list"], {})
+        row = dict(e, listName=l.get("name", ""), listColor=l.get("color", ""),
+                   categories=", ".join(e.get("categories") or []), section="")
+        if e.get("kind") == "note":
+            notes.append(row)
+            continue
+        day = (e.get("date") or {}).get("date", "")
+        if since and day and day < since:
+            continue
+        row["section"] = day
+        journal.append(row)
+
+    def title(e):
+        return (e.get("summary") or e.get("description") or "").strip().casefold()
+
+    if order == "title":
+        notes.sort(key=lambda e: (title(e), -e.get("modifiedTs", 0)))
+    elif order == "created":
+        notes.sort(key=lambda e: -(e.get("createdTs") or e.get("modifiedTs", 0)))
+    else:
+        notes.sort(key=lambda e: -e.get("modifiedTs", 0))
+    journal.sort(key=lambda e: (-e.get("sortTs", 0), title(e)))
+    return notes, journal
+
+
 # --------------------------------------------------------------------------
 # Cache
 # --------------------------------------------------------------------------
@@ -1212,16 +1316,23 @@ def cmd_store_password(args):
 
 def cmd_lists(args):
     dav = make_dav(args)
-    return {"lists": discover_lists(dav)}
+    found = discover_lists(dav)
+    return {"lists": [l for l in found if l["tasks"]],
+            "journalLists": [l for l in found if l["journal"]]}
 
 
 def cmd_tasks(args):
     url, user = args.get("url", ""), (args.get("user") or "").strip()
     cache = cache_file(url, user) if user and url else None
     wanted = [h for h in (args.get("lists") or []) if h]
+    # Notes and journal entries only when one of the two modules is switched on.
+    want_entries = bool(args.get("notes")) or bool(args.get("journal"))
+    wanted_j = [h for h in (args.get("journalLists") or []) if h]
     try:
         dav = make_dav(args)
-        lists = discover_lists(dav)
+        found = discover_lists(dav)
+        lists = [l for l in found if l["tasks"]]
+        jlists = [l for l in found if l["journal"]]
         known = {l["href"]: l for l in lists}
         selected = [known[h] for h in wanted if h in known] if wanted else lists
         missing = [h for h in wanted if h not in known]
@@ -1231,10 +1342,20 @@ def cmd_tasks(args):
                 tasks += fetch_list(dav, l["href"])
             except Fail as exc:
                 errors.append({"list": l["href"], "error": exc.code, "message": exc.message})
-        if errors and len(errors) == len(selected):
+        entries, jselected = [], []
+        if want_entries:
+            jknown = {l["href"]: l for l in jlists}
+            jselected = [jknown[h] for h in wanted_j if h in jknown] if wanted_j else jlists
+            for l in jselected:
+                try:
+                    entries += fetch_list(dav, l["href"], "VJOURNAL")
+                except Fail as exc:
+                    errors.append({"list": l["href"], "error": exc.code, "message": exc.message})
+        if errors and len(errors) == len(selected) + len(jselected):
             raise Fail(errors[0]["error"], errors[0]["message"])
         payload = {"lists": lists, "selected": [l["href"] for l in selected], "tasks": tasks,
-                   "fetchedAt": int(time.time())}
+                   "journalLists": jlists, "selectedJournal": [l["href"] for l in jselected],
+                   "entries": entries, "fetchedAt": int(time.time())}
         if cache:
             cache_write(cache, payload)
         stale = False
@@ -1247,8 +1368,18 @@ def cmd_tasks(args):
     selected_set = set(payload.get("selected") or [])
     tasks = [t for t in payload["tasks"] if not selected_set or t["list"] in selected_set]
     rows, counts = prepare(tasks, payload["lists"], args)
+    notes, journal = [], []
+    if want_entries:
+        jset = set(payload.get("selectedJournal") or [])
+        entries = [e for e in payload.get("entries") or [] if not jset or e["list"] in jset]
+        notes, journal = prepare_entries(entries, payload.get("journalLists") or [], args)
+    counts["notes"] = len(notes)
+    counts["journal"] = len(journal)
     result = {
         "tasks": rows,
+        "notes": notes,
+        "journal": journal,
+        "journalLists": payload.get("journalLists") or [],
         "counts": counts,
         "lists": payload["lists"],
         "fetchedAt": payload.get("fetchedAt", 0),
@@ -1394,6 +1525,80 @@ def cmd_update(args):
     return modify(dav, href, change)
 
 
+def cmd_entry_add(args):
+    """New note (no date) or journal entry (DTSTART, today unless given)."""
+    dav = make_dav(args)
+    list_href = args.get("list") or ""
+    kind = args.get("kind")
+    summary = (args.get("summary") or "").strip()
+    description = (args.get("description") or "").strip()
+    if kind not in ("note", "journal"):
+        raise Fail("bad_request", "kind")
+    if not list_href:
+        raise Fail("no_list")
+    if not summary and not description:
+        raise Fail("no_summary")
+    uid = str(uuid.uuid4())
+    stamp = ical_utc(now_utc())
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", f"PRODID:{PRODID}", "BEGIN:VJOURNAL",
+             f"UID:{uid}", f"DTSTAMP:{stamp}", f"CREATED:{stamp}", f"LAST-MODIFIED:{stamp}"]
+    if summary:
+        lines.append(f"SUMMARY:{esc_text(summary)}")
+    if description:
+        lines.append(f"DESCRIPTION:{esc_text(description)}")
+    if kind == "journal":
+        value, params = due_params(args.get("date") or {"date": date.today().isoformat(), "time": ""})
+        lines.append("DTSTART" + "".join(f";{k}={v}" for k, v in params.items()) + f":{value}")
+    cats = clean_categories(args.get("categories"))
+    if cats:
+        lines.append("CATEGORIES:" + ",".join(esc_text(c) for c in cats))
+    lines += ["END:VJOURNAL", "END:VCALENDAR"]
+    body = ("\r\n".join(fold(l) for l in lines) + "\r\n").encode("utf-8")
+    base = list_href if list_href.endswith("/") else list_href + "/"
+    href = urllib.parse.urljoin(dav.abs(base), uid + ".ics")
+    status, _h, data, _f = dav.request(
+        "PUT", href, body, headers={"Content-Type": "text/calendar; charset=utf-8", "If-None-Match": "*"})
+    dav.check(status, data, (200, 201, 204))
+    return {"href": href, "uid": uid}
+
+
+def cmd_entry_update(args):
+    """Changes title, text, date or categories of a note or journal entry;
+    everything else in the entry stays as it is."""
+    dav = make_dav(args)
+    href = args.get("href") or ""
+    if not href:
+        raise Fail("bad_request", "href")
+    fields = args.get("set") or {}
+
+    def change(obj: Todo):
+        for key, prop in (("summary", "SUMMARY"), ("description", "DESCRIPTION")):
+            if key in fields:
+                value = (fields.get(key) or "").strip()
+                if value:
+                    obj.set(prop, esc_text(value))
+                else:
+                    obj.remove(prop)
+        if obj.get("SUMMARY") is None and obj.get("DESCRIPTION") is None:
+            raise Fail("no_summary")
+        if "date" in fields:
+            when = due_params(fields.get("date"))
+            if when:
+                obj.set("DTSTART", when[0], when[1])
+            elif obj.get("RRULE") is not None:
+                raise Fail("bad_request", "date")
+            else:
+                obj.remove("DTSTART")
+        if "categories" in fields:
+            obj.remove("CATEGORIES")
+            cats = clean_categories(fields.get("categories"))
+            if cats:
+                obj.set("CATEGORIES", ",".join(esc_text(c) for c in cats))
+        return {}
+
+    return modify(dav, href, change, "VJOURNAL")
+
+
 def cmd_delete(args):
     dav = make_dav(args)
     href = args.get("href") or ""
@@ -1419,6 +1624,8 @@ COMMANDS = {
     "add": cmd_add,
     "update": cmd_update,
     "delete": cmd_delete,
+    "entry-add": cmd_entry_add,
+    "entry-update": cmd_entry_update,
 }
 
 

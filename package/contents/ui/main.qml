@@ -57,8 +57,71 @@ PlasmoidItem {
     }
     property alias tasksModel: taskModel
 
+    // ------------------------------------------------- notes and journal
+    // Optional modules on top of the tasks: VJOURNAL entries as jtx Board
+    // writes them. Without a date a note, with a date a journal entry.
+    readonly property bool notesOn: !!cfg.showNotes
+    readonly property bool journalOn: !!cfg.showJournal
+    readonly property var views: ["tasks"].concat(notesOn ? ["notes"] : []).concat(journalOn ? ["journal"] : [])
+    readonly property string currentView: views.indexOf(String(cfg.lastView)) >= 0 ? String(cfg.lastView) : "tasks"
+    property var journalLists: []
+    readonly property var selectedJournalLists: cfg.selectedJournalLists ? Array.from(cfg.selectedJournalLists) : []
+    readonly property var writableJournalLists: journalLists.filter(l => l.writable !== false
+                                                                    && (selectedJournalLists.length === 0
+                                                                        || selectedJournalLists.indexOf(l.href) >= 0))
+    readonly property string entryTarget: {
+        const wanted = String(cfg.defaultJournalList)
+        if (wanted && writableJournalLists.some(l => l.href === wanted)) {
+            return wanted
+        }
+        return writableJournalLists.length > 0 ? writableJournalLists[0].href : ""
+    }
+
+    ListModel {
+        id: noteModel
+    }
+    ListModel {
+        id: journalModel
+    }
+    property alias notesModel: noteModel
+    property alias journalEntriesModel: journalModel
+
+    function showView(view) {
+        if (views.indexOf(view) >= 0 && String(cfg.lastView) !== view) {
+            cfg.lastView = view
+        }
+    }
+
+    function viewLabel(view) {
+        switch (view) {
+        case "notes": return i18n("Notes")
+        case "journal": return i18n("Journal")
+        default: return i18n("Tasks")
+        }
+    }
+
+    function viewIcon(view) {
+        switch (view) {
+        case "notes": return "view-pim-notes"
+        case "journal": return "view-pim-journal"
+        default: return "view-calendar-tasks"
+        }
+    }
+
     Plasmoid.icon: String(cfg.icon) || "view-calendar-tasks"
-    Plasmoid.backgroundHints: PlasmaCore.Types.DefaultBackground | PlasmaCore.Types.ConfigurableBackground
+
+    // Background on the desktop. Plasma's own "Show/Hide background" button in
+    // edit mode writes userBackgroundHints, which then wins over backgroundHints.
+    // The setting and the button are kept in step in both directions, see
+    // onBackgroundStyleChanged and adoptBackgroundStyle(). Same API from
+    // Plasma 6.0 to 6.8.
+    readonly property string backgroundStyle: String(cfg.backgroundStyle)
+    readonly property bool ownBackground: backgroundStyle === "custom"
+        && !(Plasmoid.effectiveBackgroundHints & (PlasmaCore.Types.StandardBackground
+                                                  | PlasmaCore.Types.TranslucentBackground
+                                                  | PlasmaCore.Types.ShadowBackground))
+    readonly property real ownBackgroundOpacity: Math.max(0, Math.min(100, cfg.backgroundOpacity)) / 100
+    Plasmoid.backgroundHints: backgroundHint(backgroundStyle) | PlasmaCore.Types.ConfigurableBackground
 
     toolTipMainText: String(cfg.title) || i18n("Tasks")
     toolTipSubText: tooltipText()
@@ -106,7 +169,12 @@ PlasmoidItem {
             dueWithinDays: cfg.dueWithinDays,
             showUndated: cfg.showUndated,
             hideFutureStart: cfg.hideFutureStart,
-            subtasks: String(cfg.subtasks)
+            subtasks: String(cfg.subtasks),
+            notes: notesOn,
+            journal: journalOn,
+            journalLists: selectedJournalLists,
+            journalDays: cfg.journalDays,
+            notesSort: String(cfg.notesSort)
         })
     }
 
@@ -126,7 +194,9 @@ PlasmoidItem {
         }
         if (!configured) {
             taskModel.clear()
-            counts = { open: 0, overdue: 0, today: 0, done: 0 }
+            noteModel.clear()
+            journalModel.clear()
+            counts = { open: 0, overdue: 0, today: 0, done: 0, notes: 0, journal: 0 }
             errorCode = "not_configured"
             return
         }
@@ -147,6 +217,7 @@ PlasmoidItem {
                 listErrors = res.listErrors || []
                 fetchedAt = res.fetchedAt || 0
                 lists = res.lists || []
+                journalLists = res.journalLists || []
                 loadedOnce = true
                 notifier.check()
             } else {
@@ -160,6 +231,46 @@ PlasmoidItem {
         })
     }
     property bool reloadAgain: false
+
+    // Updates in place when the order is the same: keeps scroll position and open details.
+    function fillModel(model, items) {
+        let sameOrder = items.length === model.count
+        for (let i = 0; sameOrder && i < items.length; ++i) {
+            sameOrder = model.get(i).href === items[i].href
+        }
+        if (sameOrder) {
+            for (let i = 0; i < items.length; ++i) {
+                model.set(i, items[i])
+            }
+        } else {
+            model.clear()
+            for (const item of items) {
+                model.append(item)
+            }
+        }
+    }
+
+    function entryItems(rows) {
+        return rows.map(e => ({
+                href: e.href,
+                etag: e.etag || "",
+                uid: e.uid || "",
+                kind: e.kind || "note",
+                summary: e.summary || "",
+                description: e.description || "",
+                status: e.status || "",
+                categories: e.categories || "",
+                hasDate: !!e.date,
+                date: e.date ? e.date.date : "",
+                time: e.date ? e.date.time : "",
+                section: e.section || "",
+                listHref: e.list || "",
+                listName: e.listName || "",
+                listColor: e.listColor || "",
+                recurring: !!e.recurring,
+                busy: false
+            }))
+    }
 
     function applyTasks(res) {
         const rows = res.tasks || []
@@ -190,22 +301,12 @@ PlasmoidItem {
                 parentUid: t.parent || "",
                 busy: false
             }))
-        let sameOrder = items.length === taskModel.count
-        for (let i = 0; sameOrder && i < items.length; ++i) {
-            sameOrder = taskModel.get(i).href === items[i].href
-        }
-        if (sameOrder) {
-            // Update in place: keeps scroll position and open details.
-            for (let i = 0; i < items.length; ++i) {
-                taskModel.set(i, items[i])
-            }
-        } else {
-            taskModel.clear()
-            for (const item of items) {
-                taskModel.append(item)
-            }
-        }
-        const hrefs = items.map(it => it.href)
+        fillModel(taskModel, items)
+        const notes = entryItems(res.notes || [])
+        const journal = entryItems(res.journal || [])
+        fillModel(noteModel, notes)
+        fillModel(journalModel, journal)
+        const hrefs = items.concat(notes, journal).map(it => it.href)
         if (expandedHref && hrefs.indexOf(expandedHref) < 0) {
             expandedHref = ""
         }
@@ -215,7 +316,7 @@ PlasmoidItem {
         if (editingHref && hrefs.indexOf(editingHref) < 0) {
             editingHref = ""
         }
-        counts = res.counts || { open: 0, overdue: 0, today: 0, done: 0 }
+        counts = res.counts || { open: 0, overdue: 0, today: 0, done: 0, notes: 0, journal: 0 }
     }
 
     function indexOfHref(href) {
@@ -322,6 +423,116 @@ PlasmoidItem {
                 reload()
             }
         })
+    }
+
+    // Model and row of a note or journal entry.
+    function findEntry(href) {
+        for (const model of [noteModel, journalModel]) {
+            for (let i = 0; i < model.count; ++i) {
+                if (model.get(i).href === href) {
+                    return { model: model, index: i }
+                }
+            }
+        }
+        return null
+    }
+
+    function setEntryBusy(href, busy) {
+        const found = findEntry(href)
+        if (found) {
+            found.model.setProperty(found.index, "busy", busy)
+        }
+    }
+
+    function entryError(res) {
+        return errorText(res.error === "no_summary" ? "no_text" : res.error, res.message)
+    }
+
+    // kind: "note" or "journal"; date: { date, time } or null (journal: today)
+    function addEntry(kind, summary, description, date, listHref) {
+        const target = listHref || entryTarget
+        if (!target) {
+            actionError = errorText("no_journal_list", "")
+            return
+        }
+        pendingOps += 1
+        backendItem.run("entry-add", Object.assign(commonArgs(), {
+            list: target,
+            kind: kind,
+            summary: summary || "",
+            description: description || "",
+            date: date || null
+        }), function (res) {
+            pendingOps = Math.max(0, pendingOps - 1)
+            if (!res.ok) {
+                actionError = entryError(res)
+                return
+            }
+            actionError = ""
+            reload()
+        })
+    }
+
+    function updateEntry(href, fields) {
+        setEntryBusy(href, true)
+        pendingOps += 1
+        backendItem.run("entry-update", Object.assign(commonArgs(), { href: href, set: fields }), function (res) {
+            pendingOps = Math.max(0, pendingOps - 1)
+            setEntryBusy(href, false)
+            if (!res.ok) {
+                actionError = entryError(res)
+            } else {
+                actionError = ""
+            }
+            reload()
+        })
+    }
+
+    function deleteEntry(href, etag) {
+        setEntryBusy(href, true)
+        pendingOps += 1
+        backendItem.run("delete", Object.assign(commonArgs(), { href: href, etag: etag }), function (res) {
+            pendingOps = Math.max(0, pendingOps - 1)
+            if (!res.ok) {
+                setEntryBusy(href, false)
+                actionError = errorText(res.error, res.message)
+            } else {
+                actionError = ""
+                const found = findEntry(href)
+                if (found) {
+                    found.model.remove(found.index)
+                }
+            }
+            reload()
+        })
+    }
+
+    // "2026-12-09" -> "Today", "Yesterday", "Tuesday", or the date with weekday
+    function journalDayLabel(iso) {
+        if (!iso) {
+            return i18n("No date")
+        }
+        const diff = dayDiff(iso)
+        if (diff === 0) {
+            return i18n("Today")
+        }
+        if (diff === -1) {
+            return i18n("Yesterday")
+        }
+        if (diff === 1) {
+            return i18n("Tomorrow")
+        }
+        const d = parseIso(iso)
+        const fmt = String(cfg.dateFormat).trim()
+        if (fmt) {
+            return Qt.formatDate(d, fmt)
+        }
+        if (diff < 0 && diff > -7) {
+            return Qt.formatDate(d, "dddd")
+        }
+        const sameYear = d.getFullYear() === new Date().getFullYear()
+        return Qt.formatDate(d, sameYear ? i18nc("journal day of this year, Qt syntax", "dddd, d MMMM")
+                                         : i18nc("journal day of another year, Qt syntax", "dddd, d MMMM yyyy"))
     }
 
     // ------------------------------------------------------------ helpers
@@ -489,6 +700,58 @@ PlasmoidItem {
         return texts.errorText(code, message)
     }
 
+    // ---------------------------------------------------------- background
+
+    function backgroundHint(style) {
+        switch (style) {
+        case "translucent": return PlasmaCore.Types.TranslucentBackground
+        case "shadow": return PlasmaCore.Types.ShadowBackground
+        case "custom":
+        case "none": return PlasmaCore.Types.NoBackground
+        default: return PlasmaCore.Types.StandardBackground
+        }
+    }
+
+    // Same order as Plasma's applet container: translucent before standard.
+    function backgroundStyleOf(hints) {
+        if (hints & PlasmaCore.Types.TranslucentBackground) {
+            return "translucent"
+        }
+        if (hints & PlasmaCore.Types.StandardBackground) {
+            return "standard"
+        }
+        if (hints & PlasmaCore.Types.ShadowBackground) {
+            return "shadow"
+        }
+        // Plasma knows no difference between "own panel" and "none".
+        return backgroundStyle === "custom" ? "custom" : "none"
+    }
+
+    // The edit-mode button (or a choice saved with it earlier) decides what
+    // Plasma shows; the setting follows, so the settings page tells the truth.
+    function adoptBackgroundStyle() {
+        const style = backgroundStyleOf(Plasmoid.effectiveBackgroundHints)
+        if (style !== backgroundStyle) {
+            cfg.backgroundStyle = style
+        }
+    }
+
+    // The setting changed: Plasma has to show it even if the edit-mode button
+    // was used before, otherwise its stored choice would keep winning.
+    onBackgroundStyleChanged: {
+        const wanted = backgroundHint(backgroundStyle)
+        if ((Plasmoid.effectiveBackgroundHints & ~PlasmaCore.Types.ConfigurableBackground) !== wanted) {
+            Plasmoid.userBackgroundHints = wanted
+        }
+    }
+
+    Connections {
+        target: Plasmoid
+        function onUserBackgroundHintsChanged() {
+            root.adoptBackgroundStyle()
+        }
+    }
+
     function tooltipText() {
         if (!configured) {
             return i18n("Not set up yet")
@@ -560,7 +823,8 @@ PlasmoidItem {
     Connections {
         target: Plasmoid.configuration
         function onValueChanged(key, value) {
-            if (["lastSummaryDate", "notifiedKeys", "newTaskStatus", "newTaskDue"].indexOf(key) < 0) {
+            if (["lastSummaryDate", "notifiedKeys", "newTaskStatus", "newTaskDue",
+                 "backgroundStyle", "backgroundOpacity", "lastView"].indexOf(key) < 0) {
                 configTimer.restart()
             }
         }
@@ -634,5 +898,8 @@ PlasmoidItem {
         source: "Notifier.qml"
     }
 
-    Component.onCompleted: reload()
+    Component.onCompleted: {
+        adoptBackgroundStyle()
+        reload()
+    }
 }

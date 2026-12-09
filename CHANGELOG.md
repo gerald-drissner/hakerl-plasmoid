@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 – 2026-12-09
+
+- Notes and journal as optional modules, off by default: the widget shows and edits VJOURNAL entries the way jtx Board stores them. Notes have no date, journal entries have one. Tabs at the top switch between tasks, notes and journal. Quick field for a new note or a journal entry for today, editor for title, text, date and categories. Fields the widget does not edit stay untouched.
+- New settings page “Notes and journal”: switch the modules on, choose the lists, where new entries go, how notes are sorted and how many days of the journal are shown.
+- New setting “Widget background” under Display, for the widget on the desktop: Plasma theme (frosted glass with Breeze when desktop effects are on), Plasma theme translucent, own panel with adjustable opacity, no background with shadow, no background at all.
+- The “Show/Hide background” button in Plasma’s edit mode and this setting stay in step: whatever you choose in one place shows up in the other.
+- Works the same from Plasma 6.0 to 6.8.
+
 ## 1.0.1 – 2026-12-09
 
 - On first start the “Settings…” button under “Not set up yet” was cut off. The message now sits above the list instead of inside it, and the popup and the desktop widget grow until it fits.

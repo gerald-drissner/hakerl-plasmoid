@@ -143,8 +143,8 @@ DE.update({
  "The host name is often enough. If no lists are found, enter the full address:<ul><li><b>Baïkal:</b> https://dav.example.com/dav.php/</li><li><b>Radicale:</b> https://radicale.example.com/</li><li><b>Nextcloud:</b> https://cloud.example.com/remote.php/dav/</li><li><b>mailbox.org:</b> https://dav.mailbox.org/</li></ul>Use an app password where your provider offers one.":
    "Oft genügt der Rechnername. Werden keine Listen gefunden, trag die volle Adresse ein:<ul><li><b>Baïkal:</b> https://dav.example.com/dav.php/</li><li><b>Radicale:</b> https://radicale.example.com/</li><li><b>Nextcloud:</b> https://cloud.example.com/remote.php/dav/</li><li><b>mailbox.org:</b> https://dav.mailbox.org/</li></ul>Nimm ein App-Passwort, wo dein Anbieter eines anbietet.",
  "The same tasks on your other devices": "Dieselben Aufgaben auf deinen anderen Geräten",
- "Everything stays on your CalDAV server, so every app that speaks CalDAV sees the same tasks:<ul><li><b>Android:</b> DAVx⁵ syncs the lists, jtx Board or Tasks.org shows them. All three are open source and on F-Droid.</li><li><b>iPhone, iPad, Mac:</b> add a CalDAV account in the system settings. The lists appear in Apple Reminders.</li><li><b>Linux and Windows:</b> Thunderbird shows the tasks in its task view. On Linux also Evolution, KOrganizer and Merkuro.</li><li><b>Web:</b> the web interface of your server, if it has one, for example Nextcloud Tasks.</li></ul>Notes and journals, for example from jtx Board, stay on the server. This widget shows tasks only.":
-   "Alles liegt auf deinem CalDAV-Server, darum sieht jede App, die CalDAV spricht, dieselben Aufgaben:<ul><li><b>Android:</b> DAVx⁵ gleicht die Listen ab, jtx Board oder Tasks.org zeigt sie an. Alle drei sind Open Source und bei F-Droid zu haben.</li><li><b>iPhone, iPad, Mac:</b> in den Systemeinstellungen ein CalDAV-Konto anlegen. Die Listen erscheinen in Apples Erinnerungen.</li><li><b>Linux und Windows:</b> Thunderbird zeigt die Aufgaben in seiner Aufgabenansicht. Unter Linux gehen auch Evolution, KOrganizer und Merkuro.</li><li><b>Im Browser:</b> die Weboberfläche deines Servers, falls er eine hat, zum Beispiel Nextcloud Tasks.</li></ul>Notizen und Journale, etwa aus jtx Board, bleiben auf dem Server. Dieses Widget zeigt nur Aufgaben.",
+ "Everything stays on your CalDAV server, so every app that speaks CalDAV sees the same tasks:<ul><li><b>Android:</b> DAVx⁵ syncs the lists, jtx Board or Tasks.org shows them. All three are open source and on F-Droid.</li><li><b>iPhone, iPad, Mac:</b> add a CalDAV account in the system settings. The lists appear in Apple Reminders.</li><li><b>Linux and Windows:</b> Thunderbird shows the tasks in its task view. On Linux also Evolution, KOrganizer and Merkuro.</li><li><b>Web:</b> the web interface of your server, if it has one, for example Nextcloud Tasks.</li></ul>Notes and journal entries from jtx Board can be shown too: switch them on under “Notes and journal”.":
+   "Alles liegt auf deinem CalDAV-Server, darum sieht jede App, die CalDAV spricht, dieselben Aufgaben:<ul><li><b>Android:</b> DAVx⁵ gleicht die Listen ab, jtx Board oder Tasks.org zeigt sie an. Alle drei sind Open Source und bei F-Droid zu haben.</li><li><b>iPhone, iPad, Mac:</b> in den Systemeinstellungen ein CalDAV-Konto anlegen. Die Listen erscheinen in Apples Erinnerungen.</li><li><b>Linux und Windows:</b> Thunderbird zeigt die Aufgaben in seiner Aufgabenansicht. Unter Linux gehen auch Evolution, KOrganizer und Merkuro.</li><li><b>Im Browser:</b> die Weboberfläche deines Servers, falls er eine hat, zum Beispiel Nextcloud Tasks.</li></ul>Notizen und Journaleinträge aus jtx Board kann das Widget auch zeigen: einschalten unter „Notizen und Journal“.",
  "What you need": "Was du brauchst",
  "Plasma 6, <b>python3</b> and <b>kdialog</b> (to enter the password). Recommended: <b>python3-dbus</b>. The <b>Server</b> page checks this for you and shows the install command for your system.<br>Kubuntu, Debian: <tt>sudo apt install python3 kdialog python3-dbus</tt>":
    "Plasma 6, <b>python3</b> und <b>kdialog</b> (für die Passworteingabe). Empfohlen: <b>python3-dbus</b>. Die Seite <b>Server</b> prüft das für dich und zeigt den passenden Installationsbefehl für dein System.<br>Kubuntu, Debian: <tt>sudo apt install python3 kdialog python3-dbus</tt>",
@@ -180,4 +180,67 @@ DE.update({
  "Recommended: <b>python3-dbus</b>, so the password goes to KWallet without a detour.": "Empfohlen: <b>python3-dbus</b>, damit das Passwort ohne Umweg in KWallet landet.",
  "Check again": "Erneut prüfen",
  "✓ Everything this widget needs is installed.": "✓ Alles, was dieses Widget braucht, ist installiert.",
+})
+
+DE.update({
+ "Widget background": "Widget-Hintergrund",
+ "Background:": "Hintergrund:",
+ "Plasma theme (frosted glass with Breeze)": "Plasma-Design (Milchglas bei Breeze)",
+ "Plasma theme, translucent": "Plasma-Design, durchscheinend",
+ "Own panel with adjustable opacity": "Eigene Fläche mit einstellbarer Deckkraft",
+ "No background, with shadow": "Ohne Hintergrund, mit Schatten",
+ "No background, no shadow": "Ohne Hintergrund, ohne Schatten",
+ "Opacity:": "Deckkraft:",
+ "With desktop effects switched on, Breeze shows the theme background as frosted glass. The own panel takes its colour from the colour scheme. The button “Show/Hide background” in Plasma’s edit mode changes this setting too.":
+   "Mit eingeschalteten Desktop-Effekten zeigt Breeze den Design-Hintergrund als Milchglas. Die eigene Fläche nimmt ihre Farbe aus dem Farbschema. Der Knopf „Hintergrund anzeigen/ausblenden“ im Bearbeitungsmodus von Plasma ändert diese Einstellung mit.",
+ "Only for the widget on the desktop. In the panel the popup always has the background of the Plasma theme.":
+   "Nur für das Widget auf der Arbeitsfläche. Im Panel hat das Aufklappfenster immer den Hintergrund des Plasma-Designs.",
+})
+
+# Notes and journal (1.2.0)
+DE.update({
+ "Notes and journal": "Notizen und Journal",
+ "Notes": "Notizen", "Journal": "Journal", "Tasks (always)": "Aufgaben (immer)",
+ "journal status\x04Cancelled": "Abgesagt", "journal status\x04Draft": "Entwurf",
+ "Delete this journal entry for good?": "Diesen Journaleintrag endgültig löschen?",
+ "Delete this note for good?": "Diese Notiz endgültig löschen?",
+ "Text": "Text", "Date:": "Datum:", "Date": "Datum", "Categories:": "Kategorien:",
+ "separated by commas": "mit Komma getrennt",
+ "This account has no list for notes and journal entries yet. In Baïkal, tick “Notes” for a calendar. DAVx⁵ and jtx Board can create such a list too.":
+   "Dieses Konto hat noch keine Liste für Notizen und Journaleinträge. In Baïkal setzt du dafür bei einem Kalender das Häkchen „Notes“. Auch DAVx⁵ und jtx Board können so eine Liste anlegen.",
+ "New note…": "Neue Notiz …",
+ "New journal entry for %1…": "Neuer Journaleintrag für %1 …",
+ "New journal entry for today…": "Neuer Journaleintrag für heute …",
+ "Add journal entry": "Journaleintrag anlegen", "Add note": "Notiz anlegen",
+ "No journal entries": "Keine Journaleinträge", "No notes": "Keine Notizen",
+ ("Nothing written in the last day.", "Nothing written in the last %1 days."):
+   ["Seit gestern nichts geschrieben.", "In den letzten %1 Tagen nichts geschrieben."],
+ "Write a new entry into the field above.": "Neue Einträge schreibst du oben ins Feld.",
+ "Write a new note into the field above.": "Neue Notizen schreibst du oben ins Feld.",
+ ("%1 note", "%1 notes"): ["%1 Notiz", "%1 Notizen"],
+ ("%1 entry", "%1 entries"): ["%1 Eintrag", "%1 Einträge"],
+ "There is no writable list for notes and journal entries.": "Es gibt keine beschreibbare Liste für Notizen und Journaleinträge.",
+ "A note needs a title or some text.": "Eine Notiz braucht einen Titel oder etwas Text.",
+ "This entry is not a task.": "Dieser Eintrag ist keine Aufgabe.",
+ "This entry is not a note or journal entry.": "Dieser Eintrag ist weder Notiz noch Journaleintrag.",
+ "Set up the server first.": "Richte zuerst den Server ein.",
+ "This account has no list for notes and journal entries yet.": "Dieses Konto hat noch keine Liste für Notizen und Journaleinträge.",
+ ("%1 list for notes and journal entries found.", "%1 lists for notes and journal entries found."):
+   ["%1 Liste für Notizen und Journaleinträge gefunden.", "%1 Listen für Notizen und Journaleinträge gefunden."],
+ "Notes and journal entries are stored the way jtx Board stores them: notes without a date, journal entries with one. With more than one switched on, tabs at the top of the widget switch between tasks, notes and journal.":
+   "Notizen und Journaleinträge liegen so auf dem Server, wie jtx Board sie speichert: Notizen ohne Datum, Journaleinträge mit Datum. Ist mehr als eines eingeschaltet, wechselst du oben im Widget über Reiter zwischen Aufgaben, Notizen und Journal.",
+ "Lists for notes and journal": "Listen für Notizen und Journal",
+ "Load the lists to choose.": "Lade die Listen, um auszuwählen.",
+ "Load lists": "Listen laden",
+ "New entries go to:": "Neue Einträge kommen in:",
+ "In Baïkal a calendar takes notes and journal entries only when “Notes” is ticked for it in the admin area. DAVx⁵ and jtx Board can also create such a list on the server.":
+   "In Baïkal nimmt ein Kalender Notizen und Journaleinträge nur an, wenn im Verwaltungsbereich bei ihm „Notes“ angehakt ist. DAVx⁵ und jtx Board können so eine Liste auch selbst auf dem Server anlegen.",
+ "Sort notes by:": "Notizen sortieren nach:",
+ "Last change, newest first": "Letzter Änderung, neueste zuerst",
+ "Created, newest first": "Anlage, neueste zuerst",
+ "Journal shows:": "Journal zeigt:",
+ "all entries": "alle Einträge",
+ ("the last day", "the last %1 days"): ["den letzten Tag", "die letzten %1 Tage"],
+ "journal day of this year, Qt syntax\x04dddd, d MMMM": "dddd, d. MMMM",
+ "journal day of another year, Qt syntax\x04dddd, d MMMM yyyy": "dddd, d. MMMM yyyy",
 })
