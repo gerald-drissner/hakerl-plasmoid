@@ -14,9 +14,9 @@ ConfigModel {
         source: "config/ConfigDisplay.qml"
     }
     ConfigCategory {
-        name: i18n("Notes and journal")
-        icon: "view-pim-notes"
-        source: "config/ConfigNotes.qml"
+        name: i18n("Content")
+        icon: "view-pim-tasks"
+        source: "config/ConfigContent.qml"
     }
     ConfigCategory {
         name: i18n("Panel")

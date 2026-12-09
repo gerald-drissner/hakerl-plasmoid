@@ -49,9 +49,10 @@
     </group>
 
     <group name="Modules">
-        <!-- Tasks are always on; notes and journal (VJOURNAL, as in jtx Board) only when switched on -->
-        <entry name="showNotes" type="Bool"><default>false</default></entry>
-        <entry name="showJournal" type="Bool"><default>false</default></entry>
+        <!-- Tasks, notes and journal (VJOURNAL, as in jtx Board); at least one stays on, otherwise tasks -->
+        <entry name="showTasks" type="Bool"><default>true</default></entry>
+        <entry name="showNotes" type="Bool"><default>true</default></entry>
+        <entry name="showJournal" type="Bool"><default>true</default></entry>
         <entry name="selectedJournalLists" type="StringList"><default></default></entry>
         <entry name="defaultJournalList" type="String"><default></default></entry>
         <entry name="journalDays" type="Int"><default>30</default><min>0</min><max>3650</max></entry>

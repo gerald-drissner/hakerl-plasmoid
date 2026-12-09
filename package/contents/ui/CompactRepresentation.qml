@@ -10,7 +10,8 @@ MouseArea {
     id: compact
 
     readonly property int count: root.badgeCount
-    readonly property bool showBadge: String(root.cfg.badgeMode) !== "none"
+    // The badge counts tasks; with tasks switched off there is none.
+    readonly property bool showBadge: root.tasksOn && String(root.cfg.badgeMode) !== "none"
                                       && (count > 0 || !root.cfg.hideBadgeWhenZero)
                                       && root.configured
 

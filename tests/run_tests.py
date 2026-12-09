@@ -35,6 +35,11 @@ if os.environ.get("TEST_DB"):
     with sqlite3.connect(os.environ["TEST_DB"]) as db:
         db.execute("DELETE FROM calendarobjects")
         db.execute("DELETE FROM calendarchanges")
+else:
+    # any other throwaway server (Radicale): clear what an interrupted earlier run left behind
+    r0 = call("tasks", showCompleted="always", notes=True, journal=True, journalDays=0)
+    for item in r0.get("tasks", []) + r0.get("notes", []) + r0.get("journal", []):
+        call("delete", href=item["href"])
 
 r = call("lists"); check("lists ok", r["ok"], r)
 names = [l["name"] for l in r.get("lists", [])]
@@ -167,6 +172,9 @@ r = call("tasks", notes=True, journal=True, journalDays=30)
 check("journal days filter", j2 not in [e["href"] for e in r["journal"]] and j1 in [e["href"] for e in r["journal"]], [e["summary"] for e in r["journal"]])
 r = call("tasks")
 check("entries off by default", r["notes"] == [] and r["journal"] == [] and r["counts"]["notes"] == 0, {k: r.get(k) for k in ("notes", "journal")})
+r = call("tasks", tasks=False, notes=True, journal=True, journalDays=0)
+check("tasks switched off", r["ok"] and r["tasks"] == [] and r["counts"]["open"] == 0 and len(r["notes"]) >= 2
+      and len(r["journal"]) >= 2, {k: (len(r[k]) if isinstance(r.get(k), list) else r.get(k)) for k in ("tasks", "notes", "journal", "counts")})
 r = call("tasks", notes=True, notesSort="title", journalLists=[notiz["href"]])
 titles = [(e["summary"] or e["description"]) for e in r["notes"]]
 check("notes sorted by title", titles == sorted(titles, key=str.casefold), titles)

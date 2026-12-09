@@ -12,6 +12,7 @@ import ".."
 KCM.SimpleKCM {
     id: page
 
+    property alias cfg_showTasks: tasksBox.checked
     property alias cfg_showNotes: notesBox.checked
     property alias cfg_showJournal: journalBox.checked
     property var cfg_selectedJournalLists: []
@@ -23,6 +24,8 @@ KCM.SimpleKCM {
     property bool listsLoaded: false
     property string statusText: ""
     property int statusType: Kirigami.MessageType.Information
+    // set when the last area was switched off and tasks came back on
+    property bool fellBack: false
 
     readonly property bool anyOn: notesBox.checked || journalBox.checked
     readonly property bool serverReady: String(Plasmoid.configuration.serverUrl).trim() !== ""
@@ -63,6 +66,16 @@ KCM.SimpleKCM {
         cfg_selectedJournalLists = all ? [] : current
     }
 
+    // At least one area stays on. Switching off the last one brings the tasks back.
+    function keepOneOn() {
+        if (!tasksBox.checked && !notesBox.checked && !journalBox.checked) {
+            tasksBox.checked = true
+            fellBack = true
+        } else if (tasksBox.checked && (notesBox.checked || journalBox.checked)) {
+            fellBack = false
+        }
+    }
+
     function loadLists() {
         if (!serverReady) {
             statusType = Kirigami.MessageType.Information
@@ -99,25 +112,33 @@ KCM.SimpleKCM {
     Kirigami.FormLayout {
 
         QQC2.CheckBox {
+            id: tasksBox
             Kirigami.FormData.label: i18n("Show:")
-            text: i18n("Tasks (always)")
-            checked: true
-            enabled: false
+            text: i18n("Tasks")
+            onToggled: page.keepOneOn()
         }
         QQC2.CheckBox {
             id: notesBox
             text: i18n("Notes")
+            onToggled: page.keepOneOn()
         }
         QQC2.CheckBox {
             id: journalBox
             text: i18n("Journal")
+            onToggled: page.keepOneOn()
+        }
+        Kirigami.InlineMessage {
+            Layout.fillWidth: true
+            visible: page.fellBack
+            type: Kirigami.MessageType.Warning
+            text: i18n("At least one of the three has to stay on, so the tasks are switched on again.")
         }
         QQC2.Label {
             Layout.maximumWidth: Kirigami.Units.gridUnit * 22
             wrapMode: Text.Wrap
             font: Kirigami.Theme.smallFont
             opacity: 0.75
-            text: i18n("Notes and journal entries are stored the way jtx Board stores them: notes without a date, journal entries with one. With more than one switched on, tabs at the top of the widget switch between tasks, notes and journal.")
+            text: i18n("Notes and journal entries are stored the way jtx Board stores them: notes without a date, journal entries with one. With more than one area switched on, tabs at the top of the widget switch between them.")
         }
 
         Kirigami.Separator {
@@ -311,6 +332,7 @@ KCM.SimpleKCM {
     property var cfg_fontScaleDefault
     property var cfg_backgroundStyleDefault
     property var cfg_backgroundOpacityDefault
+    property var cfg_showTasksDefault
     property var cfg_showNotesDefault
     property var cfg_showJournalDefault
     property var cfg_selectedJournalListsDefault

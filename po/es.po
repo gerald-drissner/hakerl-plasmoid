@@ -1,0 +1,1534 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hakerl\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: contents/config/config.qml:7
+msgid "Server"
+msgstr "Servidor"
+
+#: contents/config/config.qml:12 contents/ui/config/ConfigContent.qml:215
+msgid "Display"
+msgstr "Visualización"
+
+#: contents/config/config.qml:17
+msgid "Content"
+msgstr "Contenido"
+
+#: contents/config/config.qml:22
+msgid "Panel"
+msgstr "Panel"
+
+#: contents/config/config.qml:27
+msgid "Behavior"
+msgstr "Comportamiento"
+
+#: contents/config/config.qml:32
+msgid "Help"
+msgstr "Ayuda"
+
+#: contents/ui/AddBar.qml:56
+msgid "New task…"
+msgstr "Nueva tarea…"
+
+#: contents/ui/AddBar.qml:56 contents/ui/EntryView.qml:74
+msgid "No writable list"
+msgstr "Ninguna lista editable"
+
+#: contents/ui/AddBar.qml:81 contents/ui/AddBar.qml:84
+#: contents/ui/config/ConfigDisplay.qml:82
+msgid "Due date"
+msgstr "Fecha de vencimiento"
+
+#: contents/ui/AddBar.qml:94 contents/ui/AddBar.qml:97
+#: contents/ui/TaskDelegate.qml:555 contents/ui/config/ConfigDisplay.qml:83
+msgid "Priority"
+msgstr "Prioridad"
+
+#: contents/ui/AddBar.qml:106 contents/ui/EntryView.qml:119
+msgid "List: %1"
+msgstr "Lista: %1"
+
+#: contents/ui/AddBar.qml:106 contents/ui/AddBar.qml:109
+#: contents/ui/EntryView.qml:119 contents/ui/EntryView.qml:122
+#: contents/ui/config/ConfigDisplay.qml:97
+msgid "List"
+msgstr "Lista"
+
+#: contents/ui/AddBar.qml:127 contents/ui/AddBar.qml:130
+msgid "Add task"
+msgstr "Añadir tarea"
+
+#: contents/ui/AddBar.qml:137 contents/ui/TaskDelegate.qml:516
+#: contents/ui/config/ConfigBehavior.qml:32
+#: contents/ui/config/ConfigDisplay.qml:244
+#: contents/ui/config/ConfigDisplay.qml:246 contents/ui/main.qml:539
+#: contents/ui/main.qml:627 contents/ui/main.qml:651
+msgid "Today"
+msgstr "Hoy"
+
+#: contents/ui/AddBar.qml:142 contents/ui/TaskDelegate.qml:520
+#: contents/ui/config/ConfigBehavior.qml:33 contents/ui/main.qml:545
+#: contents/ui/main.qml:629 contents/ui/main.qml:652
+msgid "Tomorrow"
+msgstr "Mañana"
+
+#: contents/ui/AddBar.qml:146 contents/ui/TaskDelegate.qml:524
+msgid "This weekend"
+msgstr "Este fin de semana"
+
+#: contents/ui/AddBar.qml:150 contents/ui/TaskDelegate.qml:528
+msgid "Next week"
+msgstr "La próxima semana"
+
+#: contents/ui/AddBar.qml:154
+msgid "Pick a date…"
+msgstr "Elegir fecha…"
+
+#: contents/ui/AddBar.qml:160 contents/ui/DatePicker.qml:181
+#: contents/ui/EntryDelegate.qml:336 contents/ui/TaskDelegate.qml:399
+#: contents/ui/TaskDelegate.qml:406 contents/ui/TaskDelegate.qml:409
+#: contents/ui/TaskDelegate.qml:533 contents/ui/config/ConfigBehavior.qml:31
+#: contents/ui/main.qml:535
+msgid "No date"
+msgstr "Sin fecha"
+
+#: contents/ui/AddBar.qml:170 contents/ui/TaskDelegate.qml:436
+#: contents/ui/TaskDelegate.qml:557
+msgid "High"
+msgstr "Alta"
+
+#: contents/ui/AddBar.qml:176 contents/ui/TaskDelegate.qml:436
+#: contents/ui/TaskDelegate.qml:561
+msgid "Medium"
+msgstr "Media"
+
+#: contents/ui/AddBar.qml:182 contents/ui/TaskDelegate.qml:436
+#: contents/ui/TaskDelegate.qml:565
+msgid "Low"
+msgstr "Baja"
+
+#: contents/ui/AddBar.qml:188 contents/ui/TaskDelegate.qml:569
+msgid "None"
+msgstr "Ninguna"
+
+#: contents/ui/DatePicker.qml:91
+msgid "Previous month"
+msgstr "Mes anterior"
+
+#: contents/ui/DatePicker.qml:103
+msgid "Next month"
+msgstr "Mes siguiente"
+
+#: contents/ui/DatePicker.qml:163
+msgid "Time (optional):"
+msgstr "Hora (opcional):"
+
+#: contents/ui/DatePicker.qml:168
+msgctxt "time placeholder"
+msgid "hh:mm"
+msgstr "hh:mm"
+
+#: contents/ui/DatePicker.qml:195 contents/ui/EntryDelegate.qml:237
+#: contents/ui/EntryDelegate.qml:369 contents/ui/TaskDelegate.qml:304
+#: contents/ui/TaskDelegate.qml:452
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: contents/ui/DatePicker.qml:205
+msgid "OK"
+msgstr "Aceptar"
+
+#: contents/ui/EntryDelegate.qml:114
+msgctxt "journal status"
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#: contents/ui/EntryDelegate.qml:114
+msgctxt "journal status"
+msgid "Draft"
+msgstr "Borrador"
+
+#: contents/ui/EntryDelegate.qml:207 contents/ui/TaskDelegate.qml:251
+msgid "Edit"
+msgstr "Editar"
+
+#: contents/ui/EntryDelegate.qml:212 contents/ui/EntryDelegate.qml:248
+#: contents/ui/TaskDelegate.qml:265 contents/ui/TaskDelegate.qml:315
+msgid "Delete"
+msgstr "Eliminar"
+
+#: contents/ui/EntryDelegate.qml:226
+msgid "Delete this journal entry for good?"
+msgstr "¿Eliminar esta entrada del diario definitivamente?"
+
+#: contents/ui/EntryDelegate.qml:226
+msgid "Delete this note for good?"
+msgstr "¿Eliminar esta nota definitivamente?"
+
+#: contents/ui/EntryDelegate.qml:302 contents/ui/config/ConfigContent.qml:226
+#: contents/ui/config/ConfigDisplay.qml:84
+msgid "Title"
+msgstr "Título"
+
+#: contents/ui/EntryDelegate.qml:312
+msgid "Text"
+msgstr "Texto"
+
+#: contents/ui/EntryDelegate.qml:324
+msgid "Date:"
+msgstr "Fecha:"
+
+#: contents/ui/EntryDelegate.qml:345
+msgid "Categories:"
+msgstr "Categorías:"
+
+#: contents/ui/EntryDelegate.qml:353
+msgid "separated by commas"
+msgstr "separadas por comas"
+
+#: contents/ui/EntryDelegate.qml:364 contents/ui/TaskDelegate.qml:447
+msgid "Save"
+msgstr "Guardar"
+
+#: contents/ui/EntryDelegate.qml:411 contents/ui/TaskDelegate.qml:506
+msgid "Edit…"
+msgstr "Editar…"
+
+#: contents/ui/EntryDelegate.qml:420 contents/ui/TaskDelegate.qml:581
+msgid "Delete…"
+msgstr "Eliminar…"
+
+#: contents/ui/EntryView.qml:54
+msgid ""
+"This account has no list for notes and journal entries yet. In Baïkal, tick "
+"“Notes” for a calendar. DAVx⁵ and jtx Board can create such a list too. If "
+"you do not need notes or journal, switch them off under Settings → Content."
+msgstr ""
+"Esta cuenta aún no tiene ninguna lista para notas y entradas de diario. En "
+"Baïkal, marca «Notes» en un calendario. DAVx⁵ y jtx Board también pueden "
+"crear una lista así. Si no necesitas notas ni diario, desactívalos en "
+"Configuración → Contenido."
+
+#: contents/ui/EntryView.qml:77
+msgid "New note…"
+msgstr "Nueva nota…"
+
+#: contents/ui/EntryView.qml:79
+msgid "New journal entry for %1…"
+msgstr "Nueva entrada del diario para %1…"
+
+#: contents/ui/EntryView.qml:80
+msgid "New journal entry for today…"
+msgstr "Nueva entrada del diario para hoy…"
+
+#: contents/ui/EntryView.qml:107 contents/ui/EntryView.qml:110
+msgid "Date"
+msgstr "Fecha"
+
+#: contents/ui/EntryView.qml:140 contents/ui/EntryView.qml:143
+msgid "Add journal entry"
+msgstr "Añadir entrada al diario"
+
+#: contents/ui/EntryView.qml:140 contents/ui/EntryView.qml:143
+msgid "Add note"
+msgstr "Añadir nota"
+
+#: contents/ui/EntryView.qml:207
+msgid "No journal entries"
+msgstr "No hay entradas en el diario"
+
+#: contents/ui/EntryView.qml:207
+msgid "No notes"
+msgstr "No hay notas"
+
+#: contents/ui/EntryView.qml:210
+msgid "Nothing written in the last day."
+msgid_plural "Nothing written in the last %1 days."
+msgstr[0] "No se ha escrito nada en el último día."
+msgstr[1] "No se ha escrito nada en los últimos %1 días."
+
+#: contents/ui/EntryView.qml:213
+msgid "Write a new entry into the field above."
+msgstr "Escribe una nueva entrada en el campo de arriba."
+
+#: contents/ui/EntryView.qml:214
+msgid "Write a new note into the field above."
+msgstr "Escribe una nueva nota en el campo de arriba."
+
+#: contents/ui/FullRepresentation.qml:126 contents/ui/main.qml:793
+msgid "%1 note"
+msgid_plural "%1 notes"
+msgstr[0] "%1 nota"
+msgstr[1] "%1 notas"
+
+#: contents/ui/FullRepresentation.qml:127
+msgid "%1 entry"
+msgid_plural "%1 entries"
+msgstr[0] "%1 entrada"
+msgstr[1] "%1 entradas"
+
+#: contents/ui/FullRepresentation.qml:130
+msgid "%1 open · %2 overdue"
+msgstr "%1 pendientes · %2 vencidas"
+
+#: contents/ui/FullRepresentation.qml:131
+msgid "%1 open"
+msgid_plural "%1 open"
+msgstr[0] "%1 pendiente"
+msgstr[1] "%1 pendientes"
+
+#: contents/ui/FullRepresentation.qml:141
+#: contents/ui/FullRepresentation.qml:144 contents/ui/main.qml:159
+msgid "Refresh"
+msgstr "Actualizar"
+
+#: contents/ui/FullRepresentation.qml:155
+#: contents/ui/FullRepresentation.qml:158
+#: contents/ui/FullRepresentation.qml:176
+msgid "Settings"
+msgstr "Configuración"
+
+#: contents/ui/FullRepresentation.qml:171
+#: contents/ui/FullRepresentation.qml:438
+msgid "Offline view. %1"
+msgstr "Vista sin conexión. %1"
+
+#: contents/ui/FullRepresentation.qml:181
+msgid "Retry"
+msgstr "Reintentar"
+
+#: contents/ui/FullRepresentation.qml:206
+msgid "One list could not be loaded."
+msgid_plural "%1 lists could not be loaded."
+msgstr[0] "No se pudo cargar una lista."
+msgstr[1] "No se pudieron cargar %1 listas."
+
+#: contents/ui/FullRepresentation.qml:374
+msgid "Nothing to do"
+msgstr "Nada pendiente"
+
+#: contents/ui/FullRepresentation.qml:374 contents/ui/main.qml:785
+msgid "Not set up yet"
+msgstr "Aún sin configurar"
+
+#: contents/ui/FullRepresentation.qml:376
+msgid "Type a new task into the field above."
+msgstr "Escribe una nueva tarea en el campo de arriba."
+
+#: contents/ui/FullRepresentation.qml:377
+msgid "Enter your CalDAV server and user name in the settings."
+msgstr ""
+"Introduce tu servidor CalDAV y tu nombre de usuario en la configuración."
+
+#: contents/ui/FullRepresentation.qml:383
+msgid "Settings…"
+msgstr "Configuración…"
+
+#: contents/ui/FullRepresentation.qml:419
+msgid "Last synced %1 (offline)"
+msgstr "Última sincronización %1 (sin conexión)"
+
+#: contents/ui/FullRepresentation.qml:419
+msgid "Synced %1"
+msgstr "Sincronizado %1"
+
+#: contents/ui/FullRepresentation.qml:421
+msgid "saving…"
+msgstr "guardando…"
+
+#: contents/ui/FullRepresentation.qml:439
+msgid "Syncing…"
+msgstr "Sincronizando…"
+
+#: contents/ui/FullRepresentation.qml:443
+msgid "Everything synced. Next sync in under a minute. Click to sync now."
+msgstr ""
+"Todo sincronizado. Próxima sincronización en menos de un minuto. Haz clic "
+"para sincronizar ahora."
+
+#: contents/ui/FullRepresentation.qml:444
+msgid "Everything synced. Next sync in about %1 minute. Click to sync now."
+msgid_plural ""
+"Everything synced. Next sync in about %1 minutes. Click to sync now."
+msgstr[0] ""
+"Todo sincronizado. Próxima sincronización en aproximadamente %1 minuto. Haz "
+"clic para sincronizar ahora."
+msgstr[1] ""
+"Todo sincronizado. Próxima sincronización en aproximadamente %1 minutos. Haz"
+" clic para sincronizar ahora."
+
+#: contents/ui/TaskDelegate.qml:117
+msgid "Mark as not done: %1"
+msgstr "Marcar como no hecha: %1"
+
+#: contents/ui/TaskDelegate.qml:118
+msgid "Mark as done: %1"
+msgstr "Marcar como hecha: %1"
+
+#: contents/ui/TaskDelegate.qml:256
+msgid "Subtask"
+msgstr "Subtarea"
+
+#: contents/ui/TaskDelegate.qml:274
+msgid "New subtask…"
+msgstr "Nueva subtarea…"
+
+#: contents/ui/TaskDelegate.qml:293
+msgid "Delete this task for good?"
+msgstr "¿Eliminar esta tarea definitivamente?"
+
+#: contents/ui/TaskDelegate.qml:379
+msgid "Description"
+msgstr "Descripción"
+
+#: contents/ui/TaskDelegate.qml:390
+msgid "Due:"
+msgstr "Vence:"
+
+#: contents/ui/TaskDelegate.qml:417 contents/ui/config/ConfigDisplay.qml:173
+msgid "Status:"
+msgstr "Estado:"
+
+#: contents/ui/TaskDelegate.qml:430
+msgid "Priority:"
+msgstr "Prioridad:"
+
+#: contents/ui/TaskDelegate.qml:436
+msgid "No priority"
+msgstr "Sin prioridad"
+
+#: contents/ui/TaskDelegate.qml:501
+msgid "Mark as not done"
+msgstr "Marcar como no hecha"
+
+#: contents/ui/TaskDelegate.qml:501
+msgid "Mark as done"
+msgstr "Marcar como hecha"
+
+#: contents/ui/TaskDelegate.qml:514
+msgid "Due"
+msgstr "Vencimiento"
+
+#: contents/ui/TaskDelegate.qml:540
+msgid "Status"
+msgstr "Estado"
+
+#: contents/ui/TaskDelegate.qml:574
+msgid "Add subtask…"
+msgstr "Añadir subtarea…"
+
+#: contents/ui/Texts.qml:16
+msgid "Enter the server address and your user name in the settings."
+msgstr ""
+"Introduce la dirección del servidor y tu nombre de usuario en la "
+"configuración."
+
+#: contents/ui/Texts.qml:17
+msgid "No server address set."
+msgstr "No hay ninguna dirección de servidor."
+
+#: contents/ui/Texts.qml:18
+msgid "The server address is not valid."
+msgstr "La dirección del servidor no es válida."
+
+#: contents/ui/Texts.qml:19
+msgid "No user name set."
+msgstr "No hay ningún nombre de usuario."
+
+#: contents/ui/Texts.qml:20
+msgid "No password stored yet. Open the settings and store it in KWallet."
+msgstr ""
+"Aún no hay ninguna contraseña guardada. Abre la configuración y guárdala en "
+"KWallet."
+
+#: contents/ui/Texts.qml:21
+msgid "KWallet is not available."
+msgstr "KWallet no está disponible."
+
+#: contents/ui/Texts.qml:22
+msgid "Access to KWallet was denied."
+msgstr "Se denegó el acceso a KWallet."
+
+#: contents/ui/Texts.qml:23
+msgid "The password could not be stored in KWallet."
+msgstr "No se pudo guardar la contraseña en KWallet."
+
+#: contents/ui/Texts.qml:24
+msgid "kdialog is missing. Please install it."
+msgstr "Falta kdialog. Instálalo, por favor."
+
+#: contents/ui/Texts.qml:25
+msgid "Cancelled."
+msgstr "Cancelado."
+
+#: contents/ui/Texts.qml:26
+msgid "Login failed. Check the user name and the stored password."
+msgstr ""
+"Error al iniciar sesión. Comprueba el nombre de usuario y la contraseña "
+"guardada."
+
+#: contents/ui/Texts.qml:27
+msgid "The server refused access."
+msgstr "El servidor denegó el acceso."
+
+#: contents/ui/Texts.qml:28
+msgid "Not found on the server. It may have been deleted elsewhere."
+msgstr ""
+"No se encontró en el servidor. Puede que se haya eliminado en otro lugar."
+
+#: contents/ui/Texts.qml:29
+msgid "The task was changed elsewhere at the same time. Please try again."
+msgstr ""
+"La tarea se modificó en otro lugar al mismo tiempo. Inténtalo de nuevo."
+
+#: contents/ui/Texts.qml:30
+msgid "Secure connection failed (certificate): %1"
+msgstr "Falló la conexión segura (certificado): %1"
+
+#: contents/ui/Texts.qml:31
+msgid "Server name not found."
+msgstr "No se encontró el nombre del servidor."
+
+#: contents/ui/Texts.qml:32
+msgid "The server did not answer in time."
+msgstr "El servidor no respondió a tiempo."
+
+#: contents/ui/Texts.qml:33
+msgid "No connection to the server."
+msgstr "No hay conexión con el servidor."
+
+#: contents/ui/Texts.qml:34
+msgid "The server redirected to another host. Stopped for safety."
+msgstr "El servidor redirigió a otro host. Se detuvo por seguridad."
+
+#: contents/ui/Texts.qml:35
+msgid "Too many redirects."
+msgstr "Demasiadas redirecciones."
+
+#: contents/ui/Texts.qml:37
+msgid "No CalDAV account found at this address."
+msgstr "No se encontró ninguna cuenta CalDAV en esta dirección."
+
+#: contents/ui/Texts.qml:38
+msgid "Server error (%1)."
+msgstr "Error del servidor (%1)."
+
+#: contents/ui/Texts.qml:39
+msgid "Unexpected answer from the server (%1)."
+msgstr "Respuesta inesperada del servidor (%1)."
+
+#: contents/ui/Texts.qml:40
+msgid "The server sent an answer that could not be read."
+msgstr "El servidor envió una respuesta que no se pudo leer."
+
+#: contents/ui/Texts.qml:41
+msgid "There is no writable task list."
+msgstr "No hay ninguna lista de tareas editable."
+
+#: contents/ui/Texts.qml:42
+msgid "The task needs a title."
+msgstr "La tarea necesita un título."
+
+#: contents/ui/Texts.qml:43
+msgid "The date is not valid."
+msgstr "La fecha no es válida."
+
+#: contents/ui/Texts.qml:44
+msgid "There is no writable list for notes and journal entries."
+msgstr "No hay ninguna lista editable para notas y entradas de diario."
+
+#: contents/ui/Texts.qml:45
+msgid "A note needs a title or some text."
+msgstr "Una nota necesita un título o algo de texto."
+
+#: contents/ui/Texts.qml:46
+msgid "This entry is not a task."
+msgstr "Esta entrada no es una tarea."
+
+#: contents/ui/Texts.qml:47
+msgid "This entry is not a note or journal entry."
+msgstr "Esta entrada no es una nota ni una entrada de diario."
+
+#: contents/ui/Texts.qml:48
+msgid "Python 3 is missing. Please install the package python3."
+msgstr "Falta Python 3. Instala el paquete python3, por favor."
+
+#: contents/ui/Texts.qml:49
+msgid "The helper program failed: %1"
+msgstr "El programa auxiliar falló: %1"
+
+#: contents/ui/Texts.qml:50
+msgid "Error: %1"
+msgstr "Error: %1"
+
+#: contents/ui/Texts.qml:50
+msgid "Unknown error (%1)."
+msgstr "Error desconocido (%1)."
+
+#: contents/ui/config/ConfigBehavior.qml:27
+msgid "New tasks are due:"
+msgstr "Las tareas nuevas vencen:"
+
+#: contents/ui/config/ConfigBehavior.qml:40
+msgid "Status of new tasks:"
+msgstr "Estado de las tareas nuevas:"
+
+#: contents/ui/config/ConfigBehavior.qml:44 contents/ui/main.qml:701
+msgctxt "task status"
+msgid "No status"
+msgstr "Sin estado"
+
+#: contents/ui/config/ConfigBehavior.qml:45 contents/ui/main.qml:700
+msgctxt "task status"
+msgid "Needs action"
+msgstr "Requiere acción"
+
+#: contents/ui/config/ConfigBehavior.qml:55
+msgid "Also used when you uncheck a completed task."
+msgstr "También se usa al desmarcar una tarea completada."
+
+#: contents/ui/config/ConfigBehavior.qml:60
+msgid "Recurring tasks:"
+msgstr "Tareas recurrentes:"
+
+#: contents/ui/config/ConfigBehavior.qml:61
+msgid "Checking off moves them to the next date"
+msgstr "Al marcarlas pasan a la siguiente fecha"
+
+#: contents/ui/config/ConfigBehavior.qml:68
+msgid ""
+"Works for daily, weekly, monthly and yearly rules with an interval. Other "
+"rules are simply completed."
+msgstr ""
+"Funciona con reglas diarias, semanales, mensuales y anuales con intervalo. "
+"Las demás reglas simplemente se completan."
+
+#: contents/ui/config/ConfigBehavior.qml:73
+msgid "Keep checked tasks visible for:"
+msgstr "Mantener visibles las tareas marcadas durante:"
+
+#: contents/ui/config/ConfigBehavior.qml:76
+msgid "%1 second"
+msgid_plural "%1 seconds"
+msgstr[0] "%1 segundo"
+msgstr[1] "%1 segundos"
+
+#: contents/ui/config/ConfigBehavior.qml:84
+msgid "Time to undo a click by mistake before the list is refreshed."
+msgstr ""
+"Tiempo para deshacer un clic por error antes de que se actualice la lista."
+
+#: contents/ui/config/ConfigBehavior.qml:89
+msgid "Deleting:"
+msgstr "Eliminar:"
+
+#: contents/ui/config/ConfigBehavior.qml:90
+msgid "Ask before deleting a task"
+msgstr "Preguntar antes de eliminar una tarea"
+
+#: contents/ui/config/ConfigBehavior.qml:95
+msgid "Refresh:"
+msgstr "Actualizar:"
+
+#: contents/ui/config/ConfigBehavior.qml:96
+msgid "When the popup opens"
+msgstr "Al abrir la ventana emergente"
+
+#: contents/ui/config/ConfigBehavior.qml:101
+msgid "Notifications"
+msgstr "Notificaciones"
+
+#: contents/ui/config/ConfigBehavior.qml:106
+msgid "When a task with a time becomes due"
+msgstr "Cuando vence una tarea con hora"
+
+#: contents/ui/config/ConfigBehavior.qml:111
+msgid "Daily overview from"
+msgstr "Resumen diario a partir de las"
+
+#: contents/ui/config/ConfigBehavior.qml:127
+msgid ""
+"The overview appears once a day, at the first refresh after this hour, if "
+"something is due or overdue."
+msgstr ""
+"El resumen aparece una vez al día, en la primera actualización después de "
+"esta hora, si algo vence hoy o está vencido."
+
+#: contents/ui/config/ConfigContent.qml:82
+msgid "Set up the server first."
+msgstr "Configura primero el servidor."
+
+#: contents/ui/config/ConfigContent.qml:86
+#: contents/ui/config/ConfigServer.qml:70
+msgid "Connecting…"
+msgstr "Conectando…"
+
+#: contents/ui/config/ConfigContent.qml:93
+msgid "This account has no list for notes and journal entries yet."
+msgstr ""
+"Esta cuenta aún no tiene ninguna lista para notas y entradas de diario."
+
+#: contents/ui/config/ConfigContent.qml:96
+msgid "%1 list for notes and journal entries found."
+msgid_plural "%1 lists for notes and journal entries found."
+msgstr[0] "Se encontró %1 lista para notas y entradas de diario."
+msgstr[1] "Se encontraron %1 listas para notas y entradas de diario."
+
+#: contents/ui/config/ConfigContent.qml:116
+#: contents/ui/config/ConfigContent.qml:157
+#: contents/ui/config/ConfigDisplay.qml:60
+#: contents/ui/config/ConfigDisplay.qml:156
+#: contents/ui/config/ConfigServer.qml:261
+msgid "Show:"
+msgstr "Mostrar:"
+
+#: contents/ui/config/ConfigContent.qml:117 contents/ui/main.qml:115
+msgid "Tasks"
+msgstr "Tareas"
+
+#: contents/ui/config/ConfigContent.qml:122 contents/ui/main.qml:113
+msgid "Notes"
+msgstr "Notas"
+
+#: contents/ui/config/ConfigContent.qml:127 contents/ui/main.qml:114
+msgid "Journal"
+msgstr "Diario"
+
+#: contents/ui/config/ConfigContent.qml:134
+msgid ""
+"At least one of the three has to stay on, so the tasks are switched on "
+"again."
+msgstr ""
+"Al menos una de las tres tiene que quedar activada, así que las tareas se "
+"han vuelto a activar."
+
+#: contents/ui/config/ConfigContent.qml:141
+msgid ""
+"Notes and journal entries are stored the way jtx Board stores them: notes "
+"without a date, journal entries with one. With more than one area switched "
+"on, tabs at the top of the widget switch between them."
+msgstr ""
+"Las notas y las entradas de diario se guardan igual que en jtx Board: las "
+"notas sin fecha, las entradas de diario con fecha. Si hay más de una sección"
+" activada, las pestañas de la parte superior del widget permiten cambiar "
+"entre ellas."
+
+#: contents/ui/config/ConfigContent.qml:146
+msgid "Lists for notes and journal"
+msgstr "Listas para notas y diario"
+
+#: contents/ui/config/ConfigContent.qml:163
+msgid "Load the lists to choose."
+msgstr "Carga las listas para elegir."
+
+#: contents/ui/config/ConfigContent.qml:178
+#: contents/ui/config/ConfigServer.qml:281
+msgid "%1 (read only)"
+msgstr "%1 (solo lectura)"
+
+#: contents/ui/config/ConfigContent.qml:187
+msgid "Load lists"
+msgstr "Cargar listas"
+
+#: contents/ui/config/ConfigContent.qml:195
+msgid "New entries go to:"
+msgstr "Las entradas nuevas van a:"
+
+#: contents/ui/config/ConfigContent.qml:210
+msgid ""
+"In Baïkal a calendar takes notes and journal entries only when “Notes” is "
+"ticked for it in the admin area. DAVx⁵ and jtx Board can also create such a "
+"list on the server."
+msgstr ""
+"En Baïkal, un calendario solo acepta notas y entradas de diario si tiene "
+"marcada la opción «Notes» en el área de administración. DAVx⁵ y jtx Board "
+"también pueden crear una lista así en el servidor."
+
+#: contents/ui/config/ConfigContent.qml:219
+msgid "Sort notes by:"
+msgstr "Ordenar notas por:"
+
+#: contents/ui/config/ConfigContent.qml:224
+msgid "Last change, newest first"
+msgstr "Último cambio, más reciente primero"
+
+#: contents/ui/config/ConfigContent.qml:225
+msgid "Created, newest first"
+msgstr "Creación, más reciente primero"
+
+#: contents/ui/config/ConfigContent.qml:234
+msgid "Journal shows:"
+msgstr "El diario muestra:"
+
+#: contents/ui/config/ConfigContent.qml:238
+msgid "all entries"
+msgstr "todas las entradas"
+
+#: contents/ui/config/ConfigContent.qml:239
+msgid "the last day"
+msgid_plural "the last %1 days"
+msgstr[0] "el último día"
+msgstr[1] "los últimos %1 días"
+
+#: contents/ui/config/ConfigDisplay.qml:54
+msgid "Title:"
+msgstr "Título:"
+
+#: contents/ui/config/ConfigDisplay.qml:55
+#: contents/ui/config/ConfigDisplay.qml:194
+msgid "automatic"
+msgstr "automático"
+
+#: contents/ui/config/ConfigDisplay.qml:61
+msgid "Header with title and buttons"
+msgstr "Cabecera con título y botones"
+
+#: contents/ui/config/ConfigDisplay.qml:65
+msgid "Field for new tasks"
+msgstr "Campo para tareas nuevas"
+
+#: contents/ui/config/ConfigDisplay.qml:69
+msgid "Time of the last sync"
+msgstr "Hora de la última sincronización"
+
+#: contents/ui/config/ConfigDisplay.qml:74
+msgid "Order and filter"
+msgstr "Orden y filtro"
+
+#: contents/ui/config/ConfigDisplay.qml:78
+msgid "Sort by:"
+msgstr "Ordenar por:"
+
+#: contents/ui/config/ConfigDisplay.qml:85
+msgid "Newest first"
+msgstr "Más recientes primero"
+
+#: contents/ui/config/ConfigDisplay.qml:92
+msgid "Group by:"
+msgstr "Agrupar por:"
+
+#: contents/ui/config/ConfigDisplay.qml:96
+msgid "Due (overdue, today, tomorrow …)"
+msgstr "Vencimiento (vencidas, hoy, mañana …)"
+
+#: contents/ui/config/ConfigDisplay.qml:98
+msgid "No groups"
+msgstr "Sin grupos"
+
+#: contents/ui/config/ConfigDisplay.qml:105
+msgid "Completed tasks:"
+msgstr "Tareas completadas:"
+
+#: contents/ui/config/ConfigDisplay.qml:109
+#: contents/ui/config/ConfigDisplay.qml:143
+msgid "Hide"
+msgstr "Ocultar"
+
+#: contents/ui/config/ConfigDisplay.qml:110
+msgid "Show those completed today"
+msgstr "Mostrar las completadas hoy"
+
+#: contents/ui/config/ConfigDisplay.qml:111
+msgid "Show those of the last 7 days"
+msgstr "Mostrar las de los últimos 7 días"
+
+#: contents/ui/config/ConfigDisplay.qml:112
+msgid "Show all"
+msgstr "Mostrar todas"
+
+#: contents/ui/config/ConfigDisplay.qml:120
+msgid "Only due within:"
+msgstr "Solo las que vencen dentro de:"
+
+#: contents/ui/config/ConfigDisplay.qml:123
+msgid "no limit"
+msgstr "sin límite"
+
+#: contents/ui/config/ConfigDisplay.qml:123
+msgid "%1 day"
+msgid_plural "%1 days"
+msgstr[0] "%1 día"
+msgstr[1] "%1 días"
+
+#: contents/ui/config/ConfigDisplay.qml:129
+msgid "Show tasks without a due date"
+msgstr "Mostrar tareas sin fecha de vencimiento"
+
+#: contents/ui/config/ConfigDisplay.qml:133
+msgid "Hide tasks that start later"
+msgstr "Ocultar tareas que empiezan más tarde"
+
+#: contents/ui/config/ConfigDisplay.qml:137
+msgid "Subtasks:"
+msgstr "Subtareas:"
+
+#: contents/ui/config/ConfigDisplay.qml:141
+msgid "Indented below their parent"
+msgstr "Sangradas bajo su tarea principal"
+
+#: contents/ui/config/ConfigDisplay.qml:142
+msgid "As normal tasks"
+msgstr "Como tareas normales"
+
+#: contents/ui/config/ConfigDisplay.qml:151
+msgid "Each task"
+msgstr "Cada tarea"
+
+#: contents/ui/config/ConfigDisplay.qml:157
+msgid "List name (with several lists)"
+msgstr "Nombre de la lista (con varias listas)"
+
+#: contents/ui/config/ConfigDisplay.qml:161
+msgid "Priority mark"
+msgstr "Marca de prioridad"
+
+#: contents/ui/config/ConfigDisplay.qml:165
+msgid "First line of the notes"
+msgstr "Primera línea de la descripción"
+
+#: contents/ui/config/ConfigDisplay.qml:169
+msgid "Categories"
+msgstr "Categorías"
+
+#: contents/ui/config/ConfigDisplay.qml:177
+msgid "Only “In progress” and “Cancelled”"
+msgstr "Solo «En curso» y «Cancelada»"
+
+#: contents/ui/config/ConfigDisplay.qml:178
+msgid "Always"
+msgstr "Siempre"
+
+#: contents/ui/config/ConfigDisplay.qml:179
+msgid "Never"
+msgstr "Nunca"
+
+#: contents/ui/config/ConfigDisplay.qml:187
+msgid "Dates:"
+msgstr "Fechas:"
+
+#: contents/ui/config/ConfigDisplay.qml:188
+msgid "Relative (today, tomorrow, 2 days overdue)"
+msgstr "Relativas (hoy, mañana, vencida hace 2 días)"
+
+#: contents/ui/config/ConfigDisplay.qml:191
+msgid "Date format:"
+msgstr "Formato de fecha:"
+
+#: contents/ui/config/ConfigDisplay.qml:198
+msgid "Example: %1"
+msgstr "Ejemplo: %1"
+
+#: contents/ui/config/ConfigDisplay.qml:200 contents/ui/main.qml:615
+msgctxt "date format of this year, Qt syntax"
+msgid "ddd d MMM"
+msgstr "ddd d MMM"
+
+#: contents/ui/config/ConfigDisplay.qml:209
+msgid "Qt date format, for example dd.MM.yyyy or ddd, d. MMMM"
+msgstr "Formato de fecha de Qt, por ejemplo dd/MM/yyyy o ddd, d MMMM"
+
+#: contents/ui/config/ConfigDisplay.qml:214
+msgid "Highlight:"
+msgstr "Resaltar:"
+
+#: contents/ui/config/ConfigDisplay.qml:215
+msgid "Overdue tasks in red"
+msgstr "Tareas vencidas en rojo"
+
+#: contents/ui/config/ConfigDisplay.qml:219
+msgid "Tasks due today in orange"
+msgstr "Tareas que vencen hoy en naranja"
+
+#: contents/ui/config/ConfigDisplay.qml:224
+msgid "Colours:"
+msgstr "Colores:"
+
+#: contents/ui/config/ConfigDisplay.qml:228
+msgid "From the colour scheme (recommended)"
+msgstr "Del esquema de colores (recomendado)"
+
+#: contents/ui/config/ConfigDisplay.qml:229
+msgid "Own colours"
+msgstr "Colores propios"
+
+#: contents/ui/config/ConfigDisplay.qml:239
+#: contents/ui/config/ConfigDisplay.qml:241 contents/ui/main.qml:650
+msgid "Overdue"
+msgstr "Vencidas"
+
+#: contents/ui/config/ConfigDisplay.qml:249
+#: contents/ui/config/ConfigDisplay.qml:251 contents/ui/main.qml:697
+msgctxt "task status"
+msgid "In progress"
+msgstr "En curso"
+
+#: contents/ui/config/ConfigDisplay.qml:255
+msgid "Background tint:"
+msgstr "Tinte de fondo:"
+
+#: contents/ui/config/ConfigDisplay.qml:259
+msgid "none, coloured text only"
+msgstr "ninguno, solo texto en color"
+
+#: contents/ui/config/ConfigDisplay.qml:267
+msgid ""
+"Colours from the colour scheme follow light and dark themes by themselves. "
+"On light backgrounds the text in the coloured labels is darkened for better "
+"contrast."
+msgstr ""
+"Los colores del esquema de colores se adaptan solos a los temas claros y "
+"oscuros. Sobre fondos claros, el texto de las etiquetas de color se oscurece"
+" para mejorar el contraste."
+
+#: contents/ui/config/ConfigDisplay.qml:272
+msgid "Layout:"
+msgstr "Diseño:"
+
+#: contents/ui/config/ConfigDisplay.qml:273
+msgid "Compact rows"
+msgstr "Filas compactas"
+
+#: contents/ui/config/ConfigDisplay.qml:277
+msgid "Text size:"
+msgstr "Tamaño del texto:"
+
+#: contents/ui/config/ConfigDisplay.qml:287
+msgid "Widget background"
+msgstr "Fondo del widget"
+
+#: contents/ui/config/ConfigDisplay.qml:291
+msgid "Background:"
+msgstr "Fondo:"
+
+#: contents/ui/config/ConfigDisplay.qml:296
+msgid "Plasma theme (frosted glass with Breeze)"
+msgstr "Tema de Plasma (vidrio esmerilado con Breeze)"
+
+#: contents/ui/config/ConfigDisplay.qml:297
+msgid "Plasma theme, translucent"
+msgstr "Tema de Plasma, translúcido"
+
+#: contents/ui/config/ConfigDisplay.qml:298
+msgid "Own panel with adjustable opacity"
+msgstr "Panel propio con opacidad ajustable"
+
+#: contents/ui/config/ConfigDisplay.qml:299
+msgid "No background, with shadow"
+msgstr "Sin fondo, con sombra"
+
+#: contents/ui/config/ConfigDisplay.qml:300
+msgid "No background, no shadow"
+msgstr "Sin fondo, sin sombra"
+
+#: contents/ui/config/ConfigDisplay.qml:306
+#: contents/ui/config/ConfigDisplay.qml:317
+msgid "Opacity:"
+msgstr "Opacidad:"
+
+#: contents/ui/config/ConfigDisplay.qml:330
+msgid ""
+"With desktop effects switched on, Breeze shows the theme background as "
+"frosted glass. The own panel takes its colour from the colour scheme. The "
+"button “Show/Hide background” in Plasma’s edit mode changes this setting "
+"too."
+msgstr ""
+"Con los efectos de escritorio activados, Breeze muestra el fondo del tema "
+"como vidrio esmerilado. El panel propio toma su color del esquema de "
+"colores. El botón «Mostrar/ocultar fondo» del modo de edición de Plasma "
+"también cambia esta opción."
+
+#: contents/ui/config/ConfigDisplay.qml:331
+msgid ""
+"Only for the widget on the desktop. In the panel the popup always has the "
+"background of the Plasma theme."
+msgstr ""
+"Solo para el widget en el escritorio. En el panel, la ventana emergente "
+"siempre tiene el fondo del tema de Plasma."
+
+#: contents/ui/config/ConfigHelp.qml:61
+msgid "Version %1 · your CalDAV tasks in the panel and on the desktop"
+msgstr "Versión %1 · tus tareas CalDAV en el panel y en el escritorio"
+
+#: contents/ui/config/ConfigHelp.qml:71
+msgid ""
+"“Hakerl” is Austrian for the little check mark ✔ you put next to something "
+"that is done."
+msgstr ""
+"«Hakerl» es la palabra austriaca para la pequeña marca ✔ que se pone junto a"
+" algo que ya está hecho."
+
+#: contents/ui/config/ConfigHelp.qml:76
+msgid "Getting started"
+msgstr "Primeros pasos"
+
+#: contents/ui/config/ConfigHelp.qml:77
+msgid ""
+"<ol><li>Open <b>Server</b> and enter the address of your CalDAV server and "
+"your user name.</li><li>Click <b>Store in KWallet…</b> and type your "
+"password.</li><li>Click <b>Test connection and load lists</b> and pick the "
+"lists you want.</li><li>Add the widget to the panel, the desktop or "
+"both.</li></ol>"
+msgstr ""
+"<ol><li>Abre <b>Servidor</b> e introduce la dirección de tu servidor CalDAV "
+"y tu nombre de usuario.</li><li>Haz clic en <b>Guardar en KWallet…</b> y "
+"escribe tu contraseña.</li><li>Haz clic en <b>Probar la conexión y cargar "
+"las listas</b> y elige las listas que quieras.</li><li>Añade el widget al "
+"panel, al escritorio o a ambos.</li></ol>"
+
+#: contents/ui/config/ConfigHelp.qml:81
+msgid "Server addresses"
+msgstr "Direcciones de servidor"
+
+#: contents/ui/config/ConfigHelp.qml:82
+msgid ""
+"The host name is often enough. If no lists are found, enter the full "
+"address:<ul><li><b>Baïkal:</b> "
+"https://dav.example.com/dav.php/</li><li><b>Radicale:</b> "
+"https://radicale.example.com/</li><li><b>Nextcloud:</b> "
+"https://cloud.example.com/remote.php/dav/</li><li><b>mailbox.org:</b> "
+"https://dav.mailbox.org/</li></ul>Use an app password where your provider "
+"offers one."
+msgstr ""
+"Muchas veces basta con el nombre del host. Si no se encuentra ninguna lista,"
+" introduce la dirección completa:<ul><li><b>Baïkal:</b> "
+"https://dav.example.com/dav.php/</li><li><b>Radicale:</b> "
+"https://radicale.example.com/</li><li><b>Nextcloud:</b> "
+"https://cloud.example.com/remote.php/dav/</li><li><b>mailbox.org:</b> "
+"https://dav.mailbox.org/</li></ul>Usa una contraseña de aplicación si tu "
+"proveedor la ofrece."
+
+#: contents/ui/config/ConfigHelp.qml:86
+msgid "The same tasks on your other devices"
+msgstr "Las mismas tareas en tus otros dispositivos"
+
+#: contents/ui/config/ConfigHelp.qml:87
+msgid ""
+"Everything stays on your CalDAV server, so every app that speaks CalDAV sees"
+" the same tasks:<ul><li><b>Android:</b> DAVx⁵ syncs the lists, jtx Board or "
+"Tasks.org shows them. All three are open source and on "
+"F-Droid.</li><li><b>iPhone, iPad, Mac:</b> add a CalDAV account in the "
+"system settings. The lists appear in Apple Reminders.</li><li><b>Linux and "
+"Windows:</b> Thunderbird shows the tasks in its task view. On Linux also "
+"Evolution, KOrganizer and Merkuro.</li><li><b>Web:</b> the web interface of "
+"your server, if it has one, for example Nextcloud Tasks.</li></ul>The widget"
+" also shows the notes and journal entries of jtx Board. Under “Content” you "
+"choose which of tasks, notes and journal it shows."
+msgstr ""
+"Todo se queda en tu servidor CalDAV, así que cualquier aplicación que hable "
+"CalDAV ve las mismas tareas:<ul><li><b>Android:</b> DAVx⁵ sincroniza las "
+"listas y jtx Board o Tasks.org las muestran. Las tres son de código abierto "
+"y están en F-Droid.</li><li><b>iPhone, iPad, Mac:</b> añade una cuenta "
+"CalDAV en los ajustes del sistema. Las listas aparecen en Recordatorios de "
+"Apple.</li><li><b>Linux y Windows:</b> Thunderbird muestra las tareas en su "
+"vista de tareas. En Linux también Evolution, KOrganizer y "
+"Merkuro.</li><li><b>Web:</b> la interfaz web de tu servidor, si la tiene, "
+"por ejemplo Nextcloud Tasks.</li></ul>El widget también muestra las notas y "
+"las entradas de diario de jtx Board. En «Contenido» eliges qué muestra: "
+"tareas, notas y diario."
+
+#: contents/ui/config/ConfigHelp.qml:91
+msgid "What you need"
+msgstr "Lo que necesitas"
+
+#: contents/ui/config/ConfigHelp.qml:92
+msgid ""
+"Plasma 6, <b>python3</b> and <b>kdialog</b> (to enter the password). "
+"Recommended: <b>python3-dbus</b>. The <b>Server</b> page checks this for you"
+" and shows the install command for your system.<br>Kubuntu, Debian: <tt>sudo"
+" apt install python3 kdialog python3-dbus</tt>"
+msgstr ""
+"Plasma 6, <b>python3</b> y <b>kdialog</b> (para introducir la contraseña). "
+"Recomendado: <b>python3-dbus</b>. La página <b>Servidor</b> lo comprueba por"
+" ti y muestra el comando de instalación para tu sistema.<br>Kubuntu, Debian:"
+" <tt>sudo apt install python3 kdialog python3-dbus</tt>"
+
+#: contents/ui/config/ConfigHelp.qml:96
+msgid "Tips"
+msgstr "Consejos"
+
+#: contents/ui/config/ConfigHelp.qml:97
+msgid ""
+"<ul><li>Click a task to see the details and to edit it.</li><li>Right click "
+"a task: status, due date, priority, subtask, delete.</li><li>Middle click on"
+" the panel icon syncs at once.</li><li>The dot at the bottom: <b>green</b> "
+"everything is synced, the ring fills up until the next sync. <b>Orange</b> "
+"offline view, <b>red</b> error. Click it to sync now.</li><li>Recurring "
+"tasks move to their next date when you check them off.</li></ul>"
+msgstr ""
+"<ul><li>Haz clic en una tarea para ver los detalles y editarla.</li><li>Clic"
+" derecho en una tarea: estado, vencimiento, prioridad, subtarea, "
+"eliminar.</li><li>Un clic con el botón central en el icono del panel "
+"sincroniza al instante.</li><li>El punto de abajo: <b>verde</b>, todo está "
+"sincronizado y el anillo se llena hasta la próxima sincronización. "
+"<b>Naranja</b>, vista sin conexión; <b>rojo</b>, error. Haz clic en él para "
+"sincronizar ahora.</li><li>Las tareas recurrentes pasan a su siguiente fecha"
+" cuando las marcas.</li></ul>"
+
+#: contents/ui/config/ConfigHelp.qml:101
+msgid "Size"
+msgstr "Tamaño"
+
+#: contents/ui/config/ConfigHelp.qml:102
+msgid ""
+"<ul><li><b>On the desktop:</b> in edit mode, drag the edge of the widget. "
+"When it gets narrow, the tabs show only their symbols and the buttons for "
+"new entries move below the field. Narrower still, the widget turns into its "
+"symbol, and a click opens the list.</li><li><b>In the panel:</b> drag the "
+"edge of the popup. Plasma remembers the size.</li></ul>"
+msgstr ""
+"<ul><li><b>En el escritorio:</b> en el modo de edición, arrastra el borde "
+"del widget. Cuando se estrecha, las pestañas muestran solo sus iconos y los "
+"botones para entradas nuevas pasan debajo del campo. Si lo estrechas aún "
+"más, el widget se convierte en su icono y un clic abre la "
+"lista.</li><li><b>En el panel:</b> arrastra el borde de la ventana "
+"emergente. Plasma recuerda el tamaño.</li></ul>"
+
+#: contents/ui/config/ConfigHelp.qml:106
+msgid "Privacy"
+msgstr "Privacidad"
+
+#: contents/ui/config/ConfigHelp.qml:107
+msgid ""
+"Your tasks travel only between this computer and your server. The password "
+"stays in KWallet. For the offline view a copy of the last list is kept in "
+"<tt>~/.cache/caldav-tasks/</tt>, readable only by you."
+msgstr ""
+"Tus tareas solo viajan entre este ordenador y tu servidor. La contraseña se "
+"queda en KWallet. Para la vista sin conexión se guarda una copia de la "
+"última lista en <tt>~/.cache/caldav-tasks/</tt>, que solo tú puedes leer."
+
+#: contents/ui/config/ConfigHelp.qml:111
+msgid "License"
+msgstr "Licencia"
+
+#: contents/ui/config/ConfigHelp.qml:112
+msgid ""
+"Free software under the GPL 3.0 or later. Source code, bug reports and "
+"translations: <a href=\"%1\">%1</a>"
+msgstr ""
+"Software libre bajo la GPL 3.0 o posterior. Código fuente, informes de "
+"errores y traducciones: <a href=\"%1\">%1</a>"
+
+#: contents/ui/config/ConfigHelp.qml:113
+msgid "Free software under the GPL 3.0 or later."
+msgstr "Software libre bajo la GPL 3.0 o posterior."
+
+#: contents/ui/config/ConfigPanel.qml:32
+msgid "Icon:"
+msgstr "Icono:"
+
+#: contents/ui/config/ConfigPanel.qml:38
+msgid "Choose icon"
+msgstr "Elegir icono"
+
+#: contents/ui/config/ConfigPanel.qml:47
+msgid "Default"
+msgstr "Predeterminado"
+
+#: contents/ui/config/ConfigPanel.qml:55
+msgid "Number on the icon:"
+msgstr "Número en el icono:"
+
+#: contents/ui/config/ConfigPanel.qml:59
+msgid "Overdue and due today"
+msgstr "Vencidas y para hoy"
+
+#: contents/ui/config/ConfigPanel.qml:60
+msgid "Overdue only"
+msgstr "Solo vencidas"
+
+#: contents/ui/config/ConfigPanel.qml:61
+msgid "All open tasks"
+msgstr "Todas las tareas pendientes"
+
+#: contents/ui/config/ConfigPanel.qml:62
+msgid "No number"
+msgstr "Sin número"
+
+#: contents/ui/config/ConfigPanel.qml:70
+msgid "Hide the number when it is zero"
+msgstr "Ocultar el número cuando es cero"
+
+#: contents/ui/config/ConfigPanel.qml:76
+msgid "Tooltip:"
+msgstr "Información emergente:"
+
+#: contents/ui/config/ConfigPanel.qml:77
+msgid "List overdue and today's tasks"
+msgstr "Listar las tareas vencidas y las de hoy"
+
+#: contents/ui/config/ConfigPanel.qml:85
+msgid ""
+"The number turns red as soon as a task is overdue. A middle click on the "
+"icon refreshes the list."
+msgstr ""
+"El número se vuelve rojo en cuanto una tarea está vencida. Un clic con el "
+"botón central en el icono actualiza la lista."
+
+#: contents/ui/config/ConfigServer.qml:76
+msgid "Connected, but this account has no task lists."
+msgstr "Conectado, pero esta cuenta no tiene listas de tareas."
+
+#: contents/ui/config/ConfigServer.qml:79
+msgid "Connected. %1 task list found."
+msgid_plural "Connected. %1 task lists found."
+msgstr[0] "Conectado. Se encontró %1 lista de tareas."
+msgstr[1] "Conectado. Se encontraron %1 listas de tareas."
+
+#: contents/ui/config/ConfigServer.qml:93
+msgid "Enter the password in the dialog that just opened."
+msgstr "Introduce la contraseña en el diálogo que se acaba de abrir."
+
+#: contents/ui/config/ConfigServer.qml:94
+msgid "Password for %1"
+msgstr "Contraseña para %1"
+
+#: contents/ui/config/ConfigServer.qml:97
+msgid "Password stored in KWallet."
+msgstr "Contraseña guardada en KWallet."
+
+#: contents/ui/config/ConfigServer.qml:113
+msgid "Kubuntu, Debian, Ubuntu: %1"
+msgstr "Kubuntu, Debian, Ubuntu: %1"
+
+#: contents/ui/config/ConfigServer.qml:114
+msgid "Fedora: %1"
+msgstr "Fedora: %1"
+
+#: contents/ui/config/ConfigServer.qml:115
+msgid "Arch, Manjaro: %1"
+msgstr "Arch, Manjaro: %1"
+
+#: contents/ui/config/ConfigServer.qml:116
+msgid "openSUSE: %1"
+msgstr "openSUSE: %1"
+
+#: contents/ui/config/ConfigServer.qml:140
+msgid ""
+"Python 3 is missing. Install the package python3 and open the settings "
+"again."
+msgstr ""
+"Falta Python 3. Instala el paquete python3 y vuelve a abrir la "
+"configuración."
+
+#: contents/ui/config/ConfigServer.qml:145
+msgid "<b>kdialog</b> is missing. It is needed to enter the password."
+msgstr "Falta <b>kdialog</b>. Se necesita para introducir la contraseña."
+
+#: contents/ui/config/ConfigServer.qml:148
+msgid ""
+"No password store found. Hakerl needs KWallet (or a Secret Service such as "
+"GNOME Keyring with secret-tool)."
+msgstr ""
+"No se encontró ningún almacén de contraseñas. Hakerl necesita KWallet (o un "
+"Secret Service como GNOME Keyring con secret-tool)."
+
+#: contents/ui/config/ConfigServer.qml:151
+msgid ""
+"Recommended: <b>python3-dbus</b>, so the password goes to KWallet without a "
+"detour."
+msgstr ""
+"Recomendado: <b>python3-dbus</b>, para que la contraseña llegue a KWallet "
+"sin rodeos."
+
+#: contents/ui/config/ConfigServer.qml:157
+msgid "Check again"
+msgstr "Comprobar de nuevo"
+
+#: contents/ui/config/ConfigServer.qml:166
+msgid "✓ Everything this widget needs is installed."
+msgstr "✓ Está instalado todo lo que necesita este widget."
+
+#: contents/ui/config/ConfigServer.qml:173
+msgid "Server address:"
+msgstr "Dirección del servidor:"
+
+#: contents/ui/config/ConfigServer.qml:176
+msgctxt "example url"
+msgid "https://dav.example.com"
+msgstr "https://dav.example.com"
+
+#: contents/ui/config/ConfigServer.qml:185
+msgid ""
+"The address of the server is usually enough. If it is not found, use the "
+"full CalDAV address, for Baïkal for example https://dav.example.com/dav.php/"
+msgstr ""
+"Normalmente basta con la dirección del servidor. Si no se encuentra, usa la "
+"dirección CalDAV completa, para Baïkal por ejemplo "
+"https://dav.example.com/dav.php/"
+
+#: contents/ui/config/ConfigServer.qml:190
+msgid "User name:"
+msgstr "Nombre de usuario:"
+
+#: contents/ui/config/ConfigServer.qml:196
+msgid "Password:"
+msgstr "Contraseña:"
+
+#: contents/ui/config/ConfigServer.qml:198
+msgid "Store in KWallet…"
+msgstr "Guardar en KWallet…"
+
+#: contents/ui/config/ConfigServer.qml:210
+msgid ""
+"The password is kept in KWallet only, never in the widget settings. Store it"
+" again after you change it on the server."
+msgstr ""
+"La contraseña se guarda solo en KWallet, nunca en la configuración del "
+"widget. Guárdala de nuevo si la cambias en el servidor."
+
+#: contents/ui/config/ConfigServer.qml:215
+msgid "Login method:"
+msgstr "Método de inicio de sesión:"
+
+#: contents/ui/config/ConfigServer.qml:219
+msgid "Automatic"
+msgstr "Automático"
+
+#: contents/ui/config/ConfigServer.qml:220
+msgid "Digest"
+msgstr "Digest"
+
+#: contents/ui/config/ConfigServer.qml:221
+msgid "Basic"
+msgstr "Basic"
+
+#: contents/ui/config/ConfigServer.qml:229
+msgid "Check the server certificate (recommended)"
+msgstr "Comprobar el certificado del servidor (recomendado)"
+
+#: contents/ui/config/ConfigServer.qml:234
+msgid "Test connection and load lists"
+msgstr "Probar la conexión y cargar las listas"
+
+#: contents/ui/config/ConfigServer.qml:257
+msgid "Task lists"
+msgstr "Listas de tareas"
+
+#: contents/ui/config/ConfigServer.qml:266
+msgid "Test the connection to see your lists."
+msgstr "Prueba la conexión para ver tus listas."
+
+#: contents/ui/config/ConfigServer.qml:291
+msgid "New tasks go to:"
+msgstr "Las tareas nuevas van a:"
+
+#: contents/ui/config/ConfigServer.qml:302
+msgid "Sync"
+msgstr "Sincronización"
+
+#: contents/ui/config/ConfigServer.qml:307
+msgid "Refresh every:"
+msgstr "Actualizar cada:"
+
+#: contents/ui/config/ConfigServer.qml:310
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] "%1 minuto"
+msgstr[1] "%1 minutos"
+
+#: contents/ui/main.qml:542 contents/ui/main.qml:631
+msgid "Yesterday"
+msgstr "Ayer"
+
+#: contents/ui/main.qml:556
+msgctxt "journal day of this year, Qt syntax"
+msgid "dddd, d MMMM"
+msgstr "dddd, d 'de' MMMM"
+
+#: contents/ui/main.qml:557
+msgctxt "journal day of another year, Qt syntax"
+msgid "dddd, d MMMM yyyy"
+msgstr "dddd, d 'de' MMMM 'de' yyyy"
+
+#: contents/ui/main.qml:616
+msgctxt "date format of another year, Qt syntax"
+msgid "d MMM yyyy"
+msgstr "d MMM yyyy"
+
+#: contents/ui/main.qml:633
+msgid "%1 day overdue"
+msgid_plural "%1 days overdue"
+msgstr[0] "Vencida hace %1 día"
+msgstr[1] "Vencida hace %1 días"
+
+#: contents/ui/main.qml:643
+msgctxt "due date and time"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+#: contents/ui/main.qml:653
+msgid "This week"
+msgstr "Esta semana"
+
+#: contents/ui/main.qml:654
+msgid "Later"
+msgstr "Más adelante"
+
+#: contents/ui/main.qml:655
+msgid "No due date"
+msgstr "Sin fecha de vencimiento"
+
+#: contents/ui/main.qml:656
+msgid "Completed"
+msgstr "Completadas"
+
+#: contents/ui/main.qml:698
+msgctxt "task status"
+msgid "Completed"
+msgstr "Completada"
+
+#: contents/ui/main.qml:699
+msgctxt "task status"
+msgid "Cancelled"
+msgstr "Cancelada"
+
+#: contents/ui/main.qml:796
+msgid "%1 journal entry"
+msgid_plural "%1 journal entries"
+msgstr[0] "%1 entrada de diario"
+msgstr[1] "%1 entradas de diario"
+
+#: contents/ui/main.qml:801
+msgid "%1 overdue"
+msgid_plural "%1 overdue"
+msgstr[0] "%1 vencida"
+msgstr[1] "%1 vencidas"
+
+#: contents/ui/main.qml:804
+msgid "%1 due today"
+msgid_plural "%1 due today"
+msgstr[0] "%1 vence hoy"
+msgstr[1] "%1 vencen hoy"
+
+#: contents/ui/main.qml:806
+msgid "%1 open task"
+msgid_plural "%1 open tasks"
+msgstr[0] "%1 tarea pendiente"
+msgstr[1] "%1 tareas pendientes"
+
+#: contents/ui/main.qml:900
+msgid "%1 task due today"
+msgid_plural "%1 tasks due today"
+msgstr[0] "%1 tarea vence hoy"
+msgstr[1] "%1 tareas vencen hoy"
+
+#: contents/ui/main.qml:903
+msgid "%1 task overdue"
+msgid_plural "%1 tasks overdue"
+msgstr[0] "%1 tarea vencida"
+msgstr[1] "%1 tareas vencidas"
+
+#: contents/ui/main.qml:905
+msgid "Tasks for today"
+msgstr "Tareas para hoy"
+
+#: contents/ui/main.qml:922
+msgid "Task due"
+msgstr "Vencimiento de tarea"

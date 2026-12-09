@@ -51,13 +51,20 @@ ColumnLayout {
         Layout.fillWidth: true
         type: Kirigami.MessageType.Information
         visible: root.loadedOnce && root.journalLists.length === 0
-        text: i18n("This account has no list for notes and journal entries yet. In Baïkal, tick “Notes” for a calendar. DAVx⁵ and jtx Board can create such a list too.")
+        text: i18n("This account has no list for notes and journal entries yet. In Baïkal, tick “Notes” for a calendar. DAVx⁵ and jtx Board can create such a list too. If you do not need notes or journal, switch them off under Settings → Content.")
     }
 
-    RowLayout {
+    // Same as the task field: the buttons move below the field when it gets too narrow.
+    GridLayout {
+        id: addRow
         Layout.fillWidth: true
-        spacing: Kirigami.Units.smallSpacing
+        columns: narrow ? 1 : 2
+        rowSpacing: Kirigami.Units.smallSpacing
+        columnSpacing: Kirigami.Units.smallSpacing
         visible: root.cfg.showAddField && root.loadedOnce && root.journalLists.length > 0
+
+        readonly property bool narrow: width > 0
+            && width - addButtons.implicitWidth - columnSpacing < Kirigami.Units.gridUnit * 7
 
         PlasmaComponents3.TextField {
             id: input
@@ -84,51 +91,57 @@ ColumnLayout {
             }
         }
 
-        PlasmaComponents3.ToolButton {
-            id: dateButton
-            visible: view.isJournal
-            icon.name: "view-calendar-day"
-            text: view.entryDate ? root.journalDayLabel(view.entryDate.date) : ""
-            display: view.entryDate ? QQC2.AbstractButton.TextBesideIcon : QQC2.AbstractButton.IconOnly
-            enabled: input.enabled
-            onClicked: picker.openFor(view.entryDate ? view.entryDate.date : "", view.entryDate ? view.entryDate.time : "")
-            QQC2.ToolTip.text: i18n("Date")
-            QQC2.ToolTip.visible: hovered
-            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-            Accessible.name: i18n("Date")
-        }
+        RowLayout {
+            id: addButtons
+            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+            spacing: Kirigami.Units.smallSpacing
 
-        PlasmaComponents3.ToolButton {
-            id: listButton
-            visible: root.writableJournalLists.length > 1
-            icon.name: "view-list-details"
-            enabled: input.enabled
-            onClicked: listMenu.popup(listButton, 0, listButton.height)
-            QQC2.ToolTip.text: view.effectiveListInfo ? i18n("List: %1", view.effectiveListInfo.name) : i18n("List")
-            QQC2.ToolTip.visible: hovered
-            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-            Accessible.name: i18n("List")
-
-            Rectangle {
-                visible: view.effectiveListInfo && view.effectiveListInfo.color !== ""
-                width: Kirigami.Units.smallSpacing * 2
-                height: width
-                radius: width / 2
-                color: view.effectiveListInfo ? (view.effectiveListInfo.color || "transparent") : "transparent"
-                anchors.right: parent.right
-                anchors.bottom: parent.bottom
-                anchors.margins: Kirigami.Units.smallSpacing
+            PlasmaComponents3.ToolButton {
+                id: dateButton
+                visible: view.isJournal
+                icon.name: "view-calendar-day"
+                text: view.entryDate ? root.journalDayLabel(view.entryDate.date) : ""
+                display: view.entryDate ? QQC2.AbstractButton.TextBesideIcon : QQC2.AbstractButton.IconOnly
+                enabled: input.enabled
+                onClicked: picker.openFor(view.entryDate ? view.entryDate.date : "", view.entryDate ? view.entryDate.time : "")
+                QQC2.ToolTip.text: i18n("Date")
+                QQC2.ToolTip.visible: hovered
+                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                Accessible.name: i18n("Date")
             }
-        }
 
-        PlasmaComponents3.ToolButton {
-            icon.name: "list-add"
-            enabled: input.enabled && input.text.trim() !== ""
-            onClicked: view.submit()
-            QQC2.ToolTip.text: view.isJournal ? i18n("Add journal entry") : i18n("Add note")
-            QQC2.ToolTip.visible: hovered
-            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-            Accessible.name: view.isJournal ? i18n("Add journal entry") : i18n("Add note")
+            PlasmaComponents3.ToolButton {
+                id: listButton
+                visible: root.writableJournalLists.length > 1
+                icon.name: "view-list-details"
+                enabled: input.enabled
+                onClicked: listMenu.popup(listButton, 0, listButton.height)
+                QQC2.ToolTip.text: view.effectiveListInfo ? i18n("List: %1", view.effectiveListInfo.name) : i18n("List")
+                QQC2.ToolTip.visible: hovered
+                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                Accessible.name: i18n("List")
+
+                Rectangle {
+                    visible: view.effectiveListInfo && view.effectiveListInfo.color !== ""
+                    width: Kirigami.Units.smallSpacing * 2
+                    height: width
+                    radius: width / 2
+                    color: view.effectiveListInfo ? (view.effectiveListInfo.color || "transparent") : "transparent"
+                    anchors.right: parent.right
+                    anchors.bottom: parent.bottom
+                    anchors.margins: Kirigami.Units.smallSpacing
+                }
+            }
+
+            PlasmaComponents3.ToolButton {
+                icon.name: "list-add"
+                enabled: input.enabled && input.text.trim() !== ""
+                onClicked: view.submit()
+                QQC2.ToolTip.text: view.isJournal ? i18n("Add journal entry") : i18n("Add note")
+                QQC2.ToolTip.visible: hovered
+                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                Accessible.name: view.isJournal ? i18n("Add journal entry") : i18n("Add note")
+            }
         }
     }
 

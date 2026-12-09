@@ -28,7 +28,7 @@ PlasmaExtras.Representation {
           + (viewTabs.visible ? viewTabs.implicitHeight : 0) + Kirigami.Units.gridUnit * 3
         : 0
     readonly property real activeContentHeight: tasksView ? list.contentHeight : entryView.listContentHeight
-    Layout.minimumWidth: Kirigami.Units.gridUnit * 14
+    Layout.minimumWidth: root.narrowestWidth
     Layout.minimumHeight: Math.ceil(Math.max(Kirigami.Units.gridUnit * 12, placeholderHeight))
     Layout.preferredWidth: Kirigami.Units.gridUnit * 22
     Layout.preferredHeight: inPopup
@@ -109,12 +109,17 @@ PlasmaExtras.Representation {
 
             Kirigami.Heading {
                 Layout.fillWidth: true
+                // keeps a few letters when the widget is very narrow; the count gives way first
+                Layout.minimumWidth: Math.min(implicitWidth, Kirigami.Units.gridUnit * 4)
                 level: 3
-                text: String(root.cfg.title) || i18n("Tasks")
+                text: root.displayTitle
                 elide: Text.ElideRight
                 textFormat: Text.PlainText
             }
             PlasmaComponents3.Label {
+                Layout.minimumWidth: 0
+                Layout.maximumWidth: implicitWidth
+                elide: Text.ElideRight
                 visible: root.configured && root.loadedOnce
                 text: {
                     switch (root.currentView) {
@@ -207,13 +212,77 @@ PlasmaExtras.Representation {
             Layout.fillWidth: true
             visible: root.configured && root.views.length > 1
             currentIndex: Math.max(0, root.views.indexOf(root.currentView))
+
+            // Narrow widget: first the symbols go, then the words; with symbols
+            // only, the name shows as tooltip. The widths come from invisible
+            // copies of the buttons (tabProbes), so the Plasma style, the icon
+            // size, the font and the scaling are all measured, not guessed.
+            readonly property real slot: ((parent ? parent.width : width) - leftPadding - rightPadding
+                                          - spacing * Math.max(0, tabRepeater.count - 1))
+                                         / Math.max(1, tabRepeater.count)
+            readonly property real needFull: tabProbes.widest("fullWidth")
+            readonly property real needText: tabProbes.widest("textWidth")
+            readonly property int tabDisplay: needFull <= slot ? QQC2.AbstractButton.TextBesideIcon
+                                            : needText <= slot ? QQC2.AbstractButton.TextOnly
+                                            : QQC2.AbstractButton.IconOnly
+
             Repeater {
+                id: tabRepeater
                 model: root.views
                 PlasmaComponents3.TabButton {
+                    id: tab
                     required property string modelData
                     text: root.viewLabel(modelData)
                     icon.name: root.viewIcon(modelData)
+                    display: viewTabs.tabDisplay
                     onClicked: root.showView(modelData)
+
+                    QQC2.ToolTip.text: tab.text
+                    QQC2.ToolTip.visible: tab.display === QQC2.AbstractButton.IconOnly && tab.hovered
+                    QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                    Accessible.name: tab.text
+                }
+            }
+        }
+
+        // Invisible copies of the tab buttons, one with symbol and word, one with
+        // the word only. Their implicit widths are what the real tabs need.
+        Item {
+            id: tabProbes
+            visible: false
+            Layout.preferredWidth: 0
+            Layout.preferredHeight: 0
+
+            function widest(prop) {
+                let most = 0
+                for (let i = 0; i < probeRepeater.count; ++i) {
+                    const probe = probeRepeater.itemAt(i)
+                    if (probe) {
+                        most = Math.max(most, probe[prop])
+                    }
+                }
+                return most
+            }
+
+            Repeater {
+                id: probeRepeater
+                model: root.views
+                Item {
+                    id: probe
+                    required property string modelData
+                    readonly property real fullWidth: Math.ceil(withIcon.implicitWidth) + 1
+                    readonly property real textWidth: Math.ceil(textOnly.implicitWidth) + 1
+                    PlasmaComponents3.TabButton {
+                        id: withIcon
+                        text: root.viewLabel(probe.modelData)
+                        icon.name: root.viewIcon(probe.modelData)
+                        display: QQC2.AbstractButton.TextBesideIcon
+                    }
+                    PlasmaComponents3.TabButton {
+                        id: textOnly
+                        text: root.viewLabel(probe.modelData)
+                        display: QQC2.AbstractButton.TextOnly
+                    }
                 }
             }
         }

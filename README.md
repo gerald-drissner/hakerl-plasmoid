@@ -8,7 +8,7 @@ A to-do list for KDE Plasma 6 that keeps your tasks on your own CalDAV server. I
 
 Made for a self-hosted [Baïkal](https://sabre.io/baikal/), and just as much at home with Nextcloud, Radicale, mailbox.org or any other standards compliant CalDAV server. No Akonadi, no PIM suite.
 
-On Android, [DAVx⁵](https://www.davx5.com/) syncs the same lists to [jtx Board](https://jtx.techbee.at/) or [Tasks.org](https://tasks.org/). Check a task off on the phone and it is checked off on the desktop. Due dates, priorities and subtasks come along, and jtx Board shares the status too. Switch on notes and journal in the settings and the widget shows jtx Board’s notes and journal entries as well.
+On Android, [DAVx⁵](https://www.davx5.com/) syncs the same lists to [jtx Board](https://jtx.techbee.at/) or [Tasks.org](https://tasks.org/). Check a task off on the phone and it is checked off on the desktop. Due dates, priorities and subtasks come along, and jtx Board shares the status too. The widget shows jtx Board’s notes and journal entries as well; under Settings → Content you choose which of tasks, notes and journal it shows.
 
 *Deutsch weiter unten.*
 
@@ -30,13 +30,13 @@ On Android, [DAVx⁵](https://www.davx5.com/) syncs the same lists to [jtx Board
 - **Several lists** from one account, each with its color.
 - **Offline view:** the last known state stays visible when the server is out of reach.
 - **Sync dot:** green when everything is synced, with a ring that fills up until the next sync. Orange offline, red error. Click to sync now.
-- **Notes and journal** (optional, off by default): the VJOURNAL entries of jtx Board, notes without a date and journal entries with one. Tabs switch between tasks, notes and journal. Quick field for a new note or today’s journal entry, editor for title, text, date and categories.
+- **Notes and journal** next to the tasks: each of the three can be switched off, at least one stays on. Shows the VJOURNAL entries of jtx Board, notes without a date and journal entries with one. Tabs switch between tasks, notes and journal. Quick field for a new note or today’s journal entry, editor for title, text, date and categories.
 - **Widget background on the desktop:** Plasma theme (frosted glass with Breeze), translucent, own panel with adjustable opacity, or none (with or without shadow). Stays in step with Plasma’s “Show/Hide background” button.
 - **Help page** in the settings: setup, server addresses, companion apps for Android, iOS, macOS and desktop.
 - **Notifications** (optional): when a timed task is due, and a daily overview.
 - Many settings: sorting, filters, completed tasks, date format, colours (from the colour scheme or your own, with adjustable tint), row size, text size, icon, badge.
 - **Password in KWallet only.** It never appears in the widget settings or on a command line.
-- English and German.
+- English, German, Spanish, French and Turkish.
 
 ## Requirements
 
@@ -93,7 +93,7 @@ python3 tools/demo_data.py --url URL --user NAME create   # demo lists "Work" an
 python3 tools/demo_data.py --url URL --user NAME remove   # removes exactly these two lists
 ```
 
-Translations live in `po/`. `tools/build_po.py` extracts the strings, checks that the German translation is complete and compiles the `.mo` file.
+Translations live in `po/` (German, Spanish, French, Turkish; the source strings are English). The tables are in `tools/<language>.py`. `tools/build_po.py` extracts the strings, checks that every language is complete and compiles the `.mo` files. New languages are welcome.
 
 ## License
 
@@ -105,7 +105,7 @@ GPL-3.0-or-later. © 2026 Gerald Drißner
 
 **Hakerl** ist österreichisch für Häkchen. Eine To-do-Liste für KDE Plasma 6, die deine Aufgaben auf deinem eigenen CalDAV-Server hält, im Panel und auf dem Desktop. Ansehen, abhaken, neu anlegen. Gemacht für ein selbst gehostetes Baïkal, genauso zu Hause bei Nextcloud, Radicale, mailbox.org und jedem anderen CalDAV-Server. Ohne Akonadi.
 
-Auf Android bringt DAVx⁵ dieselben Listen zu jtx Board oder Tasks.org. Was du am Handy abhakst, ist auch am Desktop abgehakt. Fälligkeit, Priorität und Unteraufgaben gehen mit, bei jtx Board auch der Status. Auf Wunsch zeigt das Widget auch die Notizen und Journaleinträge aus jtx Board: einschalten unter Einstellungen → Notizen und Journal.
+Auf Android bringt DAVx⁵ dieselben Listen zu jtx Board oder Tasks.org. Was du am Handy abhakst, ist auch am Desktop abgehakt. Fälligkeit, Priorität und Unteraufgaben gehen mit, bei jtx Board auch der Status. Das Widget zeigt auch die Notizen und Journaleinträge aus jtx Board. Unter Einstellungen → Inhalte wählst du, was es zeigt: Aufgaben, Notizen, Journal.
 
 **Einrichten:** Einstellungen → Server → Adresse und Benutzername eintragen → *In KWallet speichern …* → *Verbindung testen und Listen laden*.
 

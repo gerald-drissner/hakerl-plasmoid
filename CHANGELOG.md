@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 – 2026-12-09
+
+- Tasks, notes and journal are now three areas of equal rank under Settings → Content, all three on by default. Each can be switched off; if the last one is switched off, the tasks come back on and the page says why.
+- With the tasks switched off there is no number on the panel icon, and the tooltip counts notes and journal entries.
+- Without an own title the header shows the name of the only area switched on, or “Hakerl” for several.
+- New languages: Spanish, French and Turkish (besides English and German).
+- In a narrow widget the tabs first drop their symbols, then show symbols only with the name as tooltip; the count in the header gives way before the title.
+- The desktop widget can now be made narrower (11 grid units, about 200 px at 100 % scaling, before 14) before it turns into its symbol. In that range the field for new entries puts its buttons in a second row, editors put their labels above the fields, and subtasks step in by half the distance.
+- The date picker stays inside a narrow panel popup and keeps only the symbols of its side buttons there.
+- New help section “Size”: how to resize on the desktop and in the panel.
+- Day and month names follow the language of the desktop (Qt 6 printed them in English before).
+
 ## 1.1.0 – 2026-12-09
 
 - Notes and journal as optional modules, off by default: the widget shows and edits VJOURNAL entries the way jtx Board stores them. Notes have no date, journal entries have one. Tabs at the top switch between tasks, notes and journal. Quick field for a new note or a journal entry for today, editor for title, text, date and categories. Fields the widget does not edit stay untouched.

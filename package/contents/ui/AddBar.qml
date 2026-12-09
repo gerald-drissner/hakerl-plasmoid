@@ -7,9 +7,16 @@ import QtQuick.Controls as QQC2
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.kirigami as Kirigami
 
-RowLayout {
+// Field and buttons side by side; when the widget is so narrow that the field
+// would get less than about seven characters' room, the buttons move below it.
+GridLayout {
     id: bar
-    spacing: Kirigami.Units.smallSpacing
+    columns: narrow ? 1 : 2
+    rowSpacing: Kirigami.Units.smallSpacing
+    columnSpacing: Kirigami.Units.smallSpacing
+
+    readonly property bool narrow: width > 0
+        && width - buttons.implicitWidth - columnSpacing < Kirigami.Units.gridUnit * 7
 
     property var due: defaultDue()
     property int priority: 0
@@ -59,63 +66,69 @@ RowLayout {
         }
     }
 
-    PlasmaComponents3.ToolButton {
-        id: dueButton
-        icon.name: "view-calendar-day"
-        text: bar.due ? root.dueLabel(bar.due.date, bar.due.time, false) : ""
-        display: bar.due ? QQC2.AbstractButton.TextBesideIcon : QQC2.AbstractButton.IconOnly
-        enabled: input.enabled
-        onClicked: dueMenu.popup(dueButton, 0, dueButton.height)
-        QQC2.ToolTip.text: i18n("Due date")
-        QQC2.ToolTip.visible: hovered
-        QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-        Accessible.name: i18n("Due date")
-    }
+    RowLayout {
+        id: buttons
+        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+        spacing: Kirigami.Units.smallSpacing
 
-    PlasmaComponents3.ToolButton {
-        id: prioButton
-        visible: root.cfg.showPriority
-        icon.name: "flag"
-        icon.color: bar.priority > 0 ? root.toneColor(root.priorityKey(bar.priority), Kirigami.Theme) : Kirigami.Theme.textColor
-        enabled: input.enabled
-        onClicked: prioMenu.popup(prioButton, 0, prioButton.height)
-        QQC2.ToolTip.text: i18n("Priority")
-        QQC2.ToolTip.visible: hovered
-        QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-        Accessible.name: i18n("Priority")
-    }
-
-    PlasmaComponents3.ToolButton {
-        id: listButton
-        visible: root.writableLists.length > 1
-        icon.name: "view-list-details"
-        enabled: input.enabled
-        onClicked: listMenu.popup(listButton, 0, listButton.height)
-        QQC2.ToolTip.text: bar.effectiveListInfo ? i18n("List: %1", bar.effectiveListInfo.name) : i18n("List")
-        QQC2.ToolTip.visible: hovered
-        QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-        Accessible.name: i18n("List")
-
-        Rectangle {
-            visible: bar.effectiveListInfo && bar.effectiveListInfo.color !== ""
-            width: Kirigami.Units.smallSpacing * 2
-            height: width
-            radius: width / 2
-            color: bar.effectiveListInfo ? (bar.effectiveListInfo.color || "transparent") : "transparent"
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
-            anchors.margins: Kirigami.Units.smallSpacing
+        PlasmaComponents3.ToolButton {
+            id: dueButton
+            icon.name: "view-calendar-day"
+            text: bar.due ? root.dueLabel(bar.due.date, bar.due.time, false) : ""
+            display: bar.due ? QQC2.AbstractButton.TextBesideIcon : QQC2.AbstractButton.IconOnly
+            enabled: input.enabled
+            onClicked: dueMenu.popup(dueButton, 0, dueButton.height)
+            QQC2.ToolTip.text: i18n("Due date")
+            QQC2.ToolTip.visible: hovered
+            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+            Accessible.name: i18n("Due date")
         }
-    }
 
-    PlasmaComponents3.ToolButton {
-        icon.name: "list-add"
-        enabled: input.enabled && input.text.trim() !== ""
-        onClicked: bar.submit()
-        QQC2.ToolTip.text: i18n("Add task")
-        QQC2.ToolTip.visible: hovered
-        QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-        Accessible.name: i18n("Add task")
+        PlasmaComponents3.ToolButton {
+            id: prioButton
+            visible: root.cfg.showPriority
+            icon.name: "flag"
+            icon.color: bar.priority > 0 ? root.toneColor(root.priorityKey(bar.priority), Kirigami.Theme) : Kirigami.Theme.textColor
+            enabled: input.enabled
+            onClicked: prioMenu.popup(prioButton, 0, prioButton.height)
+            QQC2.ToolTip.text: i18n("Priority")
+            QQC2.ToolTip.visible: hovered
+            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+            Accessible.name: i18n("Priority")
+        }
+
+        PlasmaComponents3.ToolButton {
+            id: listButton
+            visible: root.writableLists.length > 1
+            icon.name: "view-list-details"
+            enabled: input.enabled
+            onClicked: listMenu.popup(listButton, 0, listButton.height)
+            QQC2.ToolTip.text: bar.effectiveListInfo ? i18n("List: %1", bar.effectiveListInfo.name) : i18n("List")
+            QQC2.ToolTip.visible: hovered
+            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+            Accessible.name: i18n("List")
+
+            Rectangle {
+                visible: bar.effectiveListInfo && bar.effectiveListInfo.color !== ""
+                width: Kirigami.Units.smallSpacing * 2
+                height: width
+                radius: width / 2
+                color: bar.effectiveListInfo ? (bar.effectiveListInfo.color || "transparent") : "transparent"
+                anchors.right: parent.right
+                anchors.bottom: parent.bottom
+                anchors.margins: Kirigami.Units.smallSpacing
+            }
+        }
+
+        PlasmaComponents3.ToolButton {
+            icon.name: "list-add"
+            enabled: input.enabled && input.text.trim() !== ""
+            onClicked: bar.submit()
+            QQC2.ToolTip.text: i18n("Add task")
+            QQC2.ToolTip.visible: hovered
+            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+            Accessible.name: i18n("Add task")
+        }
     }
 
     PlasmaComponents3.Menu {

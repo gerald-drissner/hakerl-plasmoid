@@ -28,6 +28,14 @@ QQC2.Popup {
     modal: true
     focus: true
     padding: Kirigami.Units.smallSpacing * 2
+    // Stays inside its window: a narrow panel popup or a widget at the screen
+    // edge. Where the window is narrow, the side buttons keep only their
+    // symbols and the time field moves below its label.
+    margins: Kirigami.Units.smallSpacing
+    readonly property real room: parent && parent.Window.window ? parent.Window.width - 2 * margins
+                                                                : Number.POSITIVE_INFINITY
+    readonly property bool narrow: room < Kirigami.Units.gridUnit * 18
+    width: Math.min(implicitWidth, room)
     closePolicy: QQC2.Popup.CloseOnEscape | QQC2.Popup.CloseOnPressOutside
 
     function iso(d) {
@@ -85,6 +93,7 @@ QQC2.Popup {
             PlasmaComponents3.Label {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
+                elide: Text.ElideRight
                 font.bold: true
                 text: Qt.locale().standaloneMonthName(picker.shownMonth) + " " + picker.shownYear
             }
@@ -109,7 +118,8 @@ QQC2.Popup {
         QQC2.MonthGrid {
             id: grid
             Layout.fillWidth: true
-            Layout.preferredWidth: Kirigami.Units.gridUnit * 14
+            Layout.preferredWidth: Math.min(Kirigami.Units.gridUnit * 14,
+                                            picker.room - picker.leftPadding - picker.rightPadding)
             month: picker.shownMonth
             year: picker.shownYear
             locale: Qt.locale()
@@ -143,10 +153,13 @@ QQC2.Popup {
             }
         }
 
-        RowLayout {
+        GridLayout {
             Layout.fillWidth: true
             visible: picker.allowTime
+            columns: picker.narrow ? 1 : 2
             PlasmaComponents3.Label {
+                Layout.fillWidth: picker.narrow
+                wrapMode: Text.Wrap
                 text: i18n("Time (optional):")
             }
             PlasmaComponents3.TextField {
@@ -167,6 +180,11 @@ QQC2.Popup {
                 visible: picker.allowClear
                 text: i18n("No date")
                 icon.name: "edit-clear"
+                display: picker.narrow ? QQC2.AbstractButton.IconOnly : QQC2.AbstractButton.TextBesideIcon
+                QQC2.ToolTip.text: text
+                QQC2.ToolTip.visible: picker.narrow && hovered
+                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                Accessible.name: text
                 onClicked: {
                     picker.cleared()
                     picker.close()
@@ -175,6 +193,12 @@ QQC2.Popup {
             Item { Layout.fillWidth: true }
             PlasmaComponents3.Button {
                 text: i18n("Cancel")
+                icon.name: "dialog-cancel"
+                display: picker.narrow ? QQC2.AbstractButton.IconOnly : QQC2.AbstractButton.TextOnly
+                QQC2.ToolTip.text: text
+                QQC2.ToolTip.visible: picker.narrow && hovered
+                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                Accessible.name: text
                 onClicked: picker.close()
             }
             PlasmaComponents3.Button {

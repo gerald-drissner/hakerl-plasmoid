@@ -125,6 +125,7 @@ KCM.SimpleKCM {
     property var cfg_fontScale
     property var cfg_backgroundStyle
     property var cfg_backgroundOpacity
+    property var cfg_showTasks
     property var cfg_showNotes
     property var cfg_showJournal
     property var cfg_selectedJournalLists
@@ -179,6 +180,7 @@ KCM.SimpleKCM {
     property var cfg_fontScaleDefault
     property var cfg_backgroundStyleDefault
     property var cfg_backgroundOpacityDefault
+    property var cfg_showTasksDefault
     property var cfg_showNotesDefault
     property var cfg_showJournalDefault
     property var cfg_selectedJournalListsDefault
@@ -242,6 +244,7 @@ KCM.SimpleKCM {
         cfg_fontScale = Plasmoid.configuration.fontScale
         cfg_backgroundStyle = Plasmoid.configuration.backgroundStyle
         cfg_backgroundOpacity = Plasmoid.configuration.backgroundOpacity
+        cfg_showTasks = Plasmoid.configuration.showTasks
         cfg_showNotes = Plasmoid.configuration.showNotes
         cfg_showJournal = Plasmoid.configuration.showJournal
         cfg_selectedJournalLists = Plasmoid.configuration.selectedJournalLists

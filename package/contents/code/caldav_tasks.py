@@ -40,7 +40,7 @@ try:
 except ImportError:  # pragma: no cover
     ZoneInfo = None  # type: ignore
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 APP_ID = "CalDAV Tasks"  # KWallet application name; kept stable so stored passwords stay valid
 WALLET_FOLDER = "CalDAV Tasks"
 PRODID = f"-//drissner.media//Hakerl {VERSION}//EN"
@@ -1336,6 +1336,8 @@ def cmd_tasks(args):
         known = {l["href"]: l for l in lists}
         selected = [known[h] for h in wanted if h in known] if wanted else lists
         missing = [h for h in wanted if h not in known]
+        if args.get("tasks") is False:  # tasks switched off in the widget
+            selected, missing = [], []
         tasks, errors = [], []
         for l in selected:
             try:
@@ -1367,6 +1369,8 @@ def cmd_tasks(args):
         payload, stale, stale_error, missing, errors = cached, True, exc, [], []
     selected_set = set(payload.get("selected") or [])
     tasks = [t for t in payload["tasks"] if not selected_set or t["list"] in selected_set]
+    if args.get("tasks") is False:
+        tasks = []
     rows, counts = prepare(tasks, payload["lists"], args)
     notes, journal = [], []
     if want_entries:

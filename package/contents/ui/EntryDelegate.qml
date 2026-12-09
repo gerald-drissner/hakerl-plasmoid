@@ -20,6 +20,10 @@ Item {
     readonly property bool confirmingDelete: root.deleteHref === model.href
     readonly property real fontFactor: Math.max(0.7, root.cfg.fontScale / 100)
     readonly property int vpad: root.cfg.compactRows ? 1 : Kirigami.Units.smallSpacing
+    // Little room below the title: the editor puts its labels above the
+    // fields, Cancel shows only its symbol, buttons wrap if they must.
+    readonly property bool narrow: width - Kirigami.Units.smallSpacing * 3 - kindIcon.width
+                                   < Kirigami.Units.gridUnit * 13
     readonly property bool isJournal: model.kind === "journal"
     readonly property bool cancelled: model.status === "CANCELLED"
     readonly property var textLines: model.description.split("\n").filter(l => l.trim() !== "")
@@ -215,23 +219,39 @@ Item {
 
     Component {
         id: confirmComponent
-        RowLayout {
+        GridLayout {
+            columns: row.narrow ? 1 : 2
             PlasmaComponents3.Label {
                 Layout.fillWidth: true
                 text: row.isJournal ? i18n("Delete this journal entry for good?") : i18n("Delete this note for good?")
                 wrapMode: Text.Wrap
             }
-            PlasmaComponents3.Button {
-                text: i18n("Delete")
-                icon.name: "edit-delete"
-                onClicked: {
-                    root.deleteHref = ""
-                    root.deleteEntry(row.model.href, row.model.etag)
+            // right to left: Cancel at the right edge, Delete beside it
+            Flow {
+                Layout.fillWidth: row.narrow
+                Layout.preferredWidth: confirmCancel.implicitWidth + spacing + confirmDelete.implicitWidth
+                layoutDirection: Qt.RightToLeft
+                spacing: Kirigami.Units.smallSpacing
+                PlasmaComponents3.Button {
+                    id: confirmCancel
+                    text: i18n("Cancel")
+                    icon.name: "dialog-cancel"
+                    display: row.narrow ? QQC2.AbstractButton.IconOnly : QQC2.AbstractButton.TextOnly
+                    QQC2.ToolTip.text: text
+                    QQC2.ToolTip.visible: row.narrow && hovered
+                    QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                    Accessible.name: text
+                    onClicked: root.deleteHref = ""
                 }
-            }
-            PlasmaComponents3.Button {
-                text: i18n("Cancel")
-                onClicked: root.deleteHref = ""
+                PlasmaComponents3.Button {
+                    id: confirmDelete
+                    text: i18n("Delete")
+                    icon.name: "edit-delete"
+                    onClicked: {
+                        root.deleteHref = ""
+                        root.deleteEntry(row.model.href, row.model.etag)
+                    }
+                }
             }
         }
     }
@@ -295,14 +315,14 @@ Item {
             }
             GridLayout {
                 Layout.fillWidth: true
-                columns: 2
+                columns: row.narrow ? 1 : 2
                 columnSpacing: Kirigami.Units.largeSpacing
                 rowSpacing: Kirigami.Units.smallSpacing
 
                 PlasmaComponents3.Label {
                     visible: row.isJournal
                     text: i18n("Date:")
-                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                    Layout.alignment: (row.narrow ? Qt.AlignLeft : Qt.AlignRight) | Qt.AlignVCenter
                     opacity: 0.8
                 }
                 RowLayout {
@@ -323,7 +343,7 @@ Item {
 
                 PlasmaComponents3.Label {
                     text: i18n("Categories:")
-                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                    Layout.alignment: (row.narrow ? Qt.AlignLeft : Qt.AlignRight) | Qt.AlignVCenter
                     opacity: 0.8
                 }
                 PlasmaComponents3.TextField {
@@ -335,16 +355,25 @@ Item {
                     Keys.onEscapePressed: root.finishEditing()
                 }
             }
-            RowLayout {
-                Item { Layout.fillWidth: true }
-                PlasmaComponents3.Button {
-                    text: i18n("Cancel")
-                    onClicked: root.finishEditing()
-                }
+            // right to left: Save at the right edge, Cancel beside it
+            Flow {
+                Layout.fillWidth: true
+                layoutDirection: Qt.RightToLeft
+                spacing: Kirigami.Units.smallSpacing
                 PlasmaComponents3.Button {
                     text: i18n("Save")
                     icon.name: "document-save"
                     onClicked: editor.save()
+                }
+                PlasmaComponents3.Button {
+                    text: i18n("Cancel")
+                    icon.name: "dialog-cancel"
+                    display: row.narrow ? QQC2.AbstractButton.IconOnly : QQC2.AbstractButton.TextOnly
+                    QQC2.ToolTip.text: text
+                    QQC2.ToolTip.visible: row.narrow && hovered
+                    QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                    Accessible.name: text
+                    onClicked: root.finishEditing()
                 }
             }
             DatePicker {

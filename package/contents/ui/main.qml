@@ -35,6 +35,9 @@ PlasmoidItem {
     readonly property int shownListCount: selectedLists.length > 0 ? selectedLists.length : lists.length
 
     readonly property int badgeCount: {
+        if (!tasksOn) {
+            return 0
+        }
         switch (String(cfg.badgeMode)) {
         case "open": return counts.open
         case "overdue": return counts.overdue
@@ -57,13 +60,26 @@ PlasmoidItem {
     }
     property alias tasksModel: taskModel
 
-    // ------------------------------------------------- notes and journal
-    // Optional modules on top of the tasks: VJOURNAL entries as jtx Board
-    // writes them. Without a date a note, with a date a journal entry.
+    // ------------------------------------------- tasks, notes and journal
+    // Three areas, each can be switched off; at least one stays on, and if
+    // the settings say none, the tasks are shown. Notes and journal entries
+    // are VJOURNAL entries as jtx Board writes them: without a date a note,
+    // with a date a journal entry.
     readonly property bool notesOn: !!cfg.showNotes
     readonly property bool journalOn: !!cfg.showJournal
-    readonly property var views: ["tasks"].concat(notesOn ? ["notes"] : []).concat(journalOn ? ["journal"] : [])
-    readonly property string currentView: views.indexOf(String(cfg.lastView)) >= 0 ? String(cfg.lastView) : "tasks"
+    readonly property bool tasksOn: !!cfg.showTasks || (!notesOn && !journalOn)
+    // Read straight from the settings, so a half updated state never yields an empty list.
+    readonly property var views: {
+        const notes = !!cfg.showNotes
+        const journal = !!cfg.showJournal
+        const tasks = !!cfg.showTasks || (!notes && !journal)
+        return (tasks ? ["tasks"] : []).concat(notes ? ["notes"] : []).concat(journal ? ["journal"] : [])
+    }
+    readonly property string currentView: views.indexOf(String(cfg.lastView)) >= 0 ? String(cfg.lastView)
+                                                                                  : (views[0] || "tasks")
+    // Without an own title: the name of the only area, or Hakerl for several.
+    readonly property string displayTitle: String(cfg.title).trim()
+                                           || (views.length === 1 ? viewLabel(views[0]) : "Hakerl")
     property var journalLists: []
     readonly property var selectedJournalLists: cfg.selectedJournalLists ? Array.from(cfg.selectedJournalLists) : []
     readonly property var writableJournalLists: journalLists.filter(l => l.writable !== false
@@ -123,11 +139,16 @@ PlasmoidItem {
     readonly property real ownBackgroundOpacity: Math.max(0, Math.min(100, cfg.backgroundOpacity)) / 100
     Plasmoid.backgroundHints: backgroundHint(backgroundStyle) | PlasmaCore.Types.ConfigurableBackground
 
-    toolTipMainText: String(cfg.title) || i18n("Tasks")
+    toolTipMainText: displayTitle
     toolTipSubText: tooltipText()
     toolTipTextFormat: Text.PlainText
 
-    switchWidth: Kirigami.Units.gridUnit * 14
+    // Narrower than this, the desktop widget becomes its symbol (a click opens
+    // the list). Down to here the tabs fall back to symbols only and the field
+    // for new entries puts its buttons in a second row. The same width is the
+    // smallest the panel popup can be dragged to (FullRepresentation).
+    readonly property real narrowestWidth: Kirigami.Units.gridUnit * 11
+    switchWidth: narrowestWidth
     switchHeight: Kirigami.Units.gridUnit * 14
 
     compactRepresentation: CompactRepresentation {}
@@ -170,6 +191,7 @@ PlasmoidItem {
             showUndated: cfg.showUndated,
             hideFutureStart: cfg.hideFutureStart,
             subtasks: String(cfg.subtasks),
+            tasks: tasksOn,
             notes: notesOn,
             journal: journalOn,
             journalLists: selectedJournalLists,
@@ -525,17 +547,23 @@ PlasmoidItem {
         const d = parseIso(iso)
         const fmt = String(cfg.dateFormat).trim()
         if (fmt) {
-            return Qt.formatDate(d, fmt)
+            return localDate(d, fmt)
         }
         if (diff < 0 && diff > -7) {
-            return Qt.formatDate(d, "dddd")
+            return localDate(d, "dddd")
         }
         const sameYear = d.getFullYear() === new Date().getFullYear()
-        return Qt.formatDate(d, sameYear ? i18nc("journal day of this year, Qt syntax", "dddd, d MMMM")
+        return localDate(d, sameYear ? i18nc("journal day of this year, Qt syntax", "dddd, d MMMM")
                                          : i18nc("journal day of another year, Qt syntax", "dddd, d MMMM yyyy"))
     }
 
     // ------------------------------------------------------------ helpers
+
+    // Qt.formatDate() formats with the C locale in Qt 6 (English day and month
+    // names); toLocaleDateString() uses the language of the desktop.
+    function localDate(d, fmt) {
+        return d.toLocaleDateString(Qt.locale(), fmt)
+    }
 
     function isoDate(d) {
         const m = d.getMonth() + 1
@@ -581,10 +609,10 @@ PlasmoidItem {
         const d = parseIso(iso)
         const fmt = String(cfg.dateFormat).trim()
         if (fmt) {
-            return Qt.formatDate(d, fmt)
+            return localDate(d, fmt)
         }
         const sameYear = d.getFullYear() === new Date().getFullYear()
-        return Qt.formatDate(d, sameYear ? i18nc("date format of this year, Qt syntax", "ddd d MMM")
+        return localDate(d, sameYear ? i18nc("date format of this year, Qt syntax", "ddd d MMM")
                                          : i18nc("date format of another year, Qt syntax", "d MMM yyyy"))
     }
 
@@ -604,7 +632,7 @@ PlasmoidItem {
             } else if (diff < 0) {
                 text = i18np("%1 day overdue", "%1 days overdue", -diff)
             } else if (diff < 7) {
-                text = Qt.formatDate(parseIso(dueDate), "dddd")
+                text = localDate(parseIso(dueDate), "dddd")
             } else {
                 text = formatDate(dueDate)
             }
@@ -760,6 +788,15 @@ PlasmoidItem {
             return errorText(errorCode, errorMessage)
         }
         let lines = []
+        if (!tasksOn) {
+            if (notesOn) {
+                lines.push(i18np("%1 note", "%1 notes", counts.notes || 0))
+            }
+            if (journalOn) {
+                lines.push(i18np("%1 journal entry", "%1 journal entries", counts.journal || 0))
+            }
+            return lines.join("\n")
+        }
         if (counts.overdue > 0) {
             lines.push(i18np("%1 overdue", "%1 overdue", counts.overdue))
         }

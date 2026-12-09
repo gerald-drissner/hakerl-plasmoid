@@ -1,0 +1,1517 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hakerl\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: contents/config/config.qml:7
+msgid "Server"
+msgstr "Sunucu"
+
+#: contents/config/config.qml:12 contents/ui/config/ConfigContent.qml:215
+msgid "Display"
+msgstr "Görünüm"
+
+#: contents/config/config.qml:17
+msgid "Content"
+msgstr "İçerik"
+
+#: contents/config/config.qml:22
+msgid "Panel"
+msgstr "Panel"
+
+#: contents/config/config.qml:27
+msgid "Behavior"
+msgstr "Davranış"
+
+#: contents/config/config.qml:32
+msgid "Help"
+msgstr "Yardım"
+
+#: contents/ui/AddBar.qml:56
+msgid "New task…"
+msgstr "Yeni görev…"
+
+#: contents/ui/AddBar.qml:56 contents/ui/EntryView.qml:74
+msgid "No writable list"
+msgstr "Yazılabilir liste yok"
+
+#: contents/ui/AddBar.qml:81 contents/ui/AddBar.qml:84
+#: contents/ui/config/ConfigDisplay.qml:82
+msgid "Due date"
+msgstr "Bitiş tarihi"
+
+#: contents/ui/AddBar.qml:94 contents/ui/AddBar.qml:97
+#: contents/ui/TaskDelegate.qml:555 contents/ui/config/ConfigDisplay.qml:83
+msgid "Priority"
+msgstr "Öncelik"
+
+#: contents/ui/AddBar.qml:106 contents/ui/EntryView.qml:119
+msgid "List: %1"
+msgstr "Liste: %1"
+
+#: contents/ui/AddBar.qml:106 contents/ui/AddBar.qml:109
+#: contents/ui/EntryView.qml:119 contents/ui/EntryView.qml:122
+#: contents/ui/config/ConfigDisplay.qml:97
+msgid "List"
+msgstr "Liste"
+
+#: contents/ui/AddBar.qml:127 contents/ui/AddBar.qml:130
+msgid "Add task"
+msgstr "Görev ekle"
+
+#: contents/ui/AddBar.qml:137 contents/ui/TaskDelegate.qml:516
+#: contents/ui/config/ConfigBehavior.qml:32
+#: contents/ui/config/ConfigDisplay.qml:244
+#: contents/ui/config/ConfigDisplay.qml:246 contents/ui/main.qml:539
+#: contents/ui/main.qml:627 contents/ui/main.qml:651
+msgid "Today"
+msgstr "Bugün"
+
+#: contents/ui/AddBar.qml:142 contents/ui/TaskDelegate.qml:520
+#: contents/ui/config/ConfigBehavior.qml:33 contents/ui/main.qml:545
+#: contents/ui/main.qml:629 contents/ui/main.qml:652
+msgid "Tomorrow"
+msgstr "Yarın"
+
+#: contents/ui/AddBar.qml:146 contents/ui/TaskDelegate.qml:524
+msgid "This weekend"
+msgstr "Bu hafta sonu"
+
+#: contents/ui/AddBar.qml:150 contents/ui/TaskDelegate.qml:528
+msgid "Next week"
+msgstr "Gelecek hafta"
+
+#: contents/ui/AddBar.qml:154
+msgid "Pick a date…"
+msgstr "Tarih seç…"
+
+#: contents/ui/AddBar.qml:160 contents/ui/DatePicker.qml:181
+#: contents/ui/EntryDelegate.qml:336 contents/ui/TaskDelegate.qml:399
+#: contents/ui/TaskDelegate.qml:406 contents/ui/TaskDelegate.qml:409
+#: contents/ui/TaskDelegate.qml:533 contents/ui/config/ConfigBehavior.qml:31
+#: contents/ui/main.qml:535
+msgid "No date"
+msgstr "Tarih yok"
+
+#: contents/ui/AddBar.qml:170 contents/ui/TaskDelegate.qml:436
+#: contents/ui/TaskDelegate.qml:557
+msgid "High"
+msgstr "Yüksek"
+
+#: contents/ui/AddBar.qml:176 contents/ui/TaskDelegate.qml:436
+#: contents/ui/TaskDelegate.qml:561
+msgid "Medium"
+msgstr "Orta"
+
+#: contents/ui/AddBar.qml:182 contents/ui/TaskDelegate.qml:436
+#: contents/ui/TaskDelegate.qml:565
+msgid "Low"
+msgstr "Düşük"
+
+#: contents/ui/AddBar.qml:188 contents/ui/TaskDelegate.qml:569
+msgid "None"
+msgstr "Yok"
+
+#: contents/ui/DatePicker.qml:91
+msgid "Previous month"
+msgstr "Önceki ay"
+
+#: contents/ui/DatePicker.qml:103
+msgid "Next month"
+msgstr "Sonraki ay"
+
+#: contents/ui/DatePicker.qml:163
+msgid "Time (optional):"
+msgstr "Saat (isteğe bağlı):"
+
+#: contents/ui/DatePicker.qml:168
+msgctxt "time placeholder"
+msgid "hh:mm"
+msgstr "ss:dd"
+
+#: contents/ui/DatePicker.qml:195 contents/ui/EntryDelegate.qml:237
+#: contents/ui/EntryDelegate.qml:369 contents/ui/TaskDelegate.qml:304
+#: contents/ui/TaskDelegate.qml:452
+msgid "Cancel"
+msgstr "İptal"
+
+#: contents/ui/DatePicker.qml:205
+msgid "OK"
+msgstr "Tamam"
+
+#: contents/ui/EntryDelegate.qml:114
+msgctxt "journal status"
+msgid "Cancelled"
+msgstr "İptal edildi"
+
+#: contents/ui/EntryDelegate.qml:114
+msgctxt "journal status"
+msgid "Draft"
+msgstr "Taslak"
+
+#: contents/ui/EntryDelegate.qml:207 contents/ui/TaskDelegate.qml:251
+msgid "Edit"
+msgstr "Düzenle"
+
+#: contents/ui/EntryDelegate.qml:212 contents/ui/EntryDelegate.qml:248
+#: contents/ui/TaskDelegate.qml:265 contents/ui/TaskDelegate.qml:315
+msgid "Delete"
+msgstr "Sil"
+
+#: contents/ui/EntryDelegate.qml:226
+msgid "Delete this journal entry for good?"
+msgstr "Bu günlük kaydı kalıcı olarak silinsin mi?"
+
+#: contents/ui/EntryDelegate.qml:226
+msgid "Delete this note for good?"
+msgstr "Bu not kalıcı olarak silinsin mi?"
+
+#: contents/ui/EntryDelegate.qml:302 contents/ui/config/ConfigContent.qml:226
+#: contents/ui/config/ConfigDisplay.qml:84
+msgid "Title"
+msgstr "Başlık"
+
+#: contents/ui/EntryDelegate.qml:312
+msgid "Text"
+msgstr "Metin"
+
+#: contents/ui/EntryDelegate.qml:324
+msgid "Date:"
+msgstr "Tarih:"
+
+#: contents/ui/EntryDelegate.qml:345
+msgid "Categories:"
+msgstr "Kategoriler:"
+
+#: contents/ui/EntryDelegate.qml:353
+msgid "separated by commas"
+msgstr "virgülle ayrılmış"
+
+#: contents/ui/EntryDelegate.qml:364 contents/ui/TaskDelegate.qml:447
+msgid "Save"
+msgstr "Kaydet"
+
+#: contents/ui/EntryDelegate.qml:411 contents/ui/TaskDelegate.qml:506
+msgid "Edit…"
+msgstr "Düzenle…"
+
+#: contents/ui/EntryDelegate.qml:420 contents/ui/TaskDelegate.qml:581
+msgid "Delete…"
+msgstr "Sil…"
+
+#: contents/ui/EntryView.qml:54
+msgid ""
+"This account has no list for notes and journal entries yet. In Baïkal, tick "
+"“Notes” for a calendar. DAVx⁵ and jtx Board can create such a list too. If "
+"you do not need notes or journal, switch them off under Settings → Content."
+msgstr ""
+"Bu hesapta henüz notlar ve günlük kayıtları için bir liste yok. Baïkal’da "
+"bir takvim için “Notes” seçeneğini işaretleyin. DAVx⁵ ve jtx Board da böyle "
+"bir liste oluşturabilir. Notlara veya günlüğe ihtiyacınız yoksa bunları "
+"Ayarlar → İçerik altında kapatın."
+
+#: contents/ui/EntryView.qml:77
+msgid "New note…"
+msgstr "Yeni not…"
+
+#: contents/ui/EntryView.qml:79
+msgid "New journal entry for %1…"
+msgstr "%1 için yeni günlük kaydı…"
+
+#: contents/ui/EntryView.qml:80
+msgid "New journal entry for today…"
+msgstr "Bugün için yeni günlük kaydı…"
+
+#: contents/ui/EntryView.qml:107 contents/ui/EntryView.qml:110
+msgid "Date"
+msgstr "Tarih"
+
+#: contents/ui/EntryView.qml:140 contents/ui/EntryView.qml:143
+msgid "Add journal entry"
+msgstr "Günlük kaydı ekle"
+
+#: contents/ui/EntryView.qml:140 contents/ui/EntryView.qml:143
+msgid "Add note"
+msgstr "Not ekle"
+
+#: contents/ui/EntryView.qml:207
+msgid "No journal entries"
+msgstr "Günlük kaydı yok"
+
+#: contents/ui/EntryView.qml:207
+msgid "No notes"
+msgstr "Not yok"
+
+#: contents/ui/EntryView.qml:210
+msgid "Nothing written in the last day."
+msgid_plural "Nothing written in the last %1 days."
+msgstr[0] "Son bir günde hiçbir şey yazılmadı."
+msgstr[1] "Son %1 günde hiçbir şey yazılmadı."
+
+#: contents/ui/EntryView.qml:213
+msgid "Write a new entry into the field above."
+msgstr "Yeni kaydı yukarıdaki alana yazın."
+
+#: contents/ui/EntryView.qml:214
+msgid "Write a new note into the field above."
+msgstr "Yeni notu yukarıdaki alana yazın."
+
+#: contents/ui/FullRepresentation.qml:126 contents/ui/main.qml:793
+msgid "%1 note"
+msgid_plural "%1 notes"
+msgstr[0] "%1 not"
+msgstr[1] "%1 not"
+
+#: contents/ui/FullRepresentation.qml:127
+msgid "%1 entry"
+msgid_plural "%1 entries"
+msgstr[0] "%1 kayıt"
+msgstr[1] "%1 kayıt"
+
+#: contents/ui/FullRepresentation.qml:130
+msgid "%1 open · %2 overdue"
+msgstr "%1 açık · %2 gecikmiş"
+
+#: contents/ui/FullRepresentation.qml:131
+msgid "%1 open"
+msgid_plural "%1 open"
+msgstr[0] "%1 açık"
+msgstr[1] "%1 açık"
+
+#: contents/ui/FullRepresentation.qml:141
+#: contents/ui/FullRepresentation.qml:144 contents/ui/main.qml:159
+msgid "Refresh"
+msgstr "Yenile"
+
+#: contents/ui/FullRepresentation.qml:155
+#: contents/ui/FullRepresentation.qml:158
+#: contents/ui/FullRepresentation.qml:176
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: contents/ui/FullRepresentation.qml:171
+#: contents/ui/FullRepresentation.qml:438
+msgid "Offline view. %1"
+msgstr "Çevrim dışı görünüm. %1"
+
+#: contents/ui/FullRepresentation.qml:181
+msgid "Retry"
+msgstr "Yeniden dene"
+
+#: contents/ui/FullRepresentation.qml:206
+msgid "One list could not be loaded."
+msgid_plural "%1 lists could not be loaded."
+msgstr[0] "Bir liste yüklenemedi."
+msgstr[1] "%1 liste yüklenemedi."
+
+#: contents/ui/FullRepresentation.qml:374
+msgid "Nothing to do"
+msgstr "Yapılacak bir şey yok"
+
+#: contents/ui/FullRepresentation.qml:374 contents/ui/main.qml:785
+msgid "Not set up yet"
+msgstr "Henüz ayarlanmadı"
+
+#: contents/ui/FullRepresentation.qml:376
+msgid "Type a new task into the field above."
+msgstr "Yeni görevi yukarıdaki alana yazın."
+
+#: contents/ui/FullRepresentation.qml:377
+msgid "Enter your CalDAV server and user name in the settings."
+msgstr "Ayarlarda CalDAV sunucunuzu ve kullanıcı adınızı girin."
+
+#: contents/ui/FullRepresentation.qml:383
+msgid "Settings…"
+msgstr "Ayarlar…"
+
+#: contents/ui/FullRepresentation.qml:419
+msgid "Last synced %1 (offline)"
+msgstr "Son eşitleme: %1 (çevrim dışı)"
+
+#: contents/ui/FullRepresentation.qml:419
+msgid "Synced %1"
+msgstr "Eşitleme: %1"
+
+#: contents/ui/FullRepresentation.qml:421
+msgid "saving…"
+msgstr "kaydediliyor…"
+
+#: contents/ui/FullRepresentation.qml:439
+msgid "Syncing…"
+msgstr "Eşitleniyor…"
+
+#: contents/ui/FullRepresentation.qml:443
+msgid "Everything synced. Next sync in under a minute. Click to sync now."
+msgstr ""
+"Her şey eşitlendi. Sonraki eşitleme bir dakikadan kısa sürede. Şimdi "
+"eşitlemek için tıklayın."
+
+#: contents/ui/FullRepresentation.qml:444
+msgid "Everything synced. Next sync in about %1 minute. Click to sync now."
+msgid_plural ""
+"Everything synced. Next sync in about %1 minutes. Click to sync now."
+msgstr[0] ""
+"Her şey eşitlendi. Sonraki eşitleme yaklaşık %1 dakika sonra. Şimdi "
+"eşitlemek için tıklayın."
+msgstr[1] ""
+"Her şey eşitlendi. Sonraki eşitleme yaklaşık %1 dakika sonra. Şimdi "
+"eşitlemek için tıklayın."
+
+#: contents/ui/TaskDelegate.qml:117
+msgid "Mark as not done: %1"
+msgstr "Yapılmadı olarak işaretle: %1"
+
+#: contents/ui/TaskDelegate.qml:118
+msgid "Mark as done: %1"
+msgstr "Yapıldı olarak işaretle: %1"
+
+#: contents/ui/TaskDelegate.qml:256
+msgid "Subtask"
+msgstr "Alt görev"
+
+#: contents/ui/TaskDelegate.qml:274
+msgid "New subtask…"
+msgstr "Yeni alt görev…"
+
+#: contents/ui/TaskDelegate.qml:293
+msgid "Delete this task for good?"
+msgstr "Bu görev kalıcı olarak silinsin mi?"
+
+#: contents/ui/TaskDelegate.qml:379
+msgid "Description"
+msgstr "Açıklama"
+
+#: contents/ui/TaskDelegate.qml:390
+msgid "Due:"
+msgstr "Bitiş:"
+
+#: contents/ui/TaskDelegate.qml:417 contents/ui/config/ConfigDisplay.qml:173
+msgid "Status:"
+msgstr "Durum:"
+
+#: contents/ui/TaskDelegate.qml:430
+msgid "Priority:"
+msgstr "Öncelik:"
+
+#: contents/ui/TaskDelegate.qml:436
+msgid "No priority"
+msgstr "Öncelik yok"
+
+#: contents/ui/TaskDelegate.qml:501
+msgid "Mark as not done"
+msgstr "Yapılmadı olarak işaretle"
+
+#: contents/ui/TaskDelegate.qml:501
+msgid "Mark as done"
+msgstr "Yapıldı olarak işaretle"
+
+#: contents/ui/TaskDelegate.qml:514
+msgid "Due"
+msgstr "Bitiş"
+
+#: contents/ui/TaskDelegate.qml:540
+msgid "Status"
+msgstr "Durum"
+
+#: contents/ui/TaskDelegate.qml:574
+msgid "Add subtask…"
+msgstr "Alt görev ekle…"
+
+#: contents/ui/Texts.qml:16
+msgid "Enter the server address and your user name in the settings."
+msgstr "Ayarlarda sunucu adresini ve kullanıcı adınızı girin."
+
+#: contents/ui/Texts.qml:17
+msgid "No server address set."
+msgstr "Sunucu adresi girilmedi."
+
+#: contents/ui/Texts.qml:18
+msgid "The server address is not valid."
+msgstr "Sunucu adresi geçerli değil."
+
+#: contents/ui/Texts.qml:19
+msgid "No user name set."
+msgstr "Kullanıcı adı girilmedi."
+
+#: contents/ui/Texts.qml:20
+msgid "No password stored yet. Open the settings and store it in KWallet."
+msgstr ""
+"Henüz parola kaydedilmedi. Ayarları açın ve parolayı KWallet’e kaydedin."
+
+#: contents/ui/Texts.qml:21
+msgid "KWallet is not available."
+msgstr "KWallet kullanılamıyor."
+
+#: contents/ui/Texts.qml:22
+msgid "Access to KWallet was denied."
+msgstr "KWallet erişimi reddedildi."
+
+#: contents/ui/Texts.qml:23
+msgid "The password could not be stored in KWallet."
+msgstr "Parola KWallet’e kaydedilemedi."
+
+#: contents/ui/Texts.qml:24
+msgid "kdialog is missing. Please install it."
+msgstr "kdialog eksik. Lütfen kurun."
+
+#: contents/ui/Texts.qml:25
+msgid "Cancelled."
+msgstr "İptal edildi."
+
+#: contents/ui/Texts.qml:26
+msgid "Login failed. Check the user name and the stored password."
+msgstr "Oturum açılamadı. Kullanıcı adını ve kayıtlı parolayı kontrol edin."
+
+#: contents/ui/Texts.qml:27
+msgid "The server refused access."
+msgstr "Sunucu erişimi reddetti."
+
+#: contents/ui/Texts.qml:28
+msgid "Not found on the server. It may have been deleted elsewhere."
+msgstr "Sunucuda bulunamadı. Başka bir yerde silinmiş olabilir."
+
+#: contents/ui/Texts.qml:29
+msgid "The task was changed elsewhere at the same time. Please try again."
+msgstr "Görev aynı anda başka bir yerde değiştirildi. Lütfen yeniden deneyin."
+
+#: contents/ui/Texts.qml:30
+msgid "Secure connection failed (certificate): %1"
+msgstr "Güvenli bağlantı kurulamadı (sertifika): %1"
+
+#: contents/ui/Texts.qml:31
+msgid "Server name not found."
+msgstr "Sunucu adı bulunamadı."
+
+#: contents/ui/Texts.qml:32
+msgid "The server did not answer in time."
+msgstr "Sunucu zamanında yanıt vermedi."
+
+#: contents/ui/Texts.qml:33
+msgid "No connection to the server."
+msgstr "Sunucuya bağlantı yok."
+
+#: contents/ui/Texts.qml:34
+msgid "The server redirected to another host. Stopped for safety."
+msgstr "Sunucu başka bir ana makineye yönlendirdi. Güvenlik için durduruldu."
+
+#: contents/ui/Texts.qml:35
+msgid "Too many redirects."
+msgstr "Çok fazla yönlendirme."
+
+#: contents/ui/Texts.qml:37
+msgid "No CalDAV account found at this address."
+msgstr "Bu adreste CalDAV hesabı bulunamadı."
+
+#: contents/ui/Texts.qml:38
+msgid "Server error (%1)."
+msgstr "Sunucu hatası (%1)."
+
+#: contents/ui/Texts.qml:39
+msgid "Unexpected answer from the server (%1)."
+msgstr "Sunucudan beklenmeyen yanıt (%1)."
+
+#: contents/ui/Texts.qml:40
+msgid "The server sent an answer that could not be read."
+msgstr "Sunucu okunamayan bir yanıt gönderdi."
+
+#: contents/ui/Texts.qml:41
+msgid "There is no writable task list."
+msgstr "Yazılabilir görev listesi yok."
+
+#: contents/ui/Texts.qml:42
+msgid "The task needs a title."
+msgstr "Görevin bir başlığı olmalı."
+
+#: contents/ui/Texts.qml:43
+msgid "The date is not valid."
+msgstr "Tarih geçerli değil."
+
+#: contents/ui/Texts.qml:44
+msgid "There is no writable list for notes and journal entries."
+msgstr "Notlar ve günlük kayıtları için yazılabilir liste yok."
+
+#: contents/ui/Texts.qml:45
+msgid "A note needs a title or some text."
+msgstr "Bir notun başlığı ya da biraz metni olmalı."
+
+#: contents/ui/Texts.qml:46
+msgid "This entry is not a task."
+msgstr "Bu kayıt bir görev değil."
+
+#: contents/ui/Texts.qml:47
+msgid "This entry is not a note or journal entry."
+msgstr "Bu kayıt ne not ne de günlük kaydı."
+
+#: contents/ui/Texts.qml:48
+msgid "Python 3 is missing. Please install the package python3."
+msgstr "Python 3 eksik. Lütfen python3 paketini kurun."
+
+#: contents/ui/Texts.qml:49
+msgid "The helper program failed: %1"
+msgstr "Yardımcı program başarısız oldu: %1"
+
+#: contents/ui/Texts.qml:50
+msgid "Error: %1"
+msgstr "Hata: %1"
+
+#: contents/ui/Texts.qml:50
+msgid "Unknown error (%1)."
+msgstr "Bilinmeyen hata (%1)."
+
+#: contents/ui/config/ConfigBehavior.qml:27
+msgid "New tasks are due:"
+msgstr "Yeni görevlerin bitiş tarihi:"
+
+#: contents/ui/config/ConfigBehavior.qml:40
+msgid "Status of new tasks:"
+msgstr "Yeni görevlerin durumu:"
+
+#: contents/ui/config/ConfigBehavior.qml:44 contents/ui/main.qml:701
+msgctxt "task status"
+msgid "No status"
+msgstr "Durum yok"
+
+#: contents/ui/config/ConfigBehavior.qml:45 contents/ui/main.qml:700
+msgctxt "task status"
+msgid "Needs action"
+msgstr "İşlem gerekiyor"
+
+#: contents/ui/config/ConfigBehavior.qml:55
+msgid "Also used when you uncheck a completed task."
+msgstr "Tamamlanmış bir görevin işaretini kaldırdığınızda da kullanılır."
+
+#: contents/ui/config/ConfigBehavior.qml:60
+msgid "Recurring tasks:"
+msgstr "Yinelenen görevler:"
+
+#: contents/ui/config/ConfigBehavior.qml:61
+msgid "Checking off moves them to the next date"
+msgstr "İşaretlemek onları sonraki tarihe taşır"
+
+#: contents/ui/config/ConfigBehavior.qml:68
+msgid ""
+"Works for daily, weekly, monthly and yearly rules with an interval. Other "
+"rules are simply completed."
+msgstr ""
+"Aralıklı günlük, haftalık, aylık ve yıllık kurallarda çalışır. Diğer "
+"kurallar yalnızca tamamlanır."
+
+#: contents/ui/config/ConfigBehavior.qml:73
+msgid "Keep checked tasks visible for:"
+msgstr "İşaretlenen görevleri şu süre görünür tut:"
+
+#: contents/ui/config/ConfigBehavior.qml:76
+msgid "%1 second"
+msgid_plural "%1 seconds"
+msgstr[0] "%1 saniye"
+msgstr[1] "%1 saniye"
+
+#: contents/ui/config/ConfigBehavior.qml:84
+msgid "Time to undo a click by mistake before the list is refreshed."
+msgstr ""
+"Liste yenilenmeden önce yanlışlıkla yapılan bir tıklamayı geri almak için "
+"süre."
+
+#: contents/ui/config/ConfigBehavior.qml:89
+msgid "Deleting:"
+msgstr "Silme:"
+
+#: contents/ui/config/ConfigBehavior.qml:90
+msgid "Ask before deleting a task"
+msgstr "Bir görevi silmeden önce sor"
+
+#: contents/ui/config/ConfigBehavior.qml:95
+msgid "Refresh:"
+msgstr "Yenileme:"
+
+#: contents/ui/config/ConfigBehavior.qml:96
+msgid "When the popup opens"
+msgstr "Açılır pencere açıldığında"
+
+#: contents/ui/config/ConfigBehavior.qml:101
+msgid "Notifications"
+msgstr "Bildirimler"
+
+#: contents/ui/config/ConfigBehavior.qml:106
+msgid "When a task with a time becomes due"
+msgstr "Saatli bir görevin vakti geldiğinde"
+
+#: contents/ui/config/ConfigBehavior.qml:111
+msgid "Daily overview from"
+msgstr "Günlük özet, şu saatten itibaren"
+
+#: contents/ui/config/ConfigBehavior.qml:127
+msgid ""
+"The overview appears once a day, at the first refresh after this hour, if "
+"something is due or overdue."
+msgstr ""
+"Özet günde bir kez, bu saatten sonraki ilk yenilemede görünür; bugün biten "
+"ya da gecikmiş bir şey varsa."
+
+#: contents/ui/config/ConfigContent.qml:82
+msgid "Set up the server first."
+msgstr "Önce sunucuyu ayarlayın."
+
+#: contents/ui/config/ConfigContent.qml:86
+#: contents/ui/config/ConfigServer.qml:70
+msgid "Connecting…"
+msgstr "Bağlanılıyor…"
+
+#: contents/ui/config/ConfigContent.qml:93
+msgid "This account has no list for notes and journal entries yet."
+msgstr "Bu hesapta henüz notlar ve günlük kayıtları için bir liste yok."
+
+#: contents/ui/config/ConfigContent.qml:96
+msgid "%1 list for notes and journal entries found."
+msgid_plural "%1 lists for notes and journal entries found."
+msgstr[0] "Notlar ve günlük kayıtları için %1 liste bulundu."
+msgstr[1] "Notlar ve günlük kayıtları için %1 liste bulundu."
+
+#: contents/ui/config/ConfigContent.qml:116
+#: contents/ui/config/ConfigContent.qml:157
+#: contents/ui/config/ConfigDisplay.qml:60
+#: contents/ui/config/ConfigDisplay.qml:156
+#: contents/ui/config/ConfigServer.qml:261
+msgid "Show:"
+msgstr "Göster:"
+
+#: contents/ui/config/ConfigContent.qml:117 contents/ui/main.qml:115
+msgid "Tasks"
+msgstr "Görevler"
+
+#: contents/ui/config/ConfigContent.qml:122 contents/ui/main.qml:113
+msgid "Notes"
+msgstr "Notlar"
+
+#: contents/ui/config/ConfigContent.qml:127 contents/ui/main.qml:114
+msgid "Journal"
+msgstr "Günlük"
+
+#: contents/ui/config/ConfigContent.qml:134
+msgid ""
+"At least one of the three has to stay on, so the tasks are switched on "
+"again."
+msgstr "Üçünden en az biri açık kalmalı, bu yüzden görevler yeniden açıldı."
+
+#: contents/ui/config/ConfigContent.qml:141
+msgid ""
+"Notes and journal entries are stored the way jtx Board stores them: notes "
+"without a date, journal entries with one. With more than one area switched "
+"on, tabs at the top of the widget switch between them."
+msgstr ""
+"Notlar ve günlük kayıtları jtx Board’un kaydettiği gibi saklanır: notlar "
+"tarihsiz, günlük kayıtları tarihli. Birden fazla alan açıksa, widget’ın "
+"üstündeki sekmelerle aralarında geçiş yaparsınız."
+
+#: contents/ui/config/ConfigContent.qml:146
+msgid "Lists for notes and journal"
+msgstr "Notlar ve günlük için listeler"
+
+#: contents/ui/config/ConfigContent.qml:163
+msgid "Load the lists to choose."
+msgstr "Seçmek için listeleri yükleyin."
+
+#: contents/ui/config/ConfigContent.qml:178
+#: contents/ui/config/ConfigServer.qml:281
+msgid "%1 (read only)"
+msgstr "%1 (salt okunur)"
+
+#: contents/ui/config/ConfigContent.qml:187
+msgid "Load lists"
+msgstr "Listeleri yükle"
+
+#: contents/ui/config/ConfigContent.qml:195
+msgid "New entries go to:"
+msgstr "Yeni kayıtların gideceği yer:"
+
+#: contents/ui/config/ConfigContent.qml:210
+msgid ""
+"In Baïkal a calendar takes notes and journal entries only when “Notes” is "
+"ticked for it in the admin area. DAVx⁵ and jtx Board can also create such a "
+"list on the server."
+msgstr ""
+"Baïkal’da bir takvim, yönetim alanında “Notes” işaretliyse notları ve günlük"
+" kayıtlarını kabul eder. DAVx⁵ ve jtx Board da sunucuda böyle bir liste "
+"oluşturabilir."
+
+#: contents/ui/config/ConfigContent.qml:219
+msgid "Sort notes by:"
+msgstr "Notları sırala:"
+
+#: contents/ui/config/ConfigContent.qml:224
+msgid "Last change, newest first"
+msgstr "Son değişiklik, en yeni önce"
+
+#: contents/ui/config/ConfigContent.qml:225
+msgid "Created, newest first"
+msgstr "Oluşturma, en yeni önce"
+
+#: contents/ui/config/ConfigContent.qml:234
+msgid "Journal shows:"
+msgstr "Günlük gösterir:"
+
+#: contents/ui/config/ConfigContent.qml:238
+msgid "all entries"
+msgstr "tüm kayıtlar"
+
+#: contents/ui/config/ConfigContent.qml:239
+msgid "the last day"
+msgid_plural "the last %1 days"
+msgstr[0] "son gün"
+msgstr[1] "son %1 gün"
+
+#: contents/ui/config/ConfigDisplay.qml:54
+msgid "Title:"
+msgstr "Başlık:"
+
+#: contents/ui/config/ConfigDisplay.qml:55
+#: contents/ui/config/ConfigDisplay.qml:194
+msgid "automatic"
+msgstr "otomatik"
+
+#: contents/ui/config/ConfigDisplay.qml:61
+msgid "Header with title and buttons"
+msgstr "Başlık ve düğmeler içeren üst alan"
+
+#: contents/ui/config/ConfigDisplay.qml:65
+msgid "Field for new tasks"
+msgstr "Yeni görevler için alan"
+
+#: contents/ui/config/ConfigDisplay.qml:69
+msgid "Time of the last sync"
+msgstr "Son eşitlemenin saati"
+
+#: contents/ui/config/ConfigDisplay.qml:74
+msgid "Order and filter"
+msgstr "Sıralama ve filtre"
+
+#: contents/ui/config/ConfigDisplay.qml:78
+msgid "Sort by:"
+msgstr "Sırala:"
+
+#: contents/ui/config/ConfigDisplay.qml:85
+msgid "Newest first"
+msgstr "En yeni önce"
+
+#: contents/ui/config/ConfigDisplay.qml:92
+msgid "Group by:"
+msgstr "Grupla:"
+
+#: contents/ui/config/ConfigDisplay.qml:96
+msgid "Due (overdue, today, tomorrow …)"
+msgstr "Bitiş (gecikmiş, bugün, yarın …)"
+
+#: contents/ui/config/ConfigDisplay.qml:98
+msgid "No groups"
+msgstr "Grup yok"
+
+#: contents/ui/config/ConfigDisplay.qml:105
+msgid "Completed tasks:"
+msgstr "Tamamlanan görevler:"
+
+#: contents/ui/config/ConfigDisplay.qml:109
+#: contents/ui/config/ConfigDisplay.qml:143
+msgid "Hide"
+msgstr "Gizle"
+
+#: contents/ui/config/ConfigDisplay.qml:110
+msgid "Show those completed today"
+msgstr "Bugün tamamlananları göster"
+
+#: contents/ui/config/ConfigDisplay.qml:111
+msgid "Show those of the last 7 days"
+msgstr "Son 7 gündekileri göster"
+
+#: contents/ui/config/ConfigDisplay.qml:112
+msgid "Show all"
+msgstr "Tümünü göster"
+
+#: contents/ui/config/ConfigDisplay.qml:120
+msgid "Only due within:"
+msgstr "Yalnızca şu süre içinde bitenler:"
+
+#: contents/ui/config/ConfigDisplay.qml:123
+msgid "no limit"
+msgstr "sınırsız"
+
+#: contents/ui/config/ConfigDisplay.qml:123
+msgid "%1 day"
+msgid_plural "%1 days"
+msgstr[0] "%1 gün"
+msgstr[1] "%1 gün"
+
+#: contents/ui/config/ConfigDisplay.qml:129
+msgid "Show tasks without a due date"
+msgstr "Bitiş tarihi olmayan görevleri göster"
+
+#: contents/ui/config/ConfigDisplay.qml:133
+msgid "Hide tasks that start later"
+msgstr "Daha sonra başlayan görevleri gizle"
+
+#: contents/ui/config/ConfigDisplay.qml:137
+msgid "Subtasks:"
+msgstr "Alt görevler:"
+
+#: contents/ui/config/ConfigDisplay.qml:141
+msgid "Indented below their parent"
+msgstr "Üst görevlerinin altında girintili"
+
+#: contents/ui/config/ConfigDisplay.qml:142
+msgid "As normal tasks"
+msgstr "Normal görevler gibi"
+
+#: contents/ui/config/ConfigDisplay.qml:151
+msgid "Each task"
+msgstr "Her görev"
+
+#: contents/ui/config/ConfigDisplay.qml:157
+msgid "List name (with several lists)"
+msgstr "Liste adı (birden çok listede)"
+
+#: contents/ui/config/ConfigDisplay.qml:161
+msgid "Priority mark"
+msgstr "Öncelik işareti"
+
+#: contents/ui/config/ConfigDisplay.qml:165
+msgid "First line of the notes"
+msgstr "Açıklamanın ilk satırı"
+
+#: contents/ui/config/ConfigDisplay.qml:169
+msgid "Categories"
+msgstr "Kategoriler"
+
+#: contents/ui/config/ConfigDisplay.qml:177
+msgid "Only “In progress” and “Cancelled”"
+msgstr "Yalnızca “Sürüyor” ve “İptal edildi”"
+
+#: contents/ui/config/ConfigDisplay.qml:178
+msgid "Always"
+msgstr "Her zaman"
+
+#: contents/ui/config/ConfigDisplay.qml:179
+msgid "Never"
+msgstr "Hiçbir zaman"
+
+#: contents/ui/config/ConfigDisplay.qml:187
+msgid "Dates:"
+msgstr "Tarihler:"
+
+#: contents/ui/config/ConfigDisplay.qml:188
+msgid "Relative (today, tomorrow, 2 days overdue)"
+msgstr "Göreli (bugün, yarın, 2 gün gecikmiş)"
+
+#: contents/ui/config/ConfigDisplay.qml:191
+msgid "Date format:"
+msgstr "Tarih biçimi:"
+
+#: contents/ui/config/ConfigDisplay.qml:198
+msgid "Example: %1"
+msgstr "Örnek: %1"
+
+#: contents/ui/config/ConfigDisplay.qml:200 contents/ui/main.qml:615
+msgctxt "date format of this year, Qt syntax"
+msgid "ddd d MMM"
+msgstr "d MMM ddd"
+
+#: contents/ui/config/ConfigDisplay.qml:209
+msgid "Qt date format, for example dd.MM.yyyy or ddd, d. MMMM"
+msgstr "Qt tarih biçimi, örneğin dd.MM.yyyy ya da d MMMM dddd"
+
+#: contents/ui/config/ConfigDisplay.qml:214
+msgid "Highlight:"
+msgstr "Vurgula:"
+
+#: contents/ui/config/ConfigDisplay.qml:215
+msgid "Overdue tasks in red"
+msgstr "Gecikmiş görevler kırmızı"
+
+#: contents/ui/config/ConfigDisplay.qml:219
+msgid "Tasks due today in orange"
+msgstr "Bugün biten görevler turuncu"
+
+#: contents/ui/config/ConfigDisplay.qml:224
+msgid "Colours:"
+msgstr "Renkler:"
+
+#: contents/ui/config/ConfigDisplay.qml:228
+msgid "From the colour scheme (recommended)"
+msgstr "Renk şemasından (önerilen)"
+
+#: contents/ui/config/ConfigDisplay.qml:229
+msgid "Own colours"
+msgstr "Kendi renkleriniz"
+
+#: contents/ui/config/ConfigDisplay.qml:239
+#: contents/ui/config/ConfigDisplay.qml:241 contents/ui/main.qml:650
+msgid "Overdue"
+msgstr "Gecikmiş"
+
+#: contents/ui/config/ConfigDisplay.qml:249
+#: contents/ui/config/ConfigDisplay.qml:251 contents/ui/main.qml:697
+msgctxt "task status"
+msgid "In progress"
+msgstr "Sürüyor"
+
+#: contents/ui/config/ConfigDisplay.qml:255
+msgid "Background tint:"
+msgstr "Arka plan tonu:"
+
+#: contents/ui/config/ConfigDisplay.qml:259
+msgid "none, coloured text only"
+msgstr "yok, yalnızca renkli metin"
+
+#: contents/ui/config/ConfigDisplay.qml:267
+msgid ""
+"Colours from the colour scheme follow light and dark themes by themselves. "
+"On light backgrounds the text in the coloured labels is darkened for better "
+"contrast."
+msgstr ""
+"Renk şemasındaki renkler açık ve koyu temalara kendiliğinden uyar. Açık arka"
+" planlarda renkli etiketlerdeki metin, daha iyi kontrast için "
+"koyulaştırılır."
+
+#: contents/ui/config/ConfigDisplay.qml:272
+msgid "Layout:"
+msgstr "Düzen:"
+
+#: contents/ui/config/ConfigDisplay.qml:273
+msgid "Compact rows"
+msgstr "Sıkışık satırlar"
+
+#: contents/ui/config/ConfigDisplay.qml:277
+msgid "Text size:"
+msgstr "Metin boyutu:"
+
+#: contents/ui/config/ConfigDisplay.qml:287
+msgid "Widget background"
+msgstr "Widget arka planı"
+
+#: contents/ui/config/ConfigDisplay.qml:291
+msgid "Background:"
+msgstr "Arka plan:"
+
+#: contents/ui/config/ConfigDisplay.qml:296
+msgid "Plasma theme (frosted glass with Breeze)"
+msgstr "Plasma teması (Breeze’de buzlu cam)"
+
+#: contents/ui/config/ConfigDisplay.qml:297
+msgid "Plasma theme, translucent"
+msgstr "Plasma teması, yarı saydam"
+
+#: contents/ui/config/ConfigDisplay.qml:298
+msgid "Own panel with adjustable opacity"
+msgstr "Opaklığı ayarlanabilir kendi zemini"
+
+#: contents/ui/config/ConfigDisplay.qml:299
+msgid "No background, with shadow"
+msgstr "Arka plan yok, gölgeli"
+
+#: contents/ui/config/ConfigDisplay.qml:300
+msgid "No background, no shadow"
+msgstr "Arka plan yok, gölgesiz"
+
+#: contents/ui/config/ConfigDisplay.qml:306
+#: contents/ui/config/ConfigDisplay.qml:317
+msgid "Opacity:"
+msgstr "Opaklık:"
+
+#: contents/ui/config/ConfigDisplay.qml:330
+msgid ""
+"With desktop effects switched on, Breeze shows the theme background as "
+"frosted glass. The own panel takes its colour from the colour scheme. The "
+"button “Show/Hide background” in Plasma’s edit mode changes this setting "
+"too."
+msgstr ""
+"Masaüstü efektleri açıkken Breeze, tema arka planını buzlu cam olarak "
+"gösterir. Kendi zemin rengini renk şemasından alır. Plasma’nın düzenleme "
+"kipindeki “Arka planı göster/gizle” düğmesi de bu ayarı değiştirir."
+
+#: contents/ui/config/ConfigDisplay.qml:331
+msgid ""
+"Only for the widget on the desktop. In the panel the popup always has the "
+"background of the Plasma theme."
+msgstr ""
+"Yalnızca masaüstündeki widget için. Panelde açılır pencere her zaman Plasma "
+"temasının arka planını kullanır."
+
+#: contents/ui/config/ConfigHelp.qml:61
+msgid "Version %1 · your CalDAV tasks in the panel and on the desktop"
+msgstr "Sürüm %1 · panelde ve masaüstünde CalDAV görevleriniz"
+
+#: contents/ui/config/ConfigHelp.qml:71
+msgid ""
+"“Hakerl” is Austrian for the little check mark ✔ you put next to something "
+"that is done."
+msgstr ""
+"“Hakerl”, Avusturya’da bitmiş bir şeyin yanına konan küçük onay işareti ✔ "
+"için kullanılan kelimedir."
+
+#: contents/ui/config/ConfigHelp.qml:76
+msgid "Getting started"
+msgstr "Başlarken"
+
+#: contents/ui/config/ConfigHelp.qml:77
+msgid ""
+"<ol><li>Open <b>Server</b> and enter the address of your CalDAV server and "
+"your user name.</li><li>Click <b>Store in KWallet…</b> and type your "
+"password.</li><li>Click <b>Test connection and load lists</b> and pick the "
+"lists you want.</li><li>Add the widget to the panel, the desktop or "
+"both.</li></ol>"
+msgstr ""
+"<ol><li><b>Sunucu</b> sayfasını açın, CalDAV sunucunuzun adresini ve "
+"kullanıcı adınızı girin.</li><li><b>KWallet’e kaydet…</b> düğmesine tıklayın"
+" ve parolanızı yazın.</li><li><b>Bağlantıyı sına ve listeleri yükle</b> "
+"düğmesine tıklayın ve istediğiniz listeleri seçin.</li><li>Widget’ı panele, "
+"masaüstüne ya da ikisine birden ekleyin.</li></ol>"
+
+#: contents/ui/config/ConfigHelp.qml:81
+msgid "Server addresses"
+msgstr "Sunucu adresleri"
+
+#: contents/ui/config/ConfigHelp.qml:82
+msgid ""
+"The host name is often enough. If no lists are found, enter the full "
+"address:<ul><li><b>Baïkal:</b> "
+"https://dav.example.com/dav.php/</li><li><b>Radicale:</b> "
+"https://radicale.example.com/</li><li><b>Nextcloud:</b> "
+"https://cloud.example.com/remote.php/dav/</li><li><b>mailbox.org:</b> "
+"https://dav.mailbox.org/</li></ul>Use an app password where your provider "
+"offers one."
+msgstr ""
+"Çoğu zaman ana makine adı yeterlidir. Liste bulunamazsa tam adresi "
+"girin:<ul><li><b>Baïkal:</b> "
+"https://dav.example.com/dav.php/</li><li><b>Radicale:</b> "
+"https://radicale.example.com/</li><li><b>Nextcloud:</b> "
+"https://cloud.example.com/remote.php/dav/</li><li><b>mailbox.org:</b> "
+"https://dav.mailbox.org/</li></ul>Sağlayıcınız sunuyorsa bir uygulama "
+"parolası kullanın."
+
+#: contents/ui/config/ConfigHelp.qml:86
+msgid "The same tasks on your other devices"
+msgstr "Diğer cihazlarınızda aynı görevler"
+
+#: contents/ui/config/ConfigHelp.qml:87
+msgid ""
+"Everything stays on your CalDAV server, so every app that speaks CalDAV sees"
+" the same tasks:<ul><li><b>Android:</b> DAVx⁵ syncs the lists, jtx Board or "
+"Tasks.org shows them. All three are open source and on "
+"F-Droid.</li><li><b>iPhone, iPad, Mac:</b> add a CalDAV account in the "
+"system settings. The lists appear in Apple Reminders.</li><li><b>Linux and "
+"Windows:</b> Thunderbird shows the tasks in its task view. On Linux also "
+"Evolution, KOrganizer and Merkuro.</li><li><b>Web:</b> the web interface of "
+"your server, if it has one, for example Nextcloud Tasks.</li></ul>The widget"
+" also shows the notes and journal entries of jtx Board. Under “Content” you "
+"choose which of tasks, notes and journal it shows."
+msgstr ""
+"Her şey CalDAV sunucunuzda kalır, böylece CalDAV konuşan her uygulama aynı "
+"görevleri görür:<ul><li><b>Android:</b> DAVx⁵ listeleri eşitler, jtx Board "
+"ya da Tasks.org bunları gösterir. Üçü de açık kaynaklıdır ve F-Droid’de "
+"bulunur.</li><li><b>iPhone, iPad, Mac:</b> sistem ayarlarında bir CalDAV "
+"hesabı ekleyin. Listeler Apple Anımsatıcılar’da görünür.</li><li><b>Linux ve"
+" Windows:</b> Thunderbird görevleri kendi görev görünümünde gösterir. "
+"Linux’ta ayrıca Evolution, KOrganizer ve Merkuro.</li><li><b>Web:</b> varsa "
+"sunucunuzun web arayüzü, örneğin Nextcloud Tasks.</li></ul>Widget, jtx "
+"Board’un notlarını ve günlük kayıtlarını da gösterir. “İçerik” altında neyi "
+"göstereceğini seçersiniz: görevler, notlar ve günlük."
+
+#: contents/ui/config/ConfigHelp.qml:91
+msgid "What you need"
+msgstr "Gerekenler"
+
+#: contents/ui/config/ConfigHelp.qml:92
+msgid ""
+"Plasma 6, <b>python3</b> and <b>kdialog</b> (to enter the password). "
+"Recommended: <b>python3-dbus</b>. The <b>Server</b> page checks this for you"
+" and shows the install command for your system.<br>Kubuntu, Debian: <tt>sudo"
+" apt install python3 kdialog python3-dbus</tt>"
+msgstr ""
+"Plasma 6, <b>python3</b> ve <b>kdialog</b> (parolayı girmek için). Önerilen:"
+" <b>python3-dbus</b>. <b>Sunucu</b> sayfası bunu sizin için denetler ve "
+"sisteminiz için kurulum komutunu gösterir.<br>Kubuntu, Debian: <tt>sudo apt "
+"install python3 kdialog python3-dbus</tt>"
+
+#: contents/ui/config/ConfigHelp.qml:96
+msgid "Tips"
+msgstr "İpuçları"
+
+#: contents/ui/config/ConfigHelp.qml:97
+msgid ""
+"<ul><li>Click a task to see the details and to edit it.</li><li>Right click "
+"a task: status, due date, priority, subtask, delete.</li><li>Middle click on"
+" the panel icon syncs at once.</li><li>The dot at the bottom: <b>green</b> "
+"everything is synced, the ring fills up until the next sync. <b>Orange</b> "
+"offline view, <b>red</b> error. Click it to sync now.</li><li>Recurring "
+"tasks move to their next date when you check them off.</li></ul>"
+msgstr ""
+"<ul><li>Ayrıntıları görmek ve düzenlemek için bir göreve "
+"tıklayın.</li><li>Bir göreve sağ tıklayın: durum, bitiş tarihi, öncelik, alt"
+" görev, silme.</li><li>Panel simgesine orta tıklama hemen "
+"eşitler.</li><li>Alttaki nokta: <b>yeşil</b>, her şey eşitlendi ve halka "
+"sonraki eşitlemeye kadar dolar. <b>Turuncu</b> çevrim dışı görünüm, "
+"<b>kırmızı</b> hata. Şimdi eşitlemek için üzerine "
+"tıklayın.</li><li>Yinelenen görevler işaretlendiğinde sonraki tarihlerine "
+"geçer.</li></ul>"
+
+#: contents/ui/config/ConfigHelp.qml:101
+msgid "Size"
+msgstr "Boyut"
+
+#: contents/ui/config/ConfigHelp.qml:102
+msgid ""
+"<ul><li><b>On the desktop:</b> in edit mode, drag the edge of the widget. "
+"When it gets narrow, the tabs show only their symbols and the buttons for "
+"new entries move below the field. Narrower still, the widget turns into its "
+"symbol, and a click opens the list.</li><li><b>In the panel:</b> drag the "
+"edge of the popup. Plasma remembers the size.</li></ul>"
+msgstr ""
+"<ul><li><b>Masaüstünde:</b> düzenleme kipinde widget’ın kenarını sürükleyin."
+" Daraldıkça sekmeler yalnızca simgelerini gösterir ve yeni girdiler için "
+"düğmeler alanın altına geçer. Daha da daralırsa widget simgesine dönüşür, "
+"tıklayınca liste açılır.</li><li><b>Panelde:</b> açılır pencerenin kenarını "
+"sürükleyin. Plasma boyutu hatırlar.</li></ul>"
+
+#: contents/ui/config/ConfigHelp.qml:106
+msgid "Privacy"
+msgstr "Gizlilik"
+
+#: contents/ui/config/ConfigHelp.qml:107
+msgid ""
+"Your tasks travel only between this computer and your server. The password "
+"stays in KWallet. For the offline view a copy of the last list is kept in "
+"<tt>~/.cache/caldav-tasks/</tt>, readable only by you."
+msgstr ""
+"Görevleriniz yalnızca bu bilgisayar ile sunucunuz arasında gidip gelir. "
+"Parola KWallet’te kalır. Çevrim dışı görünüm için son listenin bir kopyası "
+"<tt>~/.cache/caldav-tasks/</tt> içinde tutulur ve yalnızca siz "
+"okuyabilirsiniz."
+
+#: contents/ui/config/ConfigHelp.qml:111
+msgid "License"
+msgstr "Lisans"
+
+#: contents/ui/config/ConfigHelp.qml:112
+msgid ""
+"Free software under the GPL 3.0 or later. Source code, bug reports and "
+"translations: <a href=\"%1\">%1</a>"
+msgstr ""
+"GPL 3.0 ya da sonrası altında özgür yazılım. Kaynak kodu, hata bildirimleri "
+"ve çeviriler: <a href=\"%1\">%1</a>"
+
+#: contents/ui/config/ConfigHelp.qml:113
+msgid "Free software under the GPL 3.0 or later."
+msgstr "GPL 3.0 ya da sonrası altında özgür yazılım."
+
+#: contents/ui/config/ConfigPanel.qml:32
+msgid "Icon:"
+msgstr "Simge:"
+
+#: contents/ui/config/ConfigPanel.qml:38
+msgid "Choose icon"
+msgstr "Simge seç"
+
+#: contents/ui/config/ConfigPanel.qml:47
+msgid "Default"
+msgstr "Varsayılan"
+
+#: contents/ui/config/ConfigPanel.qml:55
+msgid "Number on the icon:"
+msgstr "Simgedeki sayı:"
+
+#: contents/ui/config/ConfigPanel.qml:59
+msgid "Overdue and due today"
+msgstr "Gecikmiş ve bugün biten"
+
+#: contents/ui/config/ConfigPanel.qml:60
+msgid "Overdue only"
+msgstr "Yalnızca gecikmiş"
+
+#: contents/ui/config/ConfigPanel.qml:61
+msgid "All open tasks"
+msgstr "Tüm açık görevler"
+
+#: contents/ui/config/ConfigPanel.qml:62
+msgid "No number"
+msgstr "Sayı yok"
+
+#: contents/ui/config/ConfigPanel.qml:70
+msgid "Hide the number when it is zero"
+msgstr "Sayı sıfırsa gizle"
+
+#: contents/ui/config/ConfigPanel.qml:76
+msgid "Tooltip:"
+msgstr "Araç ipucu:"
+
+#: contents/ui/config/ConfigPanel.qml:77
+msgid "List overdue and today's tasks"
+msgstr "Gecikmiş ve bugünkü görevleri listele"
+
+#: contents/ui/config/ConfigPanel.qml:85
+msgid ""
+"The number turns red as soon as a task is overdue. A middle click on the "
+"icon refreshes the list."
+msgstr ""
+"Bir görev geciktiği anda sayı kırmızı olur. Simgeye orta tıklama listeyi "
+"yeniler."
+
+#: contents/ui/config/ConfigServer.qml:76
+msgid "Connected, but this account has no task lists."
+msgstr "Bağlanıldı, ancak bu hesapta görev listesi yok."
+
+#: contents/ui/config/ConfigServer.qml:79
+msgid "Connected. %1 task list found."
+msgid_plural "Connected. %1 task lists found."
+msgstr[0] "Bağlanıldı. %1 görev listesi bulundu."
+msgstr[1] "Bağlanıldı. %1 görev listesi bulundu."
+
+#: contents/ui/config/ConfigServer.qml:93
+msgid "Enter the password in the dialog that just opened."
+msgstr "Parolayı az önce açılan pencereye girin."
+
+#: contents/ui/config/ConfigServer.qml:94
+msgid "Password for %1"
+msgstr "%1 için parola"
+
+#: contents/ui/config/ConfigServer.qml:97
+msgid "Password stored in KWallet."
+msgstr "Parola KWallet’e kaydedildi."
+
+#: contents/ui/config/ConfigServer.qml:113
+msgid "Kubuntu, Debian, Ubuntu: %1"
+msgstr "Kubuntu, Debian, Ubuntu: %1"
+
+#: contents/ui/config/ConfigServer.qml:114
+msgid "Fedora: %1"
+msgstr "Fedora: %1"
+
+#: contents/ui/config/ConfigServer.qml:115
+msgid "Arch, Manjaro: %1"
+msgstr "Arch, Manjaro: %1"
+
+#: contents/ui/config/ConfigServer.qml:116
+msgid "openSUSE: %1"
+msgstr "openSUSE: %1"
+
+#: contents/ui/config/ConfigServer.qml:140
+msgid ""
+"Python 3 is missing. Install the package python3 and open the settings "
+"again."
+msgstr "Python 3 eksik. python3 paketini kurun ve ayarları yeniden açın."
+
+#: contents/ui/config/ConfigServer.qml:145
+msgid "<b>kdialog</b> is missing. It is needed to enter the password."
+msgstr "<b>kdialog</b> eksik. Parolayı girmek için gerekiyor."
+
+#: contents/ui/config/ConfigServer.qml:148
+msgid ""
+"No password store found. Hakerl needs KWallet (or a Secret Service such as "
+"GNOME Keyring with secret-tool)."
+msgstr ""
+"Parola deposu bulunamadı. Hakerl’in KWallet’e (ya da secret-tool ile GNOME "
+"Keyring gibi bir Secret Service’e) ihtiyacı var."
+
+#: contents/ui/config/ConfigServer.qml:151
+msgid ""
+"Recommended: <b>python3-dbus</b>, so the password goes to KWallet without a "
+"detour."
+msgstr ""
+"Önerilen: <b>python3-dbus</b>, böylece parola dolambaçsız KWallet’e gider."
+
+#: contents/ui/config/ConfigServer.qml:157
+msgid "Check again"
+msgstr "Yeniden denetle"
+
+#: contents/ui/config/ConfigServer.qml:166
+msgid "✓ Everything this widget needs is installed."
+msgstr "✓ Bu widget’ın ihtiyaç duyduğu her şey kurulu."
+
+#: contents/ui/config/ConfigServer.qml:173
+msgid "Server address:"
+msgstr "Sunucu adresi:"
+
+#: contents/ui/config/ConfigServer.qml:176
+msgctxt "example url"
+msgid "https://dav.example.com"
+msgstr "https://dav.example.com"
+
+#: contents/ui/config/ConfigServer.qml:185
+msgid ""
+"The address of the server is usually enough. If it is not found, use the "
+"full CalDAV address, for Baïkal for example https://dav.example.com/dav.php/"
+msgstr ""
+"Genellikle sunucunun adresi yeterlidir. Bulunamazsa tam CalDAV adresini "
+"kullanın, Baïkal için örneğin https://dav.example.com/dav.php/"
+
+#: contents/ui/config/ConfigServer.qml:190
+msgid "User name:"
+msgstr "Kullanıcı adı:"
+
+#: contents/ui/config/ConfigServer.qml:196
+msgid "Password:"
+msgstr "Parola:"
+
+#: contents/ui/config/ConfigServer.qml:198
+msgid "Store in KWallet…"
+msgstr "KWallet’e kaydet…"
+
+#: contents/ui/config/ConfigServer.qml:210
+msgid ""
+"The password is kept in KWallet only, never in the widget settings. Store it"
+" again after you change it on the server."
+msgstr ""
+"Parola yalnızca KWallet’te tutulur, asla widget ayarlarında değil. Sunucuda "
+"değiştirdikten sonra yeniden kaydedin."
+
+#: contents/ui/config/ConfigServer.qml:215
+msgid "Login method:"
+msgstr "Oturum açma yöntemi:"
+
+#: contents/ui/config/ConfigServer.qml:219
+msgid "Automatic"
+msgstr "Otomatik"
+
+#: contents/ui/config/ConfigServer.qml:220
+msgid "Digest"
+msgstr "Digest"
+
+#: contents/ui/config/ConfigServer.qml:221
+msgid "Basic"
+msgstr "Basic"
+
+#: contents/ui/config/ConfigServer.qml:229
+msgid "Check the server certificate (recommended)"
+msgstr "Sunucu sertifikasını denetle (önerilen)"
+
+#: contents/ui/config/ConfigServer.qml:234
+msgid "Test connection and load lists"
+msgstr "Bağlantıyı sına ve listeleri yükle"
+
+#: contents/ui/config/ConfigServer.qml:257
+msgid "Task lists"
+msgstr "Görev listeleri"
+
+#: contents/ui/config/ConfigServer.qml:266
+msgid "Test the connection to see your lists."
+msgstr "Listelerinizi görmek için bağlantıyı sınayın."
+
+#: contents/ui/config/ConfigServer.qml:291
+msgid "New tasks go to:"
+msgstr "Yeni görevlerin gideceği yer:"
+
+#: contents/ui/config/ConfigServer.qml:302
+msgid "Sync"
+msgstr "Eşitleme"
+
+#: contents/ui/config/ConfigServer.qml:307
+msgid "Refresh every:"
+msgstr "Yenileme aralığı:"
+
+#: contents/ui/config/ConfigServer.qml:310
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] "%1 dakika"
+msgstr[1] "%1 dakika"
+
+#: contents/ui/main.qml:542 contents/ui/main.qml:631
+msgid "Yesterday"
+msgstr "Dün"
+
+#: contents/ui/main.qml:556
+msgctxt "journal day of this year, Qt syntax"
+msgid "dddd, d MMMM"
+msgstr "d MMMM dddd"
+
+#: contents/ui/main.qml:557
+msgctxt "journal day of another year, Qt syntax"
+msgid "dddd, d MMMM yyyy"
+msgstr "d MMMM yyyy dddd"
+
+#: contents/ui/main.qml:616
+msgctxt "date format of another year, Qt syntax"
+msgid "d MMM yyyy"
+msgstr "d MMM yyyy"
+
+#: contents/ui/main.qml:633
+msgid "%1 day overdue"
+msgid_plural "%1 days overdue"
+msgstr[0] "%1 gün gecikmiş"
+msgstr[1] "%1 gün gecikmiş"
+
+#: contents/ui/main.qml:643
+msgctxt "due date and time"
+msgid "%1, %2"
+msgstr "%1, %2"
+
+#: contents/ui/main.qml:653
+msgid "This week"
+msgstr "Bu hafta"
+
+#: contents/ui/main.qml:654
+msgid "Later"
+msgstr "Daha sonra"
+
+#: contents/ui/main.qml:655
+msgid "No due date"
+msgstr "Bitiş tarihi yok"
+
+#: contents/ui/main.qml:656
+msgid "Completed"
+msgstr "Tamamlananlar"
+
+#: contents/ui/main.qml:698
+msgctxt "task status"
+msgid "Completed"
+msgstr "Tamamlandı"
+
+#: contents/ui/main.qml:699
+msgctxt "task status"
+msgid "Cancelled"
+msgstr "İptal edildi"
+
+#: contents/ui/main.qml:796
+msgid "%1 journal entry"
+msgid_plural "%1 journal entries"
+msgstr[0] "%1 günlük kaydı"
+msgstr[1] "%1 günlük kaydı"
+
+#: contents/ui/main.qml:801
+msgid "%1 overdue"
+msgid_plural "%1 overdue"
+msgstr[0] "%1 gecikmiş"
+msgstr[1] "%1 gecikmiş"
+
+#: contents/ui/main.qml:804
+msgid "%1 due today"
+msgid_plural "%1 due today"
+msgstr[0] "%1 bugün bitiyor"
+msgstr[1] "%1 bugün bitiyor"
+
+#: contents/ui/main.qml:806
+msgid "%1 open task"
+msgid_plural "%1 open tasks"
+msgstr[0] "%1 açık görev"
+msgstr[1] "%1 açık görev"
+
+#: contents/ui/main.qml:900
+msgid "%1 task due today"
+msgid_plural "%1 tasks due today"
+msgstr[0] "%1 görev bugün bitiyor"
+msgstr[1] "%1 görev bugün bitiyor"
+
+#: contents/ui/main.qml:903
+msgid "%1 task overdue"
+msgid_plural "%1 tasks overdue"
+msgstr[0] "%1 görev gecikmiş"
+msgstr[1] "%1 görev gecikmiş"
+
+#: contents/ui/main.qml:905
+msgid "Tasks for today"
+msgstr "Bugünün görevleri"
+
+#: contents/ui/main.qml:922
+msgid "Task due"
+msgstr "Görevin vakti geldi"

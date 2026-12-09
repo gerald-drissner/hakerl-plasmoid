@@ -84,7 +84,7 @@ KCM.SimpleKCM {
 
         Section {
             title: i18n("The same tasks on your other devices")
-            body: i18n("Everything stays on your CalDAV server, so every app that speaks CalDAV sees the same tasks:<ul><li><b>Android:</b> DAVx⁵ syncs the lists, jtx Board or Tasks.org shows them. All three are open source and on F-Droid.</li><li><b>iPhone, iPad, Mac:</b> add a CalDAV account in the system settings. The lists appear in Apple Reminders.</li><li><b>Linux and Windows:</b> Thunderbird shows the tasks in its task view. On Linux also Evolution, KOrganizer and Merkuro.</li><li><b>Web:</b> the web interface of your server, if it has one, for example Nextcloud Tasks.</li></ul>Notes and journal entries from jtx Board can be shown too: switch them on under “Notes and journal”.")
+            body: i18n("Everything stays on your CalDAV server, so every app that speaks CalDAV sees the same tasks:<ul><li><b>Android:</b> DAVx⁵ syncs the lists, jtx Board or Tasks.org shows them. All three are open source and on F-Droid.</li><li><b>iPhone, iPad, Mac:</b> add a CalDAV account in the system settings. The lists appear in Apple Reminders.</li><li><b>Linux and Windows:</b> Thunderbird shows the tasks in its task view. On Linux also Evolution, KOrganizer and Merkuro.</li><li><b>Web:</b> the web interface of your server, if it has one, for example Nextcloud Tasks.</li></ul>The widget also shows the notes and journal entries of jtx Board. Under “Content” you choose which of tasks, notes and journal it shows.")
         }
 
         Section {
@@ -95,6 +95,11 @@ KCM.SimpleKCM {
         Section {
             title: i18n("Tips")
             body: i18n("<ul><li>Click a task to see the details and to edit it.</li><li>Right click a task: status, due date, priority, subtask, delete.</li><li>Middle click on the panel icon syncs at once.</li><li>The dot at the bottom: <b>green</b> everything is synced, the ring fills up until the next sync. <b>Orange</b> offline view, <b>red</b> error. Click it to sync now.</li><li>Recurring tasks move to their next date when you check them off.</li></ul>")
+        }
+
+        Section {
+            title: i18n("Size")
+            body: i18n("<ul><li><b>On the desktop:</b> in edit mode, drag the edge of the widget. When it gets narrow, the tabs show only their symbols and the buttons for new entries move below the field. Narrower still, the widget turns into its symbol, and a click opens the list.</li><li><b>In the panel:</b> drag the edge of the popup. Plasma remembers the size.</li></ul>")
         }
 
         Section {
@@ -149,6 +154,7 @@ KCM.SimpleKCM {
     property var cfg_fontScale
     property var cfg_backgroundStyle
     property var cfg_backgroundOpacity
+    property var cfg_showTasks
     property var cfg_showNotes
     property var cfg_showJournal
     property var cfg_selectedJournalLists
@@ -207,6 +213,7 @@ KCM.SimpleKCM {
     property var cfg_fontScaleDefault
     property var cfg_backgroundStyleDefault
     property var cfg_backgroundOpacityDefault
+    property var cfg_showTasksDefault
     property var cfg_showNotesDefault
     property var cfg_showJournalDefault
     property var cfg_selectedJournalListsDefault
@@ -270,6 +277,7 @@ KCM.SimpleKCM {
         cfg_fontScale = Plasmoid.configuration.fontScale
         cfg_backgroundStyle = Plasmoid.configuration.backgroundStyle
         cfg_backgroundOpacity = Plasmoid.configuration.backgroundOpacity
+        cfg_showTasks = Plasmoid.configuration.showTasks
         cfg_showNotes = Plasmoid.configuration.showNotes
         cfg_showJournal = Plasmoid.configuration.showJournal
         cfg_selectedJournalLists = Plasmoid.configuration.selectedJournalLists

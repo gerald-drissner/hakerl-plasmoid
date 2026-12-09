@@ -52,7 +52,7 @@ KCM.SimpleKCM {
         QQC2.TextField {
             id: titleField
             Kirigami.FormData.label: i18n("Title:")
-            placeholderText: i18n("Tasks")
+            placeholderText: i18n("automatic")
         }
 
         QQC2.CheckBox {
@@ -196,8 +196,8 @@ KCM.SimpleKCM {
             }
             QQC2.Label {
                 text: i18n("Example: %1", formatField.text.trim() !== ""
-                           ? Qt.formatDate(new Date(), formatField.text.trim())
-                           : Qt.formatDate(new Date(), i18nc("date format of this year, Qt syntax", "ddd d MMM")))
+                           ? new Date().toLocaleDateString(Qt.locale(), formatField.text.trim())
+                           : new Date().toLocaleDateString(Qt.locale(), i18nc("date format of this year, Qt syntax", "ddd d MMM")))
                 opacity: 0.75
             }
         }
@@ -342,6 +342,7 @@ KCM.SimpleKCM {
     property var cfg_selectedLists
     property var cfg_defaultList
     property var cfg_refreshMinutes
+    property var cfg_showTasks
     property var cfg_showNotes
     property var cfg_showJournal
     property var cfg_selectedJournalLists
@@ -400,6 +401,7 @@ KCM.SimpleKCM {
     property var cfg_fontScaleDefault
     property var cfg_backgroundStyleDefault
     property var cfg_backgroundOpacityDefault
+    property var cfg_showTasksDefault
     property var cfg_showNotesDefault
     property var cfg_showJournalDefault
     property var cfg_selectedJournalListsDefault
@@ -434,6 +436,7 @@ KCM.SimpleKCM {
         cfg_selectedLists = Plasmoid.configuration.selectedLists
         cfg_defaultList = Plasmoid.configuration.defaultList
         cfg_refreshMinutes = Plasmoid.configuration.refreshMinutes
+        cfg_showTasks = Plasmoid.configuration.showTasks
         cfg_showNotes = Plasmoid.configuration.showNotes
         cfg_showJournal = Plasmoid.configuration.showJournal
         cfg_selectedJournalLists = Plasmoid.configuration.selectedJournalLists
