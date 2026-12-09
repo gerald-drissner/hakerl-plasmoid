@@ -28,7 +28,7 @@ KCM.SimpleKCM {
     property alias cfg_showListName: listNameBox.checked
     property alias cfg_showPriority: priorityBox.checked
     property alias cfg_showDescription: descBox.checked
-    property alias cfg_showCategories: catBox.checked
+    property string cfg_categoryStyle: "chips"
     property string cfg_statusDisplay: "special"
     property alias cfg_relativeDates: relativeBox.checked
     property alias cfg_dateFormat: formatField.text
@@ -153,7 +153,7 @@ KCM.SimpleKCM {
 
         Kirigami.Separator {
             Kirigami.FormData.isSection: true
-            Kirigami.FormData.label: i18n("Each task")
+            Kirigami.FormData.label: i18n("Each entry")
         }
 
         QQC2.CheckBox {
@@ -169,9 +169,17 @@ KCM.SimpleKCM {
             id: descBox
             text: i18n("First line of the notes")
         }
-        QQC2.CheckBox {
-            id: catBox
-            text: i18n("Categories")
+        QQC2.ComboBox {
+            Kirigami.FormData.label: i18n("Categories:")
+            textRole: "text"
+            valueRole: "value"
+            model: [
+                { text: i18n("As small labels"), value: "chips" },
+                { text: i18n("As text"), value: "text" },
+                { text: i18n("Hidden"), value: "off" }
+            ]
+            currentIndex: Math.max(0, indexOfValue(page.cfg_categoryStyle))
+            onActivated: page.cfg_categoryStyle = currentValue
         }
 
         QQC2.ComboBox {
@@ -391,7 +399,7 @@ KCM.SimpleKCM {
     property var cfg_showListNameDefault
     property var cfg_showPriorityDefault
     property var cfg_showDescriptionDefault
-    property var cfg_showCategoriesDefault
+    property var cfg_categoryStyleDefault
     property var cfg_showSearchDefault
     property var cfg_statusDisplayDefault
     property var cfg_relativeDatesDefault

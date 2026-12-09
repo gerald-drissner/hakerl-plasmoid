@@ -30,7 +30,7 @@
         <entry name="showListName" type="Bool"><default>true</default></entry>
         <entry name="showPriority" type="Bool"><default>true</default></entry>
         <entry name="showDescription" type="Bool"><default>true</default></entry>
-        <entry name="showCategories" type="Bool"><default>false</default></entry>
+        <entry name="categoryStyle" type="String"><default>chips</default></entry>
         <entry name="showSearch" type="Bool"><default>true</default></entry>
         <entry name="statusDisplay" type="String"><default>special</default></entry>
         <entry name="relativeDates" type="Bool"><default>true</default></entry>

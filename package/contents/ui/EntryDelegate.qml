@@ -19,6 +19,8 @@ Item {
     readonly property bool editing: root.editingHref === model.href
     readonly property bool confirmingDelete: root.deleteHref === model.href
     readonly property real fontFactor: Math.max(0.7, root.cfg.fontScale / 100)
+    readonly property var cats: root.categoryList(model.categories)
+    readonly property bool showCats: String(root.cfg.categoryStyle) !== "off" && cats.length > 0
     readonly property int vpad: root.cfg.compactRows ? 1 : Kirigami.Units.smallSpacing
     // Little room below the title: the editor puts its labels above the
     // fields, Cancel shows only its symbol, buttons wrap if they must.
@@ -98,7 +100,7 @@ Item {
                 Flow {
                     Layout.fillWidth: true
                     spacing: Kirigami.Units.smallSpacing * 1.5
-                    visible: timeLabel.visible || statusLabel.visible || recurIcon.visible || listInfo.visible || catLabel.visible
+                    visible: timeLabel.visible || statusLabel.visible || recurIcon.visible || listInfo.visible || row.showCats
 
                     PlasmaComponents3.Label {
                         id: timeLabel
@@ -144,33 +146,15 @@ Item {
                     }
 
                     // Each category on its own; a click searches for it.
-                    Row {
-                        id: catLabel
-                        visible: root.cfg.showCategories && row.model.categories !== ""
-                        Repeater {
-                            id: catRepeater
-                            model: root.categoryList(row.model.categories)
-                            PlasmaComponents3.Label {
-                                id: catName
-                                required property string modelData
-                                required property int index
-                                text: modelData + (index < catRepeater.count - 1 ? ", " : "")
-                                color: catMouse.containsMouse && root.cfg.showSearch ? Kirigami.Theme.linkColor
-                                                                                     : Kirigami.Theme.disabledTextColor
-                                font.pointSize: Kirigami.Theme.smallFont.pointSize * row.fontFactor
-                                font.italic: true
-                                MouseArea {
-                                    id: catMouse
-                                    anchors.fill: parent
-                                    enabled: root.cfg.showSearch
-                                    hoverEnabled: true
-                                    cursorShape: Qt.PointingHandCursor
-                                    onClicked: root.addSearchCategory(catName.modelData)
-                                }
-                                QQC2.ToolTip.text: i18n("Show everything with “%1”", catName.modelData)
-                                QQC2.ToolTip.visible: catMouse.containsMouse
-                                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-                            }
+                    Repeater {
+                        model: row.showCats ? row.cats : []
+                        CategoryChip {
+                            count: row.cats.length
+                            style: String(root.cfg.categoryStyle)
+                            fontFactor: row.fontFactor
+                            tintAlpha: root.tintAlpha
+                            clickable: !!root.cfg.showSearch
+                            onPicked: name => root.addSearchCategory(name)
                         }
                     }
                 }

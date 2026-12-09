@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0 – 2026-12-09
+
+- Categories are now shown under every task, note and journal entry by default, as small rounded labels in the highlight colour of the theme, like in Hakerl Web. Before, they were off by default and the setting sat under “Each task”, so many did not find it for notes.
+- New setting Display → Each entry → Categories: as small labels (default), as text (the quiet italic style of earlier versions) or hidden. The labels follow the tint strength under Display; at 0 % they show as coloured text without a background.
+- A click on a category still searches for it, as long as the search button is on. In a narrow widget the labels wrap onto the next line instead of running out of the row; a single very long category is shortened with “…”.
+- The section “Each task” in the display settings is now called “Each entry”, because list name, first line and categories apply to notes and journal entries as well.
+
 ## 1.3.0 – 2026-12-09
 
 - Search: a magnifier in the header (or Ctrl+F) opens a field that filters the shown list as you type. Every word has to appear in the title, the text or the categories; case and accents do not matter, so “cafe” finds “Café”.
