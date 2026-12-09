@@ -217,7 +217,6 @@ TR = {
  'task status\x04In progress': 'Sürüyor',
  'Background tint:': 'Arka plan tonu:',
  'none, coloured text only': 'yok, yalnızca renkli metin',
- 'Colours from the colour scheme follow light and dark themes by themselves. On light backgrounds the text in the coloured labels is darkened for better contrast.': 'Renk şemasındaki renkler açık ve koyu temalara kendiliğinden uyar. Açık arka planlarda renkli etiketlerdeki metin, daha iyi kontrast için koyulaştırılır.',
  'Layout:': 'Düzen:',
  'Compact rows': 'Sıkışık satırlar',
  'Text size:': 'Metin boyutu:',
@@ -344,3 +343,26 @@ TR = {
  '<ul><li>Click the magnifier in the header or press <b>Ctrl+F</b>. The list keeps only what contains every word you type, in the title, the text or the categories. Upper and lower case and accents do not matter.</li><li>The button with the tag next to the field lists the categories of the shown list. With several chosen, an entry needs all of them. If categories are shown under the entries (Display), a click on one searches for it too.</li><li>The journal is searched as a whole, also beyond the days set under Content.</li><li><b>Esc</b> empties the field, a second Esc closes the search.</li></ul>':
    '<ul><li>Başlıktaki büyütece tıklayın ya da <b>Ctrl+F</b> tuşlarına basın. Liste yalnızca yazdığınız her sözcüğü başlıkta, metinde ya da kategorilerde içerenleri gösterir. Büyük-küçük harf ve aksanlar fark etmez.</li><li>Alanın yanındaki etiketli düğme, gösterilen listenin kategorilerini sıralar. Birden çok seçerseniz bir girdide hepsi bulunmalıdır. Kategoriler girdilerin altında gösteriliyorsa (Görünüm), birine tıklamak da onu arar.</li><li>Günlük, İçerik altında ayarlanan günlerin ötesi de dahil olmak üzere baştan sona aranır.</li><li><b>Esc</b> alanı boşaltır, ikinci bir Esc aramayı kapatır.</li></ul>',
 }
+
+TR.update({
+ 'Category colours:':
+   'Kategori renkleri:',
+ 'Each its own colour':
+   'Her biri kendi renginde',
+ 'Accent colour of the colour scheme':
+   'Renk şemasının vurgu rengi',
+ 'Own colours:':
+   'Kendi renkleriniz:',
+ 'Colour for “%1”':
+   '“%1” için renk',
+ 'Remove the own colour of “%1”':
+   '“%1” kategorisinin kendi rengini kaldır',
+ 'Category name':
+   'Kategori adı',
+ 'Add colour':
+   'Renk ekle',
+ 'With “Each its own colour”, a category gets a fixed colour from its name, the same on every computer. Own colours come first: add a category, then click its colour to change it.':
+   '“Her biri kendi renginde” seçiliyken bir kategori adından sabit bir renk alır; bu renk her bilgisayarda aynıdır. Kendi renkleriniz önceliklidir: bir kategori ekleyin, sonra değiştirmek için rengine tıklayın.',
+ 'Colours from the colour scheme follow light and dark themes by themselves. The text in the coloured labels is drawn lighter on dark and darker on light backgrounds, as far as needed for good contrast.':
+   'Renk şemasındaki renkler açık ve koyu temalara kendiliğinden uyar. Renkli etiketlerdeki metin, iyi bir kontrast için gerektiği kadar, koyu arka planda daha açık, açık arka planda daha koyu çizilir.',
+})

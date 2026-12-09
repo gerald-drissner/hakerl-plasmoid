@@ -6,9 +6,10 @@
 // Style "text": quiet italic text, separated by commas. With the search
 // switched on, a click searches for the category.
 //
-// The label keeps the highlight colour of the theme. Colors.js only shifts
-// how light the text is drawn, so it stays readable with a dark or light
-// theme and with a pale or a very strong accent colour.
+// The colour comes from the list (an own colour, one from the name of the
+// category, or the accent of the theme). Colors.js only shifts how light
+// the text is drawn, so it stays readable with a dark or light theme and
+// with a pale or a very strong colour.
 
 import QtQuick
 import QtQuick.Controls as QQC2
@@ -33,7 +34,8 @@ Item {
     readonly property bool asChip: style !== "text"
     readonly property bool padded: asChip && tintAlpha > 0
     readonly property bool hot: mouse.containsMouse && clickable
-    readonly property color tone: Kirigami.Theme.highlightColor
+    // set by the list: own colour, colour from the name, or the accent
+    property color tone: Kirigami.Theme.highlightColor
     // The accent laid over the background as one solid colour: the label
     // looks the same in a popup, on the desktop and over a wallpaper, and
     // the text colour can be checked against exactly this colour.

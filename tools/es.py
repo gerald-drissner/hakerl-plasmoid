@@ -217,7 +217,6 @@ ES = {
  'task status\x04In progress': 'En curso',
  'Background tint:': 'Tinte de fondo:',
  'none, coloured text only': 'ninguno, solo texto en color',
- 'Colours from the colour scheme follow light and dark themes by themselves. On light backgrounds the text in the coloured labels is darkened for better contrast.': 'Los colores del esquema de colores se adaptan solos a los temas claros y oscuros. Sobre fondos claros, el texto de las etiquetas de color se oscurece para mejorar el contraste.',
  'Layout:': 'Diseño:',
  'Compact rows': 'Filas compactas',
  'Text size:': 'Tamaño del texto:',
@@ -344,3 +343,26 @@ ES = {
  '<ul><li>Click the magnifier in the header or press <b>Ctrl+F</b>. The list keeps only what contains every word you type, in the title, the text or the categories. Upper and lower case and accents do not matter.</li><li>The button with the tag next to the field lists the categories of the shown list. With several chosen, an entry needs all of them. If categories are shown under the entries (Display), a click on one searches for it too.</li><li>The journal is searched as a whole, also beyond the days set under Content.</li><li><b>Esc</b> empties the field, a second Esc closes the search.</li></ul>':
    '<ul><li>Haz clic en la lupa de la cabecera o pulsa <b>Ctrl+F</b>. La lista conserva solo lo que contiene todas las palabras que escribes, en el título, el texto o las categorías. Las mayúsculas, minúsculas y los acentos no importan.</li><li>El botón con la etiqueta junto al campo muestra las categorías de la lista visible. Si eliges varias, una entrada necesita tenerlas todas. Si las categorías se muestran bajo las entradas (Visualización), un clic en una también la busca.</li><li>El diario se busca entero, también más allá de los días ajustados en Contenido.</li><li><b>Esc</b> vacía el campo; un segundo Esc cierra la búsqueda.</li></ul>',
 }
+
+ES.update({
+ 'Category colours:':
+   'Colores de las categorías:',
+ 'Each its own colour':
+   'Cada una con su color',
+ 'Accent colour of the colour scheme':
+   'Color de acento del esquema de colores',
+ 'Own colours:':
+   'Colores propios:',
+ 'Colour for “%1”':
+   'Color de «%1»',
+ 'Remove the own colour of “%1”':
+   'Quitar el color propio de «%1»',
+ 'Category name':
+   'Nombre de la categoría',
+ 'Add colour':
+   'Añadir color',
+ 'With “Each its own colour”, a category gets a fixed colour from its name, the same on every computer. Own colours come first: add a category, then click its colour to change it.':
+   'Con «Cada una con su color», cada categoría recibe un color fijo a partir de su nombre, el mismo en todos los equipos. Los colores propios tienen prioridad: añade una categoría y haz clic en su color para cambiarlo.',
+ 'Colours from the colour scheme follow light and dark themes by themselves. The text in the coloured labels is drawn lighter on dark and darker on light backgrounds, as far as needed for good contrast.':
+   'Los colores del esquema de colores se adaptan solos a los temas claros y oscuros. El texto de las etiquetas de color se dibuja más claro sobre fondos oscuros y más oscuro sobre fondos claros, lo justo para un buen contraste.',
+})

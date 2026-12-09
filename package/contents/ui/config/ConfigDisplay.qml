@@ -9,6 +9,7 @@ import org.kde.kcmutils as KCM
 import org.kde.kquickcontrols as KQuickControls
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
+import "../Colors.js" as Colors
 
 KCM.SimpleKCM {
     id: page
@@ -29,6 +30,8 @@ KCM.SimpleKCM {
     property alias cfg_showPriority: priorityBox.checked
     property alias cfg_showDescription: descBox.checked
     property string cfg_categoryStyle: "chips"
+    property string cfg_categoryColors: "auto"
+    property string cfg_categoryColorMap: ""
     property string cfg_statusDisplay: "special"
     property alias cfg_relativeDates: relativeBox.checked
     property alias cfg_dateFormat: formatField.text
@@ -47,6 +50,42 @@ KCM.SimpleKCM {
     // The widget background only exists on the desktop; in the panel Plasma
     // always draws the popup with the theme background.
     readonly property bool onDesktop: Plasmoid.formFactor === PlasmaCore.Types.Planar
+
+    // Own category colours as [{ name, color }], sorted by name. Stored as
+    // JSON in categoryColorMap; the names keep the spelling they were added with.
+    readonly property var ownColors: {
+        let raw = {}
+        try {
+            raw = JSON.parse(String(page.cfg_categoryColorMap || "").trim() || "{}") || {}
+        } catch (e) {
+            raw = {}
+        }
+        return Object.keys(raw)
+            .filter(name => Colors.fold(name) !== "" && /^#[0-9a-fA-F]{6}$/.test(String(raw[name])))
+            .map(name => ({ name: name, color: String(raw[name]) }))
+            .sort((a, b) => a.name.localeCompare(b.name))
+    }
+    // Categories of the last sync that have no own colour yet.
+    readonly property var freeCategories: {
+        const taken = ownColors.map(o => Colors.fold(o.name))
+        const seen = Plasmoid.configuration.seenCategories ? Array.from(Plasmoid.configuration.seenCategories) : []
+        return seen.filter(name => taken.indexOf(Colors.fold(name)) < 0)
+    }
+
+    // Sets (or with an empty colour removes) the own colour of a category.
+    // An existing entry with another spelling of the same name is replaced.
+    function setOwnColor(name, color) {
+        const out = {}
+        for (const o of ownColors) {
+            if (Colors.fold(o.name) !== Colors.fold(name)) {
+                out[o.name] = o.color
+            }
+        }
+        if (color !== "") {
+            out[name.trim()] = color
+        }
+        cfg_categoryColorMap = Object.keys(out).length > 0 ? JSON.stringify(out) : ""
+    }
 
     Kirigami.FormLayout {
 
@@ -181,6 +220,93 @@ KCM.SimpleKCM {
             currentIndex: Math.max(0, indexOfValue(page.cfg_categoryStyle))
             onActivated: page.cfg_categoryStyle = currentValue
         }
+        QQC2.ComboBox {
+            Kirigami.FormData.label: i18n("Category colours:")
+            visible: page.cfg_categoryStyle === "chips"
+            textRole: "text"
+            valueRole: "value"
+            model: [
+                { text: i18n("Each its own colour"), value: "auto" },
+                { text: i18n("Accent colour of the colour scheme"), value: "accent" }
+            ]
+            currentIndex: Math.max(0, indexOfValue(page.cfg_categoryColors))
+            onActivated: page.cfg_categoryColors = currentValue
+        }
+        ColumnLayout {
+            Kirigami.FormData.label: i18n("Own colours:")
+            visible: page.cfg_categoryStyle === "chips"
+            spacing: Kirigami.Units.smallSpacing
+
+            Repeater {
+                model: page.ownColors
+                RowLayout {
+                    id: ownRow
+                    required property var modelData
+                    spacing: Kirigami.Units.smallSpacing
+                    KQuickControls.ColorButton {
+                        color: ownRow.modelData.color
+                        showAlphaChannel: false
+                        dialogTitle: i18n("Colour for “%1”", ownRow.modelData.name)
+                        onAccepted: picked => page.setOwnColor(ownRow.modelData.name, Colors.hex(picked))
+                        Accessible.name: dialogTitle
+                    }
+                    QQC2.Label {
+                        text: ownRow.modelData.name
+                        elide: Text.ElideRight
+                        Layout.maximumWidth: Kirigami.Units.gridUnit * 12
+                        textFormat: Text.PlainText
+                    }
+                    QQC2.ToolButton {
+                        icon.name: "edit-delete-remove"
+                        display: QQC2.AbstractButton.IconOnly
+                        text: i18n("Remove the own colour of “%1”", ownRow.modelData.name)
+                        onClicked: page.setOwnColor(ownRow.modelData.name, "")
+                        QQC2.ToolTip.text: text
+                        QQC2.ToolTip.visible: hovered
+                        QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                    }
+                }
+            }
+            RowLayout {
+                spacing: Kirigami.Units.smallSpacing
+                QQC2.ComboBox {
+                    id: newCategory
+                    editable: true
+                    model: page.freeCategories
+                    Layout.preferredWidth: Kirigami.Units.gridUnit * 10
+                    Accessible.name: i18n("Category name")
+                    QQC2.ToolTip.text: i18n("Category name")
+                    QQC2.ToolTip.visible: hovered && editText === ""
+                    QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                    // empty until something is typed or picked; after an add
+                    // the list gets shorter, then the field is emptied again
+                    currentIndex: -1
+                    function clear() {
+                        currentIndex = -1
+                        editText = ""
+                    }
+                    onCountChanged: Qt.callLater(clear)
+                }
+                QQC2.Button {
+                    text: i18n("Add colour")
+                    icon.name: "list-add"
+                    enabled: newCategory.editText.trim() !== ""
+                    onClicked: {
+                        const name = newCategory.editText.trim()
+                        page.setOwnColor(name, Colors.hex(Colors.autoTone(name)))
+                        newCategory.clear()
+                    }
+                }
+            }
+        }
+        QQC2.Label {
+            visible: page.cfg_categoryStyle === "chips"
+            Layout.maximumWidth: Kirigami.Units.gridUnit * 22
+            wrapMode: Text.Wrap
+            font: Kirigami.Theme.smallFont
+            opacity: 0.75
+            text: i18n("With “Each its own colour”, a category gets a fixed colour from its name, the same on every computer. Own colours come first: add a category, then click its colour to change it.")
+        }
 
         QQC2.ComboBox {
             Kirigami.FormData.label: i18n("Status:")
@@ -277,7 +403,7 @@ KCM.SimpleKCM {
             wrapMode: Text.Wrap
             font: Kirigami.Theme.smallFont
             opacity: 0.75
-            text: i18n("Colours from the colour scheme follow light and dark themes by themselves. On light backgrounds the text in the coloured labels is darkened for better contrast.")
+            text: i18n("Colours from the colour scheme follow light and dark themes by themselves. The text in the coloured labels is drawn lighter on dark and darker on light backgrounds, as far as needed for good contrast.")
         }
 
         QQC2.CheckBox {
@@ -355,6 +481,7 @@ KCM.SimpleKCM {
     property var cfg_selectedLists
     property var cfg_defaultList
     property var cfg_refreshMinutes
+    property var cfg_seenCategories
     property var cfg_showTasks
     property var cfg_showNotes
     property var cfg_showJournal
@@ -400,6 +527,9 @@ KCM.SimpleKCM {
     property var cfg_showPriorityDefault
     property var cfg_showDescriptionDefault
     property var cfg_categoryStyleDefault
+    property var cfg_categoryColorsDefault
+    property var cfg_categoryColorMapDefault
+    property var cfg_seenCategoriesDefault
     property var cfg_showSearchDefault
     property var cfg_statusDisplayDefault
     property var cfg_relativeDatesDefault
@@ -450,6 +580,7 @@ KCM.SimpleKCM {
         cfg_selectedLists = Plasmoid.configuration.selectedLists
         cfg_defaultList = Plasmoid.configuration.defaultList
         cfg_refreshMinutes = Plasmoid.configuration.refreshMinutes
+        cfg_seenCategories = Plasmoid.configuration.seenCategories
         cfg_showTasks = Plasmoid.configuration.showTasks
         cfg_showNotes = Plasmoid.configuration.showNotes
         cfg_showJournal = Plasmoid.configuration.showJournal

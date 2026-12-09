@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0 – 2026-12-09
+
+- Categories in colour: each category gets a fixed colour from its name, the same on every computer and after every sync (Settings → Display → Category colours → Each its own colour, the new default). Twelve muted hues; case and accents of the name do not matter.
+- Own colours: under Settings → Display → Own colours, pick a category from the last sync (or type one), add it and click its colour to change it. Own colours come first, also with “Accent colour of the colour scheme”, which keeps the single colour of 1.4.
+- The text of every label keeps its readable contrast, whatever the colour, as in 1.4.1.
+- Changing how categories are shown or coloured no longer reloads the lists from the server.
+
 ## 1.4.1 – 2026-12-09
 
 - Categories and due dates stay readable with any colour scheme. The labels still take their colours from the theme, but the text is now drawn lighter on dark backgrounds and darker on light ones, only as far as needed for clear contrast. Before, a strong accent colour (a deep red, say) was hard to read on its own tinted background in a dark theme, and a pale accent (yellow) almost vanished in a light one.

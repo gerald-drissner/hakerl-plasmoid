@@ -217,7 +217,6 @@ FR = {
  'task status\x04In progress': 'En cours',
  'Background tint:': 'Teinte de fond\xa0:',
  'none, coloured text only': 'aucune, texte coloré seulement',
- 'Colours from the colour scheme follow light and dark themes by themselves. On light backgrounds the text in the coloured labels is darkened for better contrast.': 'Les couleurs du jeu de couleurs suivent d’elles-mêmes les thèmes clairs et sombres. Sur fond clair, le texte des étiquettes colorées est assombri pour un meilleur contraste.',
  'Layout:': 'Disposition\xa0:',
  'Compact rows': 'Lignes compactes',
  'Text size:': 'Taille du texte\xa0:',
@@ -344,3 +343,26 @@ FR = {
  '<ul><li>Click the magnifier in the header or press <b>Ctrl+F</b>. The list keeps only what contains every word you type, in the title, the text or the categories. Upper and lower case and accents do not matter.</li><li>The button with the tag next to the field lists the categories of the shown list. With several chosen, an entry needs all of them. If categories are shown under the entries (Display), a click on one searches for it too.</li><li>The journal is searched as a whole, also beyond the days set under Content.</li><li><b>Esc</b> empties the field, a second Esc closes the search.</li></ul>':
    '<ul><li>Cliquez sur la loupe dans l’en-tête ou appuyez sur <b>Ctrl+F</b>. La liste ne garde que ce qui contient chacun des mots tapés, dans le titre, le texte ou les catégories. Majuscules, minuscules et accents ne comptent pas.</li><li>Le bouton avec l’étiquette à côté du champ affiche les catégories de la liste visible. Si vous en choisissez plusieurs, une entrée doit les avoir toutes. Si les catégories sont affichées sous les entrées (Affichage), un clic sur l’une d’elles la recherche aussi.</li><li>Le journal est parcouru en entier, même au-delà des jours réglés sous Contenu.</li><li><b>Échap</b> vide le champ, un second Échap ferme la recherche.</li></ul>',
 }
+
+FR.update({
+ 'Category colours:':
+   'Couleurs des catégories\xa0:',
+ 'Each its own colour':
+   'Chacune sa couleur',
+ 'Accent colour of the colour scheme':
+   'Couleur d’accentuation du jeu de couleurs',
+ 'Own colours:':
+   'Couleurs personnalisées\xa0:',
+ 'Colour for “%1”':
+   'Couleur de «\xa0%1\xa0»',
+ 'Remove the own colour of “%1”':
+   'Retirer la couleur personnalisée de «\xa0%1\xa0»',
+ 'Category name':
+   'Nom de la catégorie',
+ 'Add colour':
+   'Ajouter une couleur',
+ 'With “Each its own colour”, a category gets a fixed colour from its name, the same on every computer. Own colours come first: add a category, then click its colour to change it.':
+   'Avec «\xa0Chacune sa couleur\xa0», une catégorie reçoit une couleur fixe tirée de son nom, la même sur tous les ordinateurs. Les couleurs personnalisées passent en premier\xa0: ajoutez une catégorie, puis cliquez sur sa couleur pour la changer.',
+ 'Colours from the colour scheme follow light and dark themes by themselves. The text in the coloured labels is drawn lighter on dark and darker on light backgrounds, as far as needed for good contrast.':
+   'Les couleurs du jeu de couleurs suivent d’elles-mêmes les thèmes clairs et sombres. Le texte des étiquettes colorées est dessiné plus clair sur fond sombre et plus foncé sur fond clair, autant qu’il le faut pour un bon contraste.',
+})

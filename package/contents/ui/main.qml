@@ -6,6 +6,7 @@ import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
+import "Colors.js" as Colors
 
 PlasmoidItem {
     id: root
@@ -260,6 +261,38 @@ PlasmoidItem {
     // All rows of one area, for totals and the category menu.
     function allRowsOf(view) {
         return view === "notes" ? allNotes : view === "journal" ? allJournal : allTasks
+    }
+
+    // Own category colours from the settings, by folded name.
+    readonly property var categoryColorMap: Colors.parseOwn(cfg.categoryColorMap)
+
+    // Colour of one category label, in the caller's theme: an own colour,
+    // else the automatic colour of its name, else the accent of the theme.
+    function categoryTone(name, theme) {
+        const own = categoryColorMap[Colors.fold(name)]
+        if (own) {
+            return own
+        }
+        return String(cfg.categoryColors) === "accent" ? theme.highlightColor : Colors.autoTone(name)
+    }
+
+    // The settings offer the categories of the last sync for own colours.
+    // Written only when the set changes.
+    function rememberCategories(rows) {
+        const found = {}
+        for (const r of rows) {
+            for (const name of categoryList(r.categories)) {
+                const key = fold(name)
+                if (!found[key]) {
+                    found[key] = name
+                }
+            }
+        }
+        const names = Object.keys(found).map(k => found[k]).sort((a, b) => a.localeCompare(b))
+        const old = cfg.seenCategories ? Array.from(cfg.seenCategories) : []
+        if (names.join("\n") !== old.join("\n")) {
+            cfg.seenCategories = names
+        }
     }
 
     // [{ name, count }] of the categories used in one area, by name.
@@ -517,6 +550,7 @@ PlasmoidItem {
         allNotes = notes
         allJournal = journal
         applyFilter()
+        rememberCategories(items.concat(notes, journal))
         const hrefs = items.concat(notes, journal).map(it => it.href)
         if (expandedHref && hrefs.indexOf(expandedHref) < 0) {
             expandedHref = ""
@@ -1053,7 +1087,8 @@ PlasmoidItem {
                 root.searchOpen = false
             }
             if (["lastSummaryDate", "notifiedKeys", "newTaskStatus", "newTaskDue",
-                 "backgroundStyle", "backgroundOpacity", "lastView", "showSearch"].indexOf(key) < 0) {
+                 "backgroundStyle", "backgroundOpacity", "lastView", "showSearch",
+                 "categoryStyle", "categoryColors", "categoryColorMap", "seenCategories"].indexOf(key) < 0) {
                 configTimer.restart()
             }
         }

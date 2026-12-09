@@ -31,6 +31,12 @@
         <entry name="showPriority" type="Bool"><default>true</default></entry>
         <entry name="showDescription" type="Bool"><default>true</default></entry>
         <entry name="categoryStyle" type="String"><default>chips</default></entry>
+        <!-- auto (each category its own colour, from its name), accent -->
+        <entry name="categoryColors" type="String"><default>auto</default></entry>
+        <!-- own colours as JSON: {"category name": "#rrggbb"} -->
+        <entry name="categoryColorMap" type="String"><default></default></entry>
+        <!-- categories of the last sync, offered in the settings -->
+        <entry name="seenCategories" type="StringList" hidden="true"><default></default></entry>
         <entry name="showSearch" type="Bool"><default>true</default></entry>
         <entry name="statusDisplay" type="String"><default>special</default></entry>
         <entry name="relativeDates" type="Bool"><default>true</default></entry>

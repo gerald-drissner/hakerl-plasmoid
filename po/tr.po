@@ -41,12 +41,12 @@ msgid "No writable list"
 msgstr "Yazılabilir liste yok"
 
 #: contents/ui/AddBar.qml:81 contents/ui/AddBar.qml:84
-#: contents/ui/config/ConfigDisplay.qml:87
+#: contents/ui/config/ConfigDisplay.qml:126
 msgid "Due date"
 msgstr "Bitiş tarihi"
 
 #: contents/ui/AddBar.qml:94 contents/ui/AddBar.qml:97
-#: contents/ui/TaskDelegate.qml:566 contents/ui/config/ConfigDisplay.qml:88
+#: contents/ui/TaskDelegate.qml:567 contents/ui/config/ConfigDisplay.qml:127
 msgid "Priority"
 msgstr "Öncelik"
 
@@ -56,7 +56,7 @@ msgstr "Liste: %1"
 
 #: contents/ui/AddBar.qml:106 contents/ui/AddBar.qml:109
 #: contents/ui/EntryView.qml:123 contents/ui/EntryView.qml:126
-#: contents/ui/config/ConfigDisplay.qml:102
+#: contents/ui/config/ConfigDisplay.qml:141
 msgid "List"
 msgstr "Liste"
 
@@ -64,25 +64,25 @@ msgstr "Liste"
 msgid "Add task"
 msgstr "Görev ekle"
 
-#: contents/ui/AddBar.qml:137 contents/ui/TaskDelegate.qml:527
+#: contents/ui/AddBar.qml:137 contents/ui/TaskDelegate.qml:528
 #: contents/ui/config/ConfigBehavior.qml:32
-#: contents/ui/config/ConfigDisplay.qml:257
-#: contents/ui/config/ConfigDisplay.qml:259 contents/ui/main.qml:732
-#: contents/ui/main.qml:820 contents/ui/main.qml:844
+#: contents/ui/config/ConfigDisplay.qml:383
+#: contents/ui/config/ConfigDisplay.qml:385 contents/ui/main.qml:766
+#: contents/ui/main.qml:854 contents/ui/main.qml:878
 msgid "Today"
 msgstr "Bugün"
 
-#: contents/ui/AddBar.qml:142 contents/ui/TaskDelegate.qml:531
-#: contents/ui/config/ConfigBehavior.qml:33 contents/ui/main.qml:738
-#: contents/ui/main.qml:822 contents/ui/main.qml:845
+#: contents/ui/AddBar.qml:142 contents/ui/TaskDelegate.qml:532
+#: contents/ui/config/ConfigBehavior.qml:33 contents/ui/main.qml:772
+#: contents/ui/main.qml:856 contents/ui/main.qml:879
 msgid "Tomorrow"
 msgstr "Yarın"
 
-#: contents/ui/AddBar.qml:146 contents/ui/TaskDelegate.qml:535
+#: contents/ui/AddBar.qml:146 contents/ui/TaskDelegate.qml:536
 msgid "This weekend"
 msgstr "Bu hafta sonu"
 
-#: contents/ui/AddBar.qml:150 contents/ui/TaskDelegate.qml:539
+#: contents/ui/AddBar.qml:150 contents/ui/TaskDelegate.qml:540
 msgid "Next week"
 msgstr "Gelecek hafta"
 
@@ -91,33 +91,33 @@ msgid "Pick a date…"
 msgstr "Tarih seç…"
 
 #: contents/ui/AddBar.qml:160 contents/ui/DatePicker.qml:181
-#: contents/ui/EntryDelegate.qml:342 contents/ui/TaskDelegate.qml:410
-#: contents/ui/TaskDelegate.qml:417 contents/ui/TaskDelegate.qml:420
-#: contents/ui/TaskDelegate.qml:544 contents/ui/config/ConfigBehavior.qml:31
-#: contents/ui/main.qml:728
+#: contents/ui/EntryDelegate.qml:343 contents/ui/TaskDelegate.qml:411
+#: contents/ui/TaskDelegate.qml:418 contents/ui/TaskDelegate.qml:421
+#: contents/ui/TaskDelegate.qml:545 contents/ui/config/ConfigBehavior.qml:31
+#: contents/ui/main.qml:762
 msgid "No date"
 msgstr "Tarih yok"
 
-#: contents/ui/AddBar.qml:170 contents/ui/TaskDelegate.qml:447
-#: contents/ui/TaskDelegate.qml:568
+#: contents/ui/AddBar.qml:170 contents/ui/TaskDelegate.qml:448
+#: contents/ui/TaskDelegate.qml:569
 msgid "High"
 msgstr "Yüksek"
 
-#: contents/ui/AddBar.qml:176 contents/ui/TaskDelegate.qml:447
-#: contents/ui/TaskDelegate.qml:572
+#: contents/ui/AddBar.qml:176 contents/ui/TaskDelegate.qml:448
+#: contents/ui/TaskDelegate.qml:573
 msgid "Medium"
 msgstr "Orta"
 
-#: contents/ui/AddBar.qml:182 contents/ui/TaskDelegate.qml:447
-#: contents/ui/TaskDelegate.qml:576
+#: contents/ui/AddBar.qml:182 contents/ui/TaskDelegate.qml:448
+#: contents/ui/TaskDelegate.qml:577
 msgid "Low"
 msgstr "Düşük"
 
-#: contents/ui/AddBar.qml:188 contents/ui/TaskDelegate.qml:580
+#: contents/ui/AddBar.qml:188 contents/ui/TaskDelegate.qml:581
 msgid "None"
 msgstr "Yok"
 
-#: contents/ui/CategoryChip.qml:84
+#: contents/ui/CategoryChip.qml:86
 msgid "Show everything with “%1”"
 msgstr "“%1” olan her şeyi göster"
 
@@ -138,9 +138,9 @@ msgctxt "time placeholder"
 msgid "hh:mm"
 msgstr "ss:dd"
 
-#: contents/ui/DatePicker.qml:195 contents/ui/EntryDelegate.qml:243
-#: contents/ui/EntryDelegate.qml:375 contents/ui/TaskDelegate.qml:315
-#: contents/ui/TaskDelegate.qml:463
+#: contents/ui/DatePicker.qml:195 contents/ui/EntryDelegate.qml:244
+#: contents/ui/EntryDelegate.qml:376 contents/ui/TaskDelegate.qml:316
+#: contents/ui/TaskDelegate.qml:464
 msgid "Cancel"
 msgstr "İptal"
 
@@ -158,53 +158,53 @@ msgctxt "journal status"
 msgid "Draft"
 msgstr "Taslak"
 
-#: contents/ui/EntryDelegate.qml:213 contents/ui/TaskDelegate.qml:262
+#: contents/ui/EntryDelegate.qml:214 contents/ui/TaskDelegate.qml:263
 msgid "Edit"
 msgstr "Düzenle"
 
-#: contents/ui/EntryDelegate.qml:218 contents/ui/EntryDelegate.qml:254
-#: contents/ui/TaskDelegate.qml:276 contents/ui/TaskDelegate.qml:326
+#: contents/ui/EntryDelegate.qml:219 contents/ui/EntryDelegate.qml:255
+#: contents/ui/TaskDelegate.qml:277 contents/ui/TaskDelegate.qml:327
 msgid "Delete"
 msgstr "Sil"
 
-#: contents/ui/EntryDelegate.qml:232
+#: contents/ui/EntryDelegate.qml:233
 msgid "Delete this journal entry for good?"
 msgstr "Bu günlük kaydı kalıcı olarak silinsin mi?"
 
-#: contents/ui/EntryDelegate.qml:232
+#: contents/ui/EntryDelegate.qml:233
 msgid "Delete this note for good?"
 msgstr "Bu not kalıcı olarak silinsin mi?"
 
-#: contents/ui/EntryDelegate.qml:308 contents/ui/config/ConfigContent.qml:226
-#: contents/ui/config/ConfigDisplay.qml:89
+#: contents/ui/EntryDelegate.qml:309 contents/ui/config/ConfigContent.qml:226
+#: contents/ui/config/ConfigDisplay.qml:128
 msgid "Title"
 msgstr "Başlık"
 
-#: contents/ui/EntryDelegate.qml:318
+#: contents/ui/EntryDelegate.qml:319
 msgid "Text"
 msgstr "Metin"
 
-#: contents/ui/EntryDelegate.qml:330
+#: contents/ui/EntryDelegate.qml:331
 msgid "Date:"
 msgstr "Tarih:"
 
-#: contents/ui/EntryDelegate.qml:351 contents/ui/config/ConfigDisplay.qml:173
+#: contents/ui/EntryDelegate.qml:352 contents/ui/config/ConfigDisplay.qml:212
 msgid "Categories:"
 msgstr "Kategoriler:"
 
-#: contents/ui/EntryDelegate.qml:359
+#: contents/ui/EntryDelegate.qml:360
 msgid "separated by commas"
 msgstr "virgülle ayrılmış"
 
-#: contents/ui/EntryDelegate.qml:370 contents/ui/TaskDelegate.qml:458
+#: contents/ui/EntryDelegate.qml:371 contents/ui/TaskDelegate.qml:459
 msgid "Save"
 msgstr "Kaydet"
 
-#: contents/ui/EntryDelegate.qml:417 contents/ui/TaskDelegate.qml:517
+#: contents/ui/EntryDelegate.qml:418 contents/ui/TaskDelegate.qml:518
 msgid "Edit…"
 msgstr "Düzenle…"
 
-#: contents/ui/EntryDelegate.qml:426 contents/ui/TaskDelegate.qml:592
+#: contents/ui/EntryDelegate.qml:427 contents/ui/TaskDelegate.qml:593
 msgid "Delete…"
 msgstr "Sil…"
 
@@ -278,7 +278,7 @@ msgctxt "search hits, e.g. 12 of 340"
 msgid "%1 of %2"
 msgstr "%1 / %2"
 
-#: contents/ui/FullRepresentation.qml:131 contents/ui/main.qml:982
+#: contents/ui/FullRepresentation.qml:131 contents/ui/main.qml:1016
 msgid "%1 note"
 msgid_plural "%1 notes"
 msgstr[0] "%1 not"
@@ -313,7 +313,7 @@ msgid "Search"
 msgstr "Ara"
 
 #: contents/ui/FullRepresentation.qml:157
-#: contents/ui/FullRepresentation.qml:160 contents/ui/main.qml:335
+#: contents/ui/FullRepresentation.qml:160 contents/ui/main.qml:368
 msgid "Refresh"
 msgstr "Yenile"
 
@@ -338,7 +338,7 @@ msgid_plural "%1 lists could not be loaded."
 msgstr[0] "Bir liste yüklenemedi."
 msgstr[1] "%1 liste yüklenemedi."
 
-#: contents/ui/FullRepresentation.qml:404 contents/ui/main.qml:974
+#: contents/ui/FullRepresentation.qml:404 contents/ui/main.qml:1008
 msgid "Not set up yet"
 msgstr "Henüz ayarlanmadı"
 
@@ -416,55 +416,55 @@ msgstr "Yapılmadı olarak işaretle: %1"
 msgid "Mark as done: %1"
 msgstr "Yapıldı olarak işaretle: %1"
 
-#: contents/ui/TaskDelegate.qml:267
+#: contents/ui/TaskDelegate.qml:268
 msgid "Subtask"
 msgstr "Alt görev"
 
-#: contents/ui/TaskDelegate.qml:285
+#: contents/ui/TaskDelegate.qml:286
 msgid "New subtask…"
 msgstr "Yeni alt görev…"
 
-#: contents/ui/TaskDelegate.qml:304
+#: contents/ui/TaskDelegate.qml:305
 msgid "Delete this task for good?"
 msgstr "Bu görev kalıcı olarak silinsin mi?"
 
-#: contents/ui/TaskDelegate.qml:390
+#: contents/ui/TaskDelegate.qml:391
 msgid "Description"
 msgstr "Açıklama"
 
-#: contents/ui/TaskDelegate.qml:401
+#: contents/ui/TaskDelegate.qml:402
 msgid "Due:"
 msgstr "Bitiş:"
 
-#: contents/ui/TaskDelegate.qml:428 contents/ui/config/ConfigDisplay.qml:186
+#: contents/ui/TaskDelegate.qml:429 contents/ui/config/ConfigDisplay.qml:312
 msgid "Status:"
 msgstr "Durum:"
 
-#: contents/ui/TaskDelegate.qml:441
+#: contents/ui/TaskDelegate.qml:442
 msgid "Priority:"
 msgstr "Öncelik:"
 
-#: contents/ui/TaskDelegate.qml:447
+#: contents/ui/TaskDelegate.qml:448
 msgid "No priority"
 msgstr "Öncelik yok"
 
-#: contents/ui/TaskDelegate.qml:512
+#: contents/ui/TaskDelegate.qml:513
 msgid "Mark as not done"
 msgstr "Yapılmadı olarak işaretle"
 
-#: contents/ui/TaskDelegate.qml:512
+#: contents/ui/TaskDelegate.qml:513
 msgid "Mark as done"
 msgstr "Yapıldı olarak işaretle"
 
-#: contents/ui/TaskDelegate.qml:525
+#: contents/ui/TaskDelegate.qml:526
 msgid "Due"
 msgstr "Bitiş"
 
-#: contents/ui/TaskDelegate.qml:551
+#: contents/ui/TaskDelegate.qml:552
 msgid "Status"
 msgstr "Durum"
 
-#: contents/ui/TaskDelegate.qml:585
+#: contents/ui/TaskDelegate.qml:586
 msgid "Add subtask…"
 msgstr "Alt görev ekle…"
 
@@ -617,12 +617,12 @@ msgstr "Yeni görevlerin bitiş tarihi:"
 msgid "Status of new tasks:"
 msgstr "Yeni görevlerin durumu:"
 
-#: contents/ui/config/ConfigBehavior.qml:44 contents/ui/main.qml:894
+#: contents/ui/config/ConfigBehavior.qml:44 contents/ui/main.qml:928
 msgctxt "task status"
 msgid "No status"
 msgstr "Durum yok"
 
-#: contents/ui/config/ConfigBehavior.qml:45 contents/ui/main.qml:893
+#: contents/ui/config/ConfigBehavior.qml:45 contents/ui/main.qml:927
 msgctxt "task status"
 msgid "Needs action"
 msgstr "İşlem gerekiyor"
@@ -720,21 +720,21 @@ msgstr[1] "Notlar ve günlük kayıtları için %1 liste bulundu."
 
 #: contents/ui/config/ConfigContent.qml:116
 #: contents/ui/config/ConfigContent.qml:157
-#: contents/ui/config/ConfigDisplay.qml:61
-#: contents/ui/config/ConfigDisplay.qml:161
+#: contents/ui/config/ConfigDisplay.qml:100
+#: contents/ui/config/ConfigDisplay.qml:200
 #: contents/ui/config/ConfigServer.qml:261
 msgid "Show:"
 msgstr "Göster:"
 
-#: contents/ui/config/ConfigContent.qml:117 contents/ui/main.qml:291
+#: contents/ui/config/ConfigContent.qml:117 contents/ui/main.qml:324
 msgid "Tasks"
 msgstr "Görevler"
 
-#: contents/ui/config/ConfigContent.qml:122 contents/ui/main.qml:289
+#: contents/ui/config/ConfigContent.qml:122 contents/ui/main.qml:322
 msgid "Notes"
 msgstr "Notlar"
 
-#: contents/ui/config/ConfigContent.qml:127 contents/ui/main.qml:290
+#: contents/ui/config/ConfigContent.qml:127 contents/ui/main.qml:323
 msgid "Journal"
 msgstr "Günlük"
 
@@ -811,274 +811,317 @@ msgid_plural "the last %1 days"
 msgstr[0] "son gün"
 msgstr[1] "son %1 gün"
 
-#: contents/ui/config/ConfigDisplay.qml:55
+#: contents/ui/config/ConfigDisplay.qml:94
 msgid "Title:"
 msgstr "Başlık:"
 
-#: contents/ui/config/ConfigDisplay.qml:56
-#: contents/ui/config/ConfigDisplay.qml:207
+#: contents/ui/config/ConfigDisplay.qml:95
+#: contents/ui/config/ConfigDisplay.qml:333
 msgid "automatic"
 msgstr "otomatik"
 
-#: contents/ui/config/ConfigDisplay.qml:62
+#: contents/ui/config/ConfigDisplay.qml:101
 msgid "Header with title and buttons"
 msgstr "Başlık ve düğmeler içeren üst alan"
 
-#: contents/ui/config/ConfigDisplay.qml:66
+#: contents/ui/config/ConfigDisplay.qml:105
 msgid "Field for new tasks"
 msgstr "Yeni görevler için alan"
 
-#: contents/ui/config/ConfigDisplay.qml:70
+#: contents/ui/config/ConfigDisplay.qml:109
 msgid "Time of the last sync"
 msgstr "Son eşitlemenin saati"
 
-#: contents/ui/config/ConfigDisplay.qml:74
+#: contents/ui/config/ConfigDisplay.qml:113
 msgid "Search button (Ctrl+F)"
 msgstr "Arama düğmesi (Ctrl+F)"
 
-#: contents/ui/config/ConfigDisplay.qml:79
+#: contents/ui/config/ConfigDisplay.qml:118
 msgid "Order and filter"
 msgstr "Sıralama ve filtre"
 
-#: contents/ui/config/ConfigDisplay.qml:83
+#: contents/ui/config/ConfigDisplay.qml:122
 msgid "Sort by:"
 msgstr "Sırala:"
 
-#: contents/ui/config/ConfigDisplay.qml:90
+#: contents/ui/config/ConfigDisplay.qml:129
 msgid "Newest first"
 msgstr "En yeni önce"
 
-#: contents/ui/config/ConfigDisplay.qml:97
+#: contents/ui/config/ConfigDisplay.qml:136
 msgid "Group by:"
 msgstr "Grupla:"
 
-#: contents/ui/config/ConfigDisplay.qml:101
+#: contents/ui/config/ConfigDisplay.qml:140
 msgid "Due (overdue, today, tomorrow …)"
 msgstr "Bitiş (gecikmiş, bugün, yarın …)"
 
-#: contents/ui/config/ConfigDisplay.qml:103
+#: contents/ui/config/ConfigDisplay.qml:142
 msgid "No groups"
 msgstr "Grup yok"
 
-#: contents/ui/config/ConfigDisplay.qml:110
+#: contents/ui/config/ConfigDisplay.qml:149
 msgid "Completed tasks:"
 msgstr "Tamamlanan görevler:"
 
-#: contents/ui/config/ConfigDisplay.qml:114
-#: contents/ui/config/ConfigDisplay.qml:148
+#: contents/ui/config/ConfigDisplay.qml:153
+#: contents/ui/config/ConfigDisplay.qml:187
 msgid "Hide"
 msgstr "Gizle"
 
-#: contents/ui/config/ConfigDisplay.qml:115
+#: contents/ui/config/ConfigDisplay.qml:154
 msgid "Show those completed today"
 msgstr "Bugün tamamlananları göster"
 
-#: contents/ui/config/ConfigDisplay.qml:116
+#: contents/ui/config/ConfigDisplay.qml:155
 msgid "Show those of the last 7 days"
 msgstr "Son 7 gündekileri göster"
 
-#: contents/ui/config/ConfigDisplay.qml:117
+#: contents/ui/config/ConfigDisplay.qml:156
 msgid "Show all"
 msgstr "Tümünü göster"
 
-#: contents/ui/config/ConfigDisplay.qml:125
+#: contents/ui/config/ConfigDisplay.qml:164
 msgid "Only due within:"
 msgstr "Yalnızca şu süre içinde bitenler:"
 
-#: contents/ui/config/ConfigDisplay.qml:128
+#: contents/ui/config/ConfigDisplay.qml:167
 msgid "no limit"
 msgstr "sınırsız"
 
-#: contents/ui/config/ConfigDisplay.qml:128
+#: contents/ui/config/ConfigDisplay.qml:167
 msgid "%1 day"
 msgid_plural "%1 days"
 msgstr[0] "%1 gün"
 msgstr[1] "%1 gün"
 
-#: contents/ui/config/ConfigDisplay.qml:134
+#: contents/ui/config/ConfigDisplay.qml:173
 msgid "Show tasks without a due date"
 msgstr "Bitiş tarihi olmayan görevleri göster"
 
-#: contents/ui/config/ConfigDisplay.qml:138
+#: contents/ui/config/ConfigDisplay.qml:177
 msgid "Hide tasks that start later"
 msgstr "Daha sonra başlayan görevleri gizle"
 
-#: contents/ui/config/ConfigDisplay.qml:142
+#: contents/ui/config/ConfigDisplay.qml:181
 msgid "Subtasks:"
 msgstr "Alt görevler:"
 
-#: contents/ui/config/ConfigDisplay.qml:146
+#: contents/ui/config/ConfigDisplay.qml:185
 msgid "Indented below their parent"
 msgstr "Üst görevlerinin altında girintili"
 
-#: contents/ui/config/ConfigDisplay.qml:147
+#: contents/ui/config/ConfigDisplay.qml:186
 msgid "As normal tasks"
 msgstr "Normal görevler gibi"
 
-#: contents/ui/config/ConfigDisplay.qml:156
+#: contents/ui/config/ConfigDisplay.qml:195
 msgid "Each entry"
 msgstr "Her kayıt"
 
-#: contents/ui/config/ConfigDisplay.qml:162
+#: contents/ui/config/ConfigDisplay.qml:201
 msgid "List name (with several lists)"
 msgstr "Liste adı (birden çok listede)"
 
-#: contents/ui/config/ConfigDisplay.qml:166
+#: contents/ui/config/ConfigDisplay.qml:205
 msgid "Priority mark"
 msgstr "Öncelik işareti"
 
-#: contents/ui/config/ConfigDisplay.qml:170
+#: contents/ui/config/ConfigDisplay.qml:209
 msgid "First line of the notes"
 msgstr "Açıklamanın ilk satırı"
 
-#: contents/ui/config/ConfigDisplay.qml:177
+#: contents/ui/config/ConfigDisplay.qml:216
 msgid "As small labels"
 msgstr "Küçük etiketler olarak"
 
-#: contents/ui/config/ConfigDisplay.qml:178
+#: contents/ui/config/ConfigDisplay.qml:217
 msgid "As text"
 msgstr "Metin olarak"
 
-#: contents/ui/config/ConfigDisplay.qml:179
+#: contents/ui/config/ConfigDisplay.qml:218
 msgid "Hidden"
 msgstr "Gizli"
 
-#: contents/ui/config/ConfigDisplay.qml:190
+#: contents/ui/config/ConfigDisplay.qml:224
+msgid "Category colours:"
+msgstr "Kategori renkleri:"
+
+#: contents/ui/config/ConfigDisplay.qml:229
+msgid "Each its own colour"
+msgstr "Her biri kendi renginde"
+
+#: contents/ui/config/ConfigDisplay.qml:230
+msgid "Accent colour of the colour scheme"
+msgstr "Renk şemasının vurgu rengi"
+
+#: contents/ui/config/ConfigDisplay.qml:236
+msgid "Own colours:"
+msgstr "Kendi renkleriniz:"
+
+#: contents/ui/config/ConfigDisplay.qml:249
+msgid "Colour for “%1”"
+msgstr "“%1” için renk"
+
+#: contents/ui/config/ConfigDisplay.qml:262
+msgid "Remove the own colour of “%1”"
+msgstr "“%1” kategorisinin kendi rengini kaldır"
+
+#: contents/ui/config/ConfigDisplay.qml:277
+#: contents/ui/config/ConfigDisplay.qml:278
+msgid "Category name"
+msgstr "Kategori adı"
+
+#: contents/ui/config/ConfigDisplay.qml:291
+msgid "Add colour"
+msgstr "Renk ekle"
+
+#: contents/ui/config/ConfigDisplay.qml:308
+msgid ""
+"With “Each its own colour”, a category gets a fixed colour from its name, "
+"the same on every computer. Own colours come first: add a category, then "
+"click its colour to change it."
+msgstr ""
+"“Her biri kendi renginde” seçiliyken bir kategori adından sabit bir renk "
+"alır; bu renk her bilgisayarda aynıdır. Kendi renkleriniz önceliklidir: bir "
+"kategori ekleyin, sonra değiştirmek için rengine tıklayın."
+
+#: contents/ui/config/ConfigDisplay.qml:316
 msgid "Only “In progress” and “Cancelled”"
 msgstr "Yalnızca “Sürüyor” ve “İptal edildi”"
 
-#: contents/ui/config/ConfigDisplay.qml:191
+#: contents/ui/config/ConfigDisplay.qml:317
 msgid "Always"
 msgstr "Her zaman"
 
-#: contents/ui/config/ConfigDisplay.qml:192
+#: contents/ui/config/ConfigDisplay.qml:318
 msgid "Never"
 msgstr "Hiçbir zaman"
 
-#: contents/ui/config/ConfigDisplay.qml:200
+#: contents/ui/config/ConfigDisplay.qml:326
 msgid "Dates:"
 msgstr "Tarihler:"
 
-#: contents/ui/config/ConfigDisplay.qml:201
+#: contents/ui/config/ConfigDisplay.qml:327
 msgid "Relative (today, tomorrow, 2 days overdue)"
 msgstr "Göreli (bugün, yarın, 2 gün gecikmiş)"
 
-#: contents/ui/config/ConfigDisplay.qml:204
+#: contents/ui/config/ConfigDisplay.qml:330
 msgid "Date format:"
 msgstr "Tarih biçimi:"
 
-#: contents/ui/config/ConfigDisplay.qml:211
+#: contents/ui/config/ConfigDisplay.qml:337
 msgid "Example: %1"
 msgstr "Örnek: %1"
 
-#: contents/ui/config/ConfigDisplay.qml:213 contents/ui/main.qml:808
+#: contents/ui/config/ConfigDisplay.qml:339 contents/ui/main.qml:842
 msgctxt "date format of this year, Qt syntax"
 msgid "ddd d MMM"
 msgstr "d MMM ddd"
 
-#: contents/ui/config/ConfigDisplay.qml:222
+#: contents/ui/config/ConfigDisplay.qml:348
 msgid "Qt date format, for example dd.MM.yyyy or ddd, d. MMMM"
 msgstr "Qt tarih biçimi, örneğin dd.MM.yyyy ya da d MMMM dddd"
 
-#: contents/ui/config/ConfigDisplay.qml:227
+#: contents/ui/config/ConfigDisplay.qml:353
 msgid "Highlight:"
 msgstr "Vurgula:"
 
-#: contents/ui/config/ConfigDisplay.qml:228
+#: contents/ui/config/ConfigDisplay.qml:354
 msgid "Overdue tasks in red"
 msgstr "Gecikmiş görevler kırmızı"
 
-#: contents/ui/config/ConfigDisplay.qml:232
+#: contents/ui/config/ConfigDisplay.qml:358
 msgid "Tasks due today in orange"
 msgstr "Bugün biten görevler turuncu"
 
-#: contents/ui/config/ConfigDisplay.qml:237
+#: contents/ui/config/ConfigDisplay.qml:363
 msgid "Colours:"
 msgstr "Renkler:"
 
-#: contents/ui/config/ConfigDisplay.qml:241
+#: contents/ui/config/ConfigDisplay.qml:367
 msgid "From the colour scheme (recommended)"
 msgstr "Renk şemasından (önerilen)"
 
-#: contents/ui/config/ConfigDisplay.qml:242
+#: contents/ui/config/ConfigDisplay.qml:368
 msgid "Own colours"
 msgstr "Kendi renkleriniz"
 
-#: contents/ui/config/ConfigDisplay.qml:252
-#: contents/ui/config/ConfigDisplay.qml:254 contents/ui/main.qml:843
+#: contents/ui/config/ConfigDisplay.qml:378
+#: contents/ui/config/ConfigDisplay.qml:380 contents/ui/main.qml:877
 msgid "Overdue"
 msgstr "Gecikmiş"
 
-#: contents/ui/config/ConfigDisplay.qml:262
-#: contents/ui/config/ConfigDisplay.qml:264 contents/ui/main.qml:890
+#: contents/ui/config/ConfigDisplay.qml:388
+#: contents/ui/config/ConfigDisplay.qml:390 contents/ui/main.qml:924
 msgctxt "task status"
 msgid "In progress"
 msgstr "Sürüyor"
 
-#: contents/ui/config/ConfigDisplay.qml:268
+#: contents/ui/config/ConfigDisplay.qml:394
 msgid "Background tint:"
 msgstr "Arka plan tonu:"
 
-#: contents/ui/config/ConfigDisplay.qml:272
+#: contents/ui/config/ConfigDisplay.qml:398
 msgid "none, coloured text only"
 msgstr "yok, yalnızca renkli metin"
 
-#: contents/ui/config/ConfigDisplay.qml:280
+#: contents/ui/config/ConfigDisplay.qml:406
 msgid ""
 "Colours from the colour scheme follow light and dark themes by themselves. "
-"On light backgrounds the text in the coloured labels is darkened for better "
-"contrast."
+"The text in the coloured labels is drawn lighter on dark and darker on light"
+" backgrounds, as far as needed for good contrast."
 msgstr ""
-"Renk şemasındaki renkler açık ve koyu temalara kendiliğinden uyar. Açık arka"
-" planlarda renkli etiketlerdeki metin, daha iyi kontrast için "
-"koyulaştırılır."
+"Renk şemasındaki renkler açık ve koyu temalara kendiliğinden uyar. Renkli "
+"etiketlerdeki metin, iyi bir kontrast için gerektiği kadar, koyu arka planda"
+" daha açık, açık arka planda daha koyu çizilir."
 
-#: contents/ui/config/ConfigDisplay.qml:285
+#: contents/ui/config/ConfigDisplay.qml:411
 msgid "Layout:"
 msgstr "Düzen:"
 
-#: contents/ui/config/ConfigDisplay.qml:286
+#: contents/ui/config/ConfigDisplay.qml:412
 msgid "Compact rows"
 msgstr "Sıkışık satırlar"
 
-#: contents/ui/config/ConfigDisplay.qml:290
+#: contents/ui/config/ConfigDisplay.qml:416
 msgid "Text size:"
 msgstr "Metin boyutu:"
 
-#: contents/ui/config/ConfigDisplay.qml:300
+#: contents/ui/config/ConfigDisplay.qml:426
 msgid "Widget background"
 msgstr "Widget arka planı"
 
-#: contents/ui/config/ConfigDisplay.qml:304
+#: contents/ui/config/ConfigDisplay.qml:430
 msgid "Background:"
 msgstr "Arka plan:"
 
-#: contents/ui/config/ConfigDisplay.qml:309
+#: contents/ui/config/ConfigDisplay.qml:435
 msgid "Plasma theme (frosted glass with Breeze)"
 msgstr "Plasma teması (Breeze’de buzlu cam)"
 
-#: contents/ui/config/ConfigDisplay.qml:310
+#: contents/ui/config/ConfigDisplay.qml:436
 msgid "Plasma theme, translucent"
 msgstr "Plasma teması, yarı saydam"
 
-#: contents/ui/config/ConfigDisplay.qml:311
+#: contents/ui/config/ConfigDisplay.qml:437
 msgid "Own panel with adjustable opacity"
 msgstr "Opaklığı ayarlanabilir kendi zemini"
 
-#: contents/ui/config/ConfigDisplay.qml:312
+#: contents/ui/config/ConfigDisplay.qml:438
 msgid "No background, with shadow"
 msgstr "Arka plan yok, gölgeli"
 
-#: contents/ui/config/ConfigDisplay.qml:313
+#: contents/ui/config/ConfigDisplay.qml:439
 msgid "No background, no shadow"
 msgstr "Arka plan yok, gölgesiz"
 
-#: contents/ui/config/ConfigDisplay.qml:319
-#: contents/ui/config/ConfigDisplay.qml:330
+#: contents/ui/config/ConfigDisplay.qml:445
+#: contents/ui/config/ConfigDisplay.qml:456
 msgid "Opacity:"
 msgstr "Opaklık:"
 
-#: contents/ui/config/ConfigDisplay.qml:343
+#: contents/ui/config/ConfigDisplay.qml:469
 msgid ""
 "With desktop effects switched on, Breeze shows the theme background as "
 "frosted glass. The own panel takes its colour from the colour scheme. The "
@@ -1089,7 +1132,7 @@ msgstr ""
 "gösterir. Kendi zemin rengini renk şemasından alır. Plasma’nın düzenleme "
 "kipindeki “Arka planı göster/gizle” düğmesi de bu ayarı değiştirir."
 
-#: contents/ui/config/ConfigDisplay.qml:344
+#: contents/ui/config/ConfigDisplay.qml:470
 msgid ""
 "Only for the widget on the desktop. In the panel the popup always has the "
 "background of the Plasma theme."
@@ -1501,102 +1544,102 @@ msgid_plural "%1 minutes"
 msgstr[0] "%1 dakika"
 msgstr[1] "%1 dakika"
 
-#: contents/ui/main.qml:735 contents/ui/main.qml:824
+#: contents/ui/main.qml:769 contents/ui/main.qml:858
 msgid "Yesterday"
 msgstr "Dün"
 
-#: contents/ui/main.qml:749
+#: contents/ui/main.qml:783
 msgctxt "journal day of this year, Qt syntax"
 msgid "dddd, d MMMM"
 msgstr "d MMMM dddd"
 
-#: contents/ui/main.qml:750
+#: contents/ui/main.qml:784
 msgctxt "journal day of another year, Qt syntax"
 msgid "dddd, d MMMM yyyy"
 msgstr "d MMMM yyyy dddd"
 
-#: contents/ui/main.qml:809
+#: contents/ui/main.qml:843
 msgctxt "date format of another year, Qt syntax"
 msgid "d MMM yyyy"
 msgstr "d MMM yyyy"
 
-#: contents/ui/main.qml:826
+#: contents/ui/main.qml:860
 msgid "%1 day overdue"
 msgid_plural "%1 days overdue"
 msgstr[0] "%1 gün gecikmiş"
 msgstr[1] "%1 gün gecikmiş"
 
-#: contents/ui/main.qml:836
+#: contents/ui/main.qml:870
 msgctxt "due date and time"
 msgid "%1, %2"
 msgstr "%1, %2"
 
-#: contents/ui/main.qml:846
+#: contents/ui/main.qml:880
 msgid "This week"
 msgstr "Bu hafta"
 
-#: contents/ui/main.qml:847
+#: contents/ui/main.qml:881
 msgid "Later"
 msgstr "Daha sonra"
 
-#: contents/ui/main.qml:848
+#: contents/ui/main.qml:882
 msgid "No due date"
 msgstr "Bitiş tarihi yok"
 
-#: contents/ui/main.qml:849
+#: contents/ui/main.qml:883
 msgid "Completed"
 msgstr "Tamamlananlar"
 
-#: contents/ui/main.qml:891
+#: contents/ui/main.qml:925
 msgctxt "task status"
 msgid "Completed"
 msgstr "Tamamlandı"
 
-#: contents/ui/main.qml:892
+#: contents/ui/main.qml:926
 msgctxt "task status"
 msgid "Cancelled"
 msgstr "İptal edildi"
 
-#: contents/ui/main.qml:985
+#: contents/ui/main.qml:1019
 msgid "%1 journal entry"
 msgid_plural "%1 journal entries"
 msgstr[0] "%1 günlük kaydı"
 msgstr[1] "%1 günlük kaydı"
 
-#: contents/ui/main.qml:990
+#: contents/ui/main.qml:1024
 msgid "%1 overdue"
 msgid_plural "%1 overdue"
 msgstr[0] "%1 gecikmiş"
 msgstr[1] "%1 gecikmiş"
 
-#: contents/ui/main.qml:993
+#: contents/ui/main.qml:1027
 msgid "%1 due today"
 msgid_plural "%1 due today"
 msgstr[0] "%1 bugün bitiyor"
 msgstr[1] "%1 bugün bitiyor"
 
-#: contents/ui/main.qml:995
+#: contents/ui/main.qml:1029
 msgid "%1 open task"
 msgid_plural "%1 open tasks"
 msgstr[0] "%1 açık görev"
 msgstr[1] "%1 açık görev"
 
-#: contents/ui/main.qml:1092
+#: contents/ui/main.qml:1127
 msgid "%1 task due today"
 msgid_plural "%1 tasks due today"
 msgstr[0] "%1 görev bugün bitiyor"
 msgstr[1] "%1 görev bugün bitiyor"
 
-#: contents/ui/main.qml:1095
+#: contents/ui/main.qml:1130
 msgid "%1 task overdue"
 msgid_plural "%1 tasks overdue"
 msgstr[0] "%1 görev gecikmiş"
 msgstr[1] "%1 görev gecikmiş"
 
-#: contents/ui/main.qml:1097
+#: contents/ui/main.qml:1132
 msgid "Tasks for today"
 msgstr "Bugünün görevleri"
 
-#: contents/ui/main.qml:1114
+#: contents/ui/main.qml:1149
 msgid "Task due"
 msgstr "Görevin vakti geldi"

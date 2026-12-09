@@ -198,6 +198,7 @@ Item {
                         model: row.showCats ? row.cats : []
                         CategoryChip {
                             count: row.cats.length
+                            tone: root.categoryTone(modelData, Kirigami.Theme)
                             style: String(root.cfg.categoryStyle)
                             fontFactor: row.fontFactor
                             tintAlpha: root.tintAlpha

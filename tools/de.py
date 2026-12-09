@@ -166,8 +166,6 @@ DE.update({
  "Own colours": "Eigene Farben",
  "Background tint:": "Hintergrundtönung:",
  "none, coloured text only": "keine, nur farbige Schrift",
- "Colours from the colour scheme follow light and dark themes by themselves. On light backgrounds the text in the coloured labels is darkened for better contrast.":
-   "Farben aus dem Farbschema passen sich hellen und dunklen Designs von selbst an. Auf hellem Hintergrund wird die Schrift in den farbigen Etiketten für besseren Kontrast etwas abgedunkelt.",
 })
 
 DE.update({
@@ -275,4 +273,27 @@ DE.update({
    'Suche',
  '<ul><li>Click the magnifier in the header or press <b>Ctrl+F</b>. The list keeps only what contains every word you type, in the title, the text or the categories. Upper and lower case and accents do not matter.</li><li>The button with the tag next to the field lists the categories of the shown list. With several chosen, an entry needs all of them. If categories are shown under the entries (Display), a click on one searches for it too.</li><li>The journal is searched as a whole, also beyond the days set under Content.</li><li><b>Esc</b> empties the field, a second Esc closes the search.</li></ul>':
    '<ul><li>Klick auf die Lupe im Kopf oder drück <b>Strg+F</b>. Die Liste behält nur, was jedes eingegebene Wort enthält, im Titel, im Text oder in den Kategorien. Groß- und Kleinschreibung und Akzente spielen keine Rolle.</li><li>Der Knopf mit dem Etikett neben dem Feld listet die Kategorien der gezeigten Liste. Wählst du mehrere, braucht ein Eintrag alle davon. Werden die Kategorien unter den Einträgen angezeigt (Anzeige), sucht ein Klick auf eine ebenfalls danach.</li><li>Das Journal wird ganz durchsucht, auch über die unter Inhalte eingestellten Tage hinaus.</li><li><b>Esc</b> leert das Feld, ein zweites Esc schließt die Suche.</li></ul>',
+})
+
+DE.update({
+ 'Category colours:':
+   'Kategoriefarben:',
+ 'Each its own colour':
+   'Jede in eigener Farbe',
+ 'Accent colour of the colour scheme':
+   'Akzentfarbe des Farbschemas',
+ 'Own colours:':
+   'Eigene Farben:',
+ 'Colour for “%1”':
+   'Farbe für „%1“',
+ 'Remove the own colour of “%1”':
+   'Eigene Farbe von „%1“ entfernen',
+ 'Category name':
+   'Name der Kategorie',
+ 'Add colour':
+   'Farbe hinzufügen',
+ 'With “Each its own colour”, a category gets a fixed colour from its name, the same on every computer. Own colours come first: add a category, then click its colour to change it.':
+   'Bei „Jede in eigener Farbe“ bekommt eine Kategorie aus ihrem Namen eine feste Farbe, auf jedem Rechner dieselbe. Eigene Farben haben Vorrang: Kategorie hinzufügen, dann auf ihre Farbe klicken, um sie zu ändern.',
+ 'Colours from the colour scheme follow light and dark themes by themselves. The text in the coloured labels is drawn lighter on dark and darker on light backgrounds, as far as needed for good contrast.':
+   'Farben aus dem Farbschema passen sich hellen und dunklen Designs von selbst an. Die Schrift in den farbigen Etiketten wird auf dunklem Hintergrund heller und auf hellem dunkler gezeichnet, so weit es für guten Kontrast nötig ist.',
 })

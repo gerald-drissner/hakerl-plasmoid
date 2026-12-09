@@ -58,3 +58,62 @@ function readable(fg, bg, ratio) {
     }
     return up ? Qt.rgba(1, 1, 1, 1) : Qt.rgba(0, 0, 0, 1)
 }
+
+// ------------------------------------------------------ category colours
+// Twelve hues, far enough apart to tell apart at a glance. A category
+// always gets the same one, picked from its name (case and accents do not
+// matter), so it looks the same on every computer and after every sync.
+var categoryHues = [4, 24, 44, 90, 140, 168, 190, 210, 232, 262, 290, 322]
+
+function fold(text) {
+    return String(text || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim()
+}
+
+// FNV-1a, 32 bit
+function _hash(text) {
+    var h = 0x811c9dc5
+    for (var i = 0; i < text.length; ++i) {
+        h ^= text.charCodeAt(i)
+        h = Math.imul(h, 0x01000193) >>> 0
+    }
+    return h >>> 0
+}
+
+// The automatic colour of a category. Muted on purpose: readable() and
+// mix() turn it into text and background that suit the theme.
+function autoTone(name) {
+    var hue = categoryHues[_hash(fold(name)) % categoryHues.length]
+    return Qt.hsla(hue / 360, 0.6, 0.5, 1)
+}
+
+// "#rrggbb" of any colour, for storing in the settings.
+function hex(c) {
+    var k = Qt.lighter(c, 1.0)
+    function two(v) {
+        var s = Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16)
+        return s.length < 2 ? "0" + s : s
+    }
+    return "#" + two(k.r) + two(k.g) + two(k.b)
+}
+
+// Own colours from the settings: JSON {"name": "#rrggbb"} -> {folded name: colour}.
+// Anything that is not a plain colour is skipped.
+function parseOwn(text) {
+    var out = {}
+    var raw
+    try {
+        raw = JSON.parse(String(text || "").trim() || "{}")
+    } catch (e) {
+        return out
+    }
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+        return out
+    }
+    for (var name in raw) {
+        var c = String(raw[name])
+        if (fold(name) !== "" && /^#[0-9a-fA-F]{6}$/.test(c)) {
+            out[fold(name)] = c
+        }
+    }
+    return out
+}

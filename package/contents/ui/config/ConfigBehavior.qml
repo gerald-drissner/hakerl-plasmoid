@@ -153,6 +153,9 @@ KCM.SimpleKCM {
     property var cfg_showPriority
     property var cfg_showDescription
     property var cfg_categoryStyle
+    property var cfg_categoryColors
+    property var cfg_categoryColorMap
+    property var cfg_seenCategories
     property var cfg_showSearch
     property var cfg_statusDisplay
     property var cfg_relativeDates
@@ -204,6 +207,9 @@ KCM.SimpleKCM {
     property var cfg_showPriorityDefault
     property var cfg_showDescriptionDefault
     property var cfg_categoryStyleDefault
+    property var cfg_categoryColorsDefault
+    property var cfg_categoryColorMapDefault
+    property var cfg_seenCategoriesDefault
     property var cfg_showSearchDefault
     property var cfg_statusDisplayDefault
     property var cfg_relativeDatesDefault
@@ -269,6 +275,9 @@ KCM.SimpleKCM {
         cfg_showPriority = Plasmoid.configuration.showPriority
         cfg_showDescription = Plasmoid.configuration.showDescription
         cfg_categoryStyle = Plasmoid.configuration.categoryStyle
+        cfg_categoryColors = Plasmoid.configuration.categoryColors
+        cfg_categoryColorMap = Plasmoid.configuration.categoryColorMap
+        cfg_seenCategories = Plasmoid.configuration.seenCategories
         cfg_showSearch = Plasmoid.configuration.showSearch
         cfg_statusDisplay = Plasmoid.configuration.statusDisplay
         cfg_relativeDates = Plasmoid.configuration.relativeDates

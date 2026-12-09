@@ -40,7 +40,7 @@ try:
 except ImportError:  # pragma: no cover
     ZoneInfo = None  # type: ignore
 
-VERSION = "1.4.1"
+VERSION = "1.5.0"
 APP_ID = "CalDAV Tasks"  # KWallet application name; kept stable so stored passwords stay valid
 WALLET_FOLDER = "CalDAV Tasks"
 PRODID = f"-//drissner.media//Hakerl {VERSION}//EN"
