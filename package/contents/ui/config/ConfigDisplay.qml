@@ -17,6 +17,7 @@ KCM.SimpleKCM {
     property alias cfg_showHeader: headerBox.checked
     property alias cfg_showAddField: addBox.checked
     property alias cfg_showFooter: footerBox.checked
+    property alias cfg_showSearch: searchBox.checked
     property string cfg_sortOrder: "due"
     property string cfg_groupBy: "due"
     property string cfg_showCompleted: "today"
@@ -67,6 +68,10 @@ KCM.SimpleKCM {
         QQC2.CheckBox {
             id: footerBox
             text: i18n("Time of the last sync")
+        }
+        QQC2.CheckBox {
+            id: searchBox
+            text: i18n("Search button (Ctrl+F)")
         }
 
         Kirigami.Separator {
@@ -387,6 +392,7 @@ KCM.SimpleKCM {
     property var cfg_showPriorityDefault
     property var cfg_showDescriptionDefault
     property var cfg_showCategoriesDefault
+    property var cfg_showSearchDefault
     property var cfg_statusDisplayDefault
     property var cfg_relativeDatesDefault
     property var cfg_dateFormatDefault

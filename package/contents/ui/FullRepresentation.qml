@@ -122,6 +122,11 @@ PlasmaExtras.Representation {
                 elide: Text.ElideRight
                 visible: root.configured && root.loadedOnce
                 text: {
+                    if (root.searching) {
+                        const view = root.tasksView ? "tasks" : root.currentView
+                        return i18nc("search hits, e.g. 12 of 340", "%1 of %2",
+                                     root.matchCounts[view] || 0, root.allRowsOf(view).length)
+                    }
                     switch (root.currentView) {
                     case "notes": return i18np("%1 note", "%1 notes", root.counts.notes || 0)
                     case "journal": return i18np("%1 entry", "%1 entries", root.counts.journal || 0)
@@ -131,8 +136,19 @@ PlasmaExtras.Representation {
                                : i18np("%1 open", "%1 open", root.counts.open)
                     }
                 }
-                color: full.tasksView && root.counts.overdue > 0 ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.disabledTextColor
+                color: full.tasksView && root.counts.overdue > 0 && !root.searching ? Kirigami.Theme.negativeTextColor
+                                                                                    : Kirigami.Theme.disabledTextColor
                 font: Kirigami.Theme.smallFont
+            }
+            PlasmaComponents3.ToolButton {
+                icon.name: "search"
+                visible: root.cfg.showSearch && root.configured && root.loadedOnce
+                checked: root.searchOpen
+                onClicked: root.searchOpen = !root.searchOpen
+                QQC2.ToolTip.text: root.searchOpen ? i18n("Close search") : i18n("Search (Ctrl+F)")
+                QQC2.ToolTip.visible: hovered
+                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                Accessible.name: i18n("Search")
             }
             PlasmaComponents3.ToolButton {
                 icon.name: "view-refresh"
@@ -287,6 +303,19 @@ PlasmaExtras.Representation {
             }
         }
 
+        SearchBar {
+            id: searchBar
+            Layout.fillWidth: true
+            visible: root.searchOpen && root.configured
+            onMoveToList: {
+                if (full.tasksView) {
+                    list.forceActiveFocus()
+                } else {
+                    entryView.focusList()
+                }
+            }
+        }
+
         AddBar {
             id: addBar
             Layout.fillWidth: true
@@ -347,7 +376,8 @@ PlasmaExtras.Representation {
                                 opacity: sec.section === "done" ? 0.5 : 0.75
                             }
                             PlasmaComponents3.Label {
-                                readonly property int n: root.counts.groups ? (root.counts.groups[sec.section] || 0) : 0
+                                readonly property int n: root.searching ? (root.shownGroups[sec.section] || 0)
+                                                         : root.counts.groups ? (root.counts.groups[sec.section] || 0) : 0
                                 visible: n > 0
                                 text: String(n)
                                 font.pointSize: Kirigami.Theme.smallFont.pointSize
@@ -370,11 +400,11 @@ PlasmaExtras.Representation {
                 anchors.centerIn: parent
                 width: Math.min(parent.width - Kirigami.Units.gridUnit * 2, Kirigami.Units.gridUnit * 20)
                 visible: list.count === 0 && (!root.configured || root.loadedOnce)
-                iconName: root.configured ? "checkmark" : "view-calendar-tasks"
-                text: root.configured ? i18n("Nothing to do") : i18n("Not set up yet")
-                explanation: root.configured
-                             ? (root.cfg.showAddField ? i18n("Type a new task into the field above.") : "")
-                             : i18n("Enter your CalDAV server and user name in the settings.")
+                iconName: !root.configured ? "view-calendar-tasks" : root.searching ? "search" : "checkmark"
+                text: !root.configured ? i18n("Not set up yet") : root.searching ? i18n("Nothing found") : i18n("Nothing to do")
+                explanation: !root.configured ? i18n("Enter your CalDAV server and user name in the settings.")
+                             : root.searching ? i18n("Try other words or fewer categories.")
+                             : (root.cfg.showAddField ? i18n("Type a new task into the field above.") : "")
                 helpfulAction: root.configured ? null : configureAction
             }
 
@@ -451,13 +481,33 @@ PlasmaExtras.Representation {
         }
     }
 
+    // Ctrl+F opens the search; works wherever the focus is inside the widget.
+    Keys.onPressed: event => {
+        if (event.matches(StandardKey.Find) && root.cfg.showSearch && root.configured) {
+            root.openSearch()
+            searchBar.focusField()
+            event.accepted = true
+        }
+    }
+
     Connections {
         target: root
+        function onSearchOpenChanged() {
+            if (root.searchOpen) {
+                Qt.callLater(searchBar.focusField)
+            }
+        }
         function onExpandedChanged() {
             if (!root.expanded) {
+                // A popup that opens again starts with the full list.
+                if (full.inPopup) {
+                    root.closeSearch()
+                }
                 return
             }
-            if (addBar.visible) {
+            if (searchBar.visible) {
+                searchBar.focusField()
+            } else if (addBar.visible) {
                 addBar.focusInput()
             } else if (entryView.visible) {
                 entryView.focusInput()

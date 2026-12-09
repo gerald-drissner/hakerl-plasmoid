@@ -98,6 +98,11 @@ KCM.SimpleKCM {
         }
 
         Section {
+            title: i18nc("help section title", "Search")
+            body: i18n("<ul><li>Click the magnifier in the header or press <b>Ctrl+F</b>. The list keeps only what contains every word you type, in the title, the text or the categories. Upper and lower case and accents do not matter.</li><li>The button with the tag next to the field lists the categories of the shown list. With several chosen, an entry needs all of them. If categories are shown under the entries (Display), a click on one searches for it too.</li><li>The journal is searched as a whole, also beyond the days set under Content.</li><li><b>Esc</b> empties the field, a second Esc closes the search.</li></ul>")
+        }
+
+        Section {
             title: i18n("Size")
             body: i18n("<ul><li><b>On the desktop:</b> in edit mode, drag the edge of the widget. When it gets narrow, the tabs show only their symbols and the buttons for new entries move below the field. Narrower still, the widget turns into its symbol, and a click opens the list.</li><li><b>In the panel:</b> drag the edge of the popup. Plasma remembers the size.</li></ul>")
         }
@@ -140,6 +145,7 @@ KCM.SimpleKCM {
     property var cfg_showPriority
     property var cfg_showDescription
     property var cfg_showCategories
+    property var cfg_showSearch
     property var cfg_statusDisplay
     property var cfg_relativeDates
     property var cfg_dateFormat
@@ -199,6 +205,7 @@ KCM.SimpleKCM {
     property var cfg_showPriorityDefault
     property var cfg_showDescriptionDefault
     property var cfg_showCategoriesDefault
+    property var cfg_showSearchDefault
     property var cfg_statusDisplayDefault
     property var cfg_relativeDatesDefault
     property var cfg_dateFormatDefault
@@ -263,6 +270,7 @@ KCM.SimpleKCM {
         cfg_showPriority = Plasmoid.configuration.showPriority
         cfg_showDescription = Plasmoid.configuration.showDescription
         cfg_showCategories = Plasmoid.configuration.showCategories
+        cfg_showSearch = Plasmoid.configuration.showSearch
         cfg_statusDisplay = Plasmoid.configuration.statusDisplay
         cfg_relativeDates = Plasmoid.configuration.relativeDates
         cfg_dateFormat = Plasmoid.configuration.dateFormat

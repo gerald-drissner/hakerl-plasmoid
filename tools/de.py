@@ -248,4 +248,30 @@ DE.update({
  'Size': 'Größe',
  '<ul><li><b>On the desktop:</b> in edit mode, drag the edge of the widget. When it gets narrow, the tabs show only their symbols and the buttons for new entries move below the field. Narrower still, the widget turns into its symbol, and a click opens the list.</li><li><b>In the panel:</b> drag the edge of the popup. Plasma remembers the size.</li></ul>':
    '<ul><li><b>Auf dem Desktop:</b> Zieh im Bearbeitungsmodus am Rand des Widgets. Wird es schmal, zeigen die Reiter nur noch ihre Symbole, und die Knöpfe für neue Einträge rutschen unter das Feld. Ist es noch schmaler, zeigt das Widget nur sein Symbol; ein Klick darauf öffnet die Liste.</li><li><b>Im Panel:</b> Zieh am Rand des Aufklappfensters. Plasma merkt sich die Größe.</li></ul>',
+ 'Show everything with “%1”':
+   'Alles mit „%1“ zeigen',
+ 'Nothing found':
+   'Nichts gefunden',
+ 'Try other words or fewer categories.':
+   'Versuch es mit anderen Wörtern oder weniger Kategorien.',
+ 'search hits, e.g. 12 of 340\x04%1 of %2':
+   '%1 von %2',
+ 'Close search':
+   'Suche schließen',
+ 'Search (Ctrl+F)':
+   'Suchen (Strg+F)',
+ 'Search':
+   'Suchen',
+ 'No categories in this list':
+   'In dieser Liste gibt es keine Kategorien',
+ 'Remove “%1” from the search':
+   '„%1“ aus der Suche nehmen',
+ 'category name and how many entries have it\x04%1 (%2)':
+   '%1 (%2)',
+ 'Search button (Ctrl+F)':
+   'Suchknopf (Strg+F)',
+ 'help section title\x04Search':
+   'Suche',
+ '<ul><li>Click the magnifier in the header or press <b>Ctrl+F</b>. The list keeps only what contains every word you type, in the title, the text or the categories. Upper and lower case and accents do not matter.</li><li>The button with the tag next to the field lists the categories of the shown list. With several chosen, an entry needs all of them. If categories are shown under the entries (Display), a click on one searches for it too.</li><li>The journal is searched as a whole, also beyond the days set under Content.</li><li><b>Esc</b> empties the field, a second Esc closes the search.</li></ul>':
+   '<ul><li>Klick auf die Lupe im Kopf oder drück <b>Strg+F</b>. Die Liste behält nur, was jedes eingegebene Wort enthält, im Titel, im Text oder in den Kategorien. Groß- und Kleinschreibung und Akzente spielen keine Rolle.</li><li>Der Knopf mit dem Etikett neben dem Feld listet die Kategorien der gezeigten Liste. Wählst du mehrere, braucht ein Eintrag alle davon. Werden die Kategorien unter den Einträgen angezeigt (Anzeige), sucht ein Klick auf eine ebenfalls danach.</li><li>Das Journal wird ganz durchsucht, auch über die unter Inhalte eingestellten Tage hinaus.</li><li><b>Esc</b> leert das Feld, ein zweites Esc schließt die Suche.</li></ul>',
 })

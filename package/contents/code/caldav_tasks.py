@@ -40,7 +40,7 @@ try:
 except ImportError:  # pragma: no cover
     ZoneInfo = None  # type: ignore
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 APP_ID = "CalDAV Tasks"  # KWallet application name; kept stable so stored passwords stay valid
 WALLET_FOLDER = "CalDAV Tasks"
 PRODID = f"-//drissner.media//Hakerl {VERSION}//EN"
@@ -1187,13 +1187,16 @@ def prepare(tasks: list[dict], lists: list[dict], opts: dict) -> tuple[list[dict
 
 def prepare_entries(entries: list[dict], lists: list[dict], opts: dict) -> tuple[list[dict], list[dict]]:
     """Notes (newest change first, or by title or creation) and journal entries
-    (newest date first, only the last journalDays days; 0 = all)."""
+    (newest date first, only the last journalDays days; 0 = all). With journalAll
+    the older entries come along too, marked recent=False, so the search in the
+    widget finds them; they are not counted."""
     info = {l["href"]: l for l in lists}
     try:
         days = max(0, int(opts.get("journalDays", 30) or 0))
     except (TypeError, ValueError):
         days = 30
     since = (date.today() - timedelta(days=days)).isoformat() if days > 0 else ""
+    keep_older = bool(opts.get("journalAll"))
     order = str(opts.get("notesSort") or "modified")
     notes, journal = [], []
     for e in entries:
@@ -1204,7 +1207,8 @@ def prepare_entries(entries: list[dict], lists: list[dict], opts: dict) -> tuple
             notes.append(row)
             continue
         day = (e.get("date") or {}).get("date", "")
-        if since and day and day < since:
+        row["recent"] = not (since and day and day < since)
+        if not row["recent"] and not keep_older:
             continue
         row["section"] = day
         journal.append(row)
@@ -1378,7 +1382,7 @@ def cmd_tasks(args):
         entries = [e for e in payload.get("entries") or [] if not jset or e["list"] in jset]
         notes, journal = prepare_entries(entries, payload.get("journalLists") or [], args)
     counts["notes"] = len(notes)
-    counts["journal"] = len(journal)
+    counts["journal"] = sum(1 for e in journal if e.get("recent", True))
     result = {
         "tasks": rows,
         "notes": notes,

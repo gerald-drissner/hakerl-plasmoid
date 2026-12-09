@@ -47,6 +47,10 @@ ColumnLayout {
         input.forceActiveFocus()
     }
 
+    function focusList() {
+        entryList.forceActiveFocus()
+    }
+
     Kirigami.InlineMessage {
         Layout.fillWidth: true
         type: Kirigami.MessageType.Information
@@ -203,9 +207,12 @@ ColumnLayout {
             anchors.centerIn: parent
             width: Math.min(parent.width - Kirigami.Units.gridUnit * 2, Kirigami.Units.gridUnit * 20)
             visible: entryList.count === 0 && root.loadedOnce && root.journalLists.length > 0
-            iconName: view.isJournal ? "view-pim-journal" : "view-pim-notes"
-            text: view.isJournal ? i18n("No journal entries") : i18n("No notes")
+            iconName: root.searching ? "search" : view.isJournal ? "view-pim-journal" : "view-pim-notes"
+            text: root.searching ? i18n("Nothing found") : view.isJournal ? i18n("No journal entries") : i18n("No notes")
             explanation: {
+                if (root.searching) {
+                    return i18n("Try other words or fewer categories.")
+                }
                 if (view.isJournal && root.cfg.journalDays > 0) {
                     return i18np("Nothing written in the last day.", "Nothing written in the last %1 days.",
                                  root.cfg.journalDays)

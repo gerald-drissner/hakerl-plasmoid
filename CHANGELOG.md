@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0 – 2026-12-09
+
+- Search: a magnifier in the header (or Ctrl+F) opens a field that filters the shown list as you type. Every word has to appear in the title, the text or the categories; case and accents do not matter, so “cafe” finds “Café”.
+- Categories: a button next to the field lists the categories of the shown list with their counts. Chosen ones appear as small buttons that remove them again; with several chosen, an entry needs all of them. A click on a category under an entry searches for it too.
+- The journal is searched as a whole, also beyond the days set under Content; the list itself still shows only those days.
+- A subtask that matches keeps its parent task above it, shown faint. The header shows the hits, e.g. “12 of 340”, and the group headings count what is shown.
+- The entry being edited stays visible whatever is typed into the search. Tooltip and notifications keep reading the full list.
+- New setting Display → Search button; new help section “Search”. Esc empties the field, a second Esc closes the search.
+
 ## 1.2.0 – 2026-12-09
 
 - Tasks, notes and journal are now three areas of equal rank under Settings → Content, all three on by default. Each can be switched off; if the last one is switched off, the tasks come back on and the page says why.

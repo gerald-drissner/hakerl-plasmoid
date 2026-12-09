@@ -170,6 +170,11 @@ check("tasks untouched by entries", all(t["href"] not in (n1, n2, j1, j2) for t 
 check("entry counts", r["counts"]["notes"] == len(r["notes"]) and r["counts"]["journal"] == len(jour), r["counts"])
 r = call("tasks", notes=True, journal=True, journalDays=30)
 check("journal days filter", j2 not in [e["href"] for e in r["journal"]] and j1 in [e["href"] for e in r["journal"]], [e["summary"] for e in r["journal"]])
+r = call("tasks", notes=True, journal=True, journalDays=30, journalAll=True)
+byh = {e["href"]: e for e in r["journal"]}
+check("journalAll keeps older, marked", j2 in byh and byh[j2]["recent"] is False and byh.get(j1, {}).get("recent") is True,
+      {h: e.get("recent") for h, e in byh.items()})
+check("journalAll counts only recent", r["counts"]["journal"] == sum(1 for e in r["journal"] if e["recent"]), r["counts"])
 r = call("tasks")
 check("entries off by default", r["notes"] == [] and r["journal"] == [] and r["counts"]["notes"] == 0, {k: r.get(k) for k in ("notes", "journal")})
 r = call("tasks", tasks=False, notes=True, journal=True, journalDays=0)

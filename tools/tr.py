@@ -314,4 +314,30 @@ TR = {
  'Size': 'Boyut',
  '<ul><li><b>On the desktop:</b> in edit mode, drag the edge of the widget. When it gets narrow, the tabs show only their symbols and the buttons for new entries move below the field. Narrower still, the widget turns into its symbol, and a click opens the list.</li><li><b>In the panel:</b> drag the edge of the popup. Plasma remembers the size.</li></ul>':
    '<ul><li><b>Masaüstünde:</b> düzenleme kipinde widget’ın kenarını sürükleyin. Daraldıkça sekmeler yalnızca simgelerini gösterir ve yeni girdiler için düğmeler alanın altına geçer. Daha da daralırsa widget simgesine dönüşür, tıklayınca liste açılır.</li><li><b>Panelde:</b> açılır pencerenin kenarını sürükleyin. Plasma boyutu hatırlar.</li></ul>',
+ 'Show everything with “%1”':
+   '“%1” olan her şeyi göster',
+ 'Nothing found':
+   'Hiçbir şey bulunamadı',
+ 'Try other words or fewer categories.':
+   'Başka sözcükler ya da daha az kategori deneyin.',
+ 'search hits, e.g. 12 of 340\x04%1 of %2':
+   '%1 / %2',
+ 'Close search':
+   'Aramayı kapat',
+ 'Search (Ctrl+F)':
+   'Ara (Ctrl+F)',
+ 'Search':
+   'Ara',
+ 'No categories in this list':
+   'Bu listede kategori yok',
+ 'Remove “%1” from the search':
+   '“%1” kategorisini aramadan çıkar',
+ 'category name and how many entries have it\x04%1 (%2)':
+   '%1 (%2)',
+ 'Search button (Ctrl+F)':
+   'Arama düğmesi (Ctrl+F)',
+ 'help section title\x04Search':
+   'Arama',
+ '<ul><li>Click the magnifier in the header or press <b>Ctrl+F</b>. The list keeps only what contains every word you type, in the title, the text or the categories. Upper and lower case and accents do not matter.</li><li>The button with the tag next to the field lists the categories of the shown list. With several chosen, an entry needs all of them. If categories are shown under the entries (Display), a click on one searches for it too.</li><li>The journal is searched as a whole, also beyond the days set under Content.</li><li><b>Esc</b> empties the field, a second Esc closes the search.</li></ul>':
+   '<ul><li>Başlıktaki büyütece tıklayın ya da <b>Ctrl+F</b> tuşlarına basın. Liste yalnızca yazdığınız her sözcüğü başlıkta, metinde ya da kategorilerde içerenleri gösterir. Büyük-küçük harf ve aksanlar fark etmez.</li><li>Alanın yanındaki etiketli düğme, gösterilen listenin kategorilerini sıralar. Birden çok seçerseniz bir girdide hepsi bulunmalıdır. Kategoriler girdilerin altında gösteriliyorsa (Görünüm), birine tıklamak da onu arar.</li><li>Günlük, İçerik altında ayarlanan günlerin ötesi de dahil olmak üzere baştan sona aranır.</li><li><b>Esc</b> alanı boşaltır, ikinci bir Esc aramayı kapatır.</li></ul>',
 }

@@ -36,27 +36,27 @@ msgstr "Hilfe"
 msgid "New task…"
 msgstr "Neue Aufgabe …"
 
-#: contents/ui/AddBar.qml:56 contents/ui/EntryView.qml:74
+#: contents/ui/AddBar.qml:56 contents/ui/EntryView.qml:78
 msgid "No writable list"
 msgstr "Keine beschreibbare Liste"
 
 #: contents/ui/AddBar.qml:81 contents/ui/AddBar.qml:84
-#: contents/ui/config/ConfigDisplay.qml:82
+#: contents/ui/config/ConfigDisplay.qml:87
 msgid "Due date"
 msgstr "Fälligkeit"
 
 #: contents/ui/AddBar.qml:94 contents/ui/AddBar.qml:97
-#: contents/ui/TaskDelegate.qml:555 contents/ui/config/ConfigDisplay.qml:83
+#: contents/ui/TaskDelegate.qml:579 contents/ui/config/ConfigDisplay.qml:88
 msgid "Priority"
 msgstr "Priorität"
 
-#: contents/ui/AddBar.qml:106 contents/ui/EntryView.qml:119
+#: contents/ui/AddBar.qml:106 contents/ui/EntryView.qml:123
 msgid "List: %1"
 msgstr "Liste: %1"
 
 #: contents/ui/AddBar.qml:106 contents/ui/AddBar.qml:109
-#: contents/ui/EntryView.qml:119 contents/ui/EntryView.qml:122
-#: contents/ui/config/ConfigDisplay.qml:97
+#: contents/ui/EntryView.qml:123 contents/ui/EntryView.qml:126
+#: contents/ui/config/ConfigDisplay.qml:102
 msgid "List"
 msgstr "Liste"
 
@@ -64,25 +64,25 @@ msgstr "Liste"
 msgid "Add task"
 msgstr "Aufgabe anlegen"
 
-#: contents/ui/AddBar.qml:137 contents/ui/TaskDelegate.qml:516
+#: contents/ui/AddBar.qml:137 contents/ui/TaskDelegate.qml:540
 #: contents/ui/config/ConfigBehavior.qml:32
-#: contents/ui/config/ConfigDisplay.qml:244
-#: contents/ui/config/ConfigDisplay.qml:246 contents/ui/main.qml:539
-#: contents/ui/main.qml:627 contents/ui/main.qml:651
+#: contents/ui/config/ConfigDisplay.qml:249
+#: contents/ui/config/ConfigDisplay.qml:251 contents/ui/main.qml:732
+#: contents/ui/main.qml:820 contents/ui/main.qml:844
 msgid "Today"
 msgstr "Heute"
 
-#: contents/ui/AddBar.qml:142 contents/ui/TaskDelegate.qml:520
-#: contents/ui/config/ConfigBehavior.qml:33 contents/ui/main.qml:545
-#: contents/ui/main.qml:629 contents/ui/main.qml:652
+#: contents/ui/AddBar.qml:142 contents/ui/TaskDelegate.qml:544
+#: contents/ui/config/ConfigBehavior.qml:33 contents/ui/main.qml:738
+#: contents/ui/main.qml:822 contents/ui/main.qml:845
 msgid "Tomorrow"
 msgstr "Morgen"
 
-#: contents/ui/AddBar.qml:146 contents/ui/TaskDelegate.qml:524
+#: contents/ui/AddBar.qml:146 contents/ui/TaskDelegate.qml:548
 msgid "This weekend"
 msgstr "Am Wochenende"
 
-#: contents/ui/AddBar.qml:150 contents/ui/TaskDelegate.qml:528
+#: contents/ui/AddBar.qml:150 contents/ui/TaskDelegate.qml:552
 msgid "Next week"
 msgstr "Nächste Woche"
 
@@ -91,29 +91,29 @@ msgid "Pick a date…"
 msgstr "Datum wählen …"
 
 #: contents/ui/AddBar.qml:160 contents/ui/DatePicker.qml:181
-#: contents/ui/EntryDelegate.qml:336 contents/ui/TaskDelegate.qml:399
-#: contents/ui/TaskDelegate.qml:406 contents/ui/TaskDelegate.qml:409
-#: contents/ui/TaskDelegate.qml:533 contents/ui/config/ConfigBehavior.qml:31
-#: contents/ui/main.qml:535
+#: contents/ui/EntryDelegate.qml:358 contents/ui/TaskDelegate.qml:423
+#: contents/ui/TaskDelegate.qml:430 contents/ui/TaskDelegate.qml:433
+#: contents/ui/TaskDelegate.qml:557 contents/ui/config/ConfigBehavior.qml:31
+#: contents/ui/main.qml:728
 msgid "No date"
 msgstr "Kein Datum"
 
-#: contents/ui/AddBar.qml:170 contents/ui/TaskDelegate.qml:436
-#: contents/ui/TaskDelegate.qml:557
+#: contents/ui/AddBar.qml:170 contents/ui/TaskDelegate.qml:460
+#: contents/ui/TaskDelegate.qml:581
 msgid "High"
 msgstr "Hoch"
 
-#: contents/ui/AddBar.qml:176 contents/ui/TaskDelegate.qml:436
-#: contents/ui/TaskDelegate.qml:561
+#: contents/ui/AddBar.qml:176 contents/ui/TaskDelegate.qml:460
+#: contents/ui/TaskDelegate.qml:585
 msgid "Medium"
 msgstr "Mittel"
 
-#: contents/ui/AddBar.qml:182 contents/ui/TaskDelegate.qml:436
-#: contents/ui/TaskDelegate.qml:565
+#: contents/ui/AddBar.qml:182 contents/ui/TaskDelegate.qml:460
+#: contents/ui/TaskDelegate.qml:589
 msgid "Low"
 msgstr "Niedrig"
 
-#: contents/ui/AddBar.qml:188 contents/ui/TaskDelegate.qml:569
+#: contents/ui/AddBar.qml:188 contents/ui/TaskDelegate.qml:593
 msgid "None"
 msgstr "Keine"
 
@@ -134,9 +134,9 @@ msgctxt "time placeholder"
 msgid "hh:mm"
 msgstr "hh:mm"
 
-#: contents/ui/DatePicker.qml:195 contents/ui/EntryDelegate.qml:237
-#: contents/ui/EntryDelegate.qml:369 contents/ui/TaskDelegate.qml:304
-#: contents/ui/TaskDelegate.qml:452
+#: contents/ui/DatePicker.qml:195 contents/ui/EntryDelegate.qml:259
+#: contents/ui/EntryDelegate.qml:391 contents/ui/TaskDelegate.qml:328
+#: contents/ui/TaskDelegate.qml:476
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -154,57 +154,61 @@ msgctxt "journal status"
 msgid "Draft"
 msgstr "Entwurf"
 
-#: contents/ui/EntryDelegate.qml:207 contents/ui/TaskDelegate.qml:251
+#: contents/ui/EntryDelegate.qml:170 contents/ui/TaskDelegate.qml:215
+msgid "Show everything with “%1”"
+msgstr "Alles mit „%1“ zeigen"
+
+#: contents/ui/EntryDelegate.qml:229 contents/ui/TaskDelegate.qml:275
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: contents/ui/EntryDelegate.qml:212 contents/ui/EntryDelegate.qml:248
-#: contents/ui/TaskDelegate.qml:265 contents/ui/TaskDelegate.qml:315
+#: contents/ui/EntryDelegate.qml:234 contents/ui/EntryDelegate.qml:270
+#: contents/ui/TaskDelegate.qml:289 contents/ui/TaskDelegate.qml:339
 msgid "Delete"
 msgstr "Löschen"
 
-#: contents/ui/EntryDelegate.qml:226
+#: contents/ui/EntryDelegate.qml:248
 msgid "Delete this journal entry for good?"
 msgstr "Diesen Journaleintrag endgültig löschen?"
 
-#: contents/ui/EntryDelegate.qml:226
+#: contents/ui/EntryDelegate.qml:248
 msgid "Delete this note for good?"
 msgstr "Diese Notiz endgültig löschen?"
 
-#: contents/ui/EntryDelegate.qml:302 contents/ui/config/ConfigContent.qml:226
-#: contents/ui/config/ConfigDisplay.qml:84
+#: contents/ui/EntryDelegate.qml:324 contents/ui/config/ConfigContent.qml:226
+#: contents/ui/config/ConfigDisplay.qml:89
 msgid "Title"
 msgstr "Titel"
 
-#: contents/ui/EntryDelegate.qml:312
+#: contents/ui/EntryDelegate.qml:334
 msgid "Text"
 msgstr "Text"
 
-#: contents/ui/EntryDelegate.qml:324
+#: contents/ui/EntryDelegate.qml:346
 msgid "Date:"
 msgstr "Datum:"
 
-#: contents/ui/EntryDelegate.qml:345
+#: contents/ui/EntryDelegate.qml:367
 msgid "Categories:"
 msgstr "Kategorien:"
 
-#: contents/ui/EntryDelegate.qml:353
+#: contents/ui/EntryDelegate.qml:375
 msgid "separated by commas"
 msgstr "mit Komma getrennt"
 
-#: contents/ui/EntryDelegate.qml:364 contents/ui/TaskDelegate.qml:447
+#: contents/ui/EntryDelegate.qml:386 contents/ui/TaskDelegate.qml:471
 msgid "Save"
 msgstr "Speichern"
 
-#: contents/ui/EntryDelegate.qml:411 contents/ui/TaskDelegate.qml:506
+#: contents/ui/EntryDelegate.qml:433 contents/ui/TaskDelegate.qml:530
 msgid "Edit…"
 msgstr "Bearbeiten …"
 
-#: contents/ui/EntryDelegate.qml:420 contents/ui/TaskDelegate.qml:581
+#: contents/ui/EntryDelegate.qml:442 contents/ui/TaskDelegate.qml:605
 msgid "Delete…"
 msgstr "Löschen …"
 
-#: contents/ui/EntryView.qml:54
+#: contents/ui/EntryView.qml:58
 msgid ""
 "This account has no list for notes and journal entries yet. In Baïkal, tick "
 "“Notes” for a calendar. DAVx⁵ and jtx Board can create such a list too. If "
@@ -215,143 +219,168 @@ msgstr ""
 "Board können so eine Liste anlegen. Brauchst du Notizen oder Journal nicht, "
 "schalte sie unter Einstellungen → Inhalte aus."
 
-#: contents/ui/EntryView.qml:77
+#: contents/ui/EntryView.qml:81
 msgid "New note…"
 msgstr "Neue Notiz …"
 
-#: contents/ui/EntryView.qml:79
+#: contents/ui/EntryView.qml:83
 msgid "New journal entry for %1…"
 msgstr "Neuer Journaleintrag für %1 …"
 
-#: contents/ui/EntryView.qml:80
+#: contents/ui/EntryView.qml:84
 msgid "New journal entry for today…"
 msgstr "Neuer Journaleintrag für heute …"
 
-#: contents/ui/EntryView.qml:107 contents/ui/EntryView.qml:110
+#: contents/ui/EntryView.qml:111 contents/ui/EntryView.qml:114
 msgid "Date"
 msgstr "Datum"
 
-#: contents/ui/EntryView.qml:140 contents/ui/EntryView.qml:143
+#: contents/ui/EntryView.qml:144 contents/ui/EntryView.qml:147
 msgid "Add journal entry"
 msgstr "Journaleintrag anlegen"
 
-#: contents/ui/EntryView.qml:140 contents/ui/EntryView.qml:143
+#: contents/ui/EntryView.qml:144 contents/ui/EntryView.qml:147
 msgid "Add note"
 msgstr "Notiz anlegen"
 
-#: contents/ui/EntryView.qml:207
+#: contents/ui/EntryView.qml:211 contents/ui/FullRepresentation.qml:404
+msgid "Nothing found"
+msgstr "Nichts gefunden"
+
+#: contents/ui/EntryView.qml:211
 msgid "No journal entries"
 msgstr "Keine Journaleinträge"
 
-#: contents/ui/EntryView.qml:207
+#: contents/ui/EntryView.qml:211
 msgid "No notes"
 msgstr "Keine Notizen"
 
-#: contents/ui/EntryView.qml:210
+#: contents/ui/EntryView.qml:214 contents/ui/FullRepresentation.qml:406
+msgid "Try other words or fewer categories."
+msgstr "Versuch es mit anderen Wörtern oder weniger Kategorien."
+
+#: contents/ui/EntryView.qml:217
 msgid "Nothing written in the last day."
 msgid_plural "Nothing written in the last %1 days."
 msgstr[0] "Seit gestern nichts geschrieben."
 msgstr[1] "In den letzten %1 Tagen nichts geschrieben."
 
-#: contents/ui/EntryView.qml:213
+#: contents/ui/EntryView.qml:220
 msgid "Write a new entry into the field above."
 msgstr "Neue Einträge schreibst du oben ins Feld."
 
-#: contents/ui/EntryView.qml:214
+#: contents/ui/EntryView.qml:221
 msgid "Write a new note into the field above."
 msgstr "Neue Notizen schreibst du oben ins Feld."
 
-#: contents/ui/FullRepresentation.qml:126 contents/ui/main.qml:793
+#: contents/ui/FullRepresentation.qml:127
+msgctxt "search hits, e.g. 12 of 340"
+msgid "%1 of %2"
+msgstr "%1 von %2"
+
+#: contents/ui/FullRepresentation.qml:131 contents/ui/main.qml:982
 msgid "%1 note"
 msgid_plural "%1 notes"
 msgstr[0] "%1 Notiz"
 msgstr[1] "%1 Notizen"
 
-#: contents/ui/FullRepresentation.qml:127
+#: contents/ui/FullRepresentation.qml:132
 msgid "%1 entry"
 msgid_plural "%1 entries"
 msgstr[0] "%1 Eintrag"
 msgstr[1] "%1 Einträge"
 
-#: contents/ui/FullRepresentation.qml:130
+#: contents/ui/FullRepresentation.qml:135
 msgid "%1 open · %2 overdue"
 msgstr "%1 offen · %2 überfällig"
 
-#: contents/ui/FullRepresentation.qml:131
+#: contents/ui/FullRepresentation.qml:136
 msgid "%1 open"
 msgid_plural "%1 open"
 msgstr[0] "%1 offen"
 msgstr[1] "%1 offen"
 
-#: contents/ui/FullRepresentation.qml:141
-#: contents/ui/FullRepresentation.qml:144 contents/ui/main.qml:159
+#: contents/ui/FullRepresentation.qml:148
+msgid "Close search"
+msgstr "Suche schließen"
+
+#: contents/ui/FullRepresentation.qml:148
+msgid "Search (Ctrl+F)"
+msgstr "Suchen (Strg+F)"
+
+#: contents/ui/FullRepresentation.qml:151
+msgid "Search"
+msgstr "Suchen"
+
+#: contents/ui/FullRepresentation.qml:157
+#: contents/ui/FullRepresentation.qml:160 contents/ui/main.qml:335
 msgid "Refresh"
 msgstr "Aktualisieren"
 
-#: contents/ui/FullRepresentation.qml:155
-#: contents/ui/FullRepresentation.qml:158
-#: contents/ui/FullRepresentation.qml:176
+#: contents/ui/FullRepresentation.qml:171
+#: contents/ui/FullRepresentation.qml:174
+#: contents/ui/FullRepresentation.qml:192
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: contents/ui/FullRepresentation.qml:171
-#: contents/ui/FullRepresentation.qml:438
+#: contents/ui/FullRepresentation.qml:187
+#: contents/ui/FullRepresentation.qml:468
 msgid "Offline view. %1"
 msgstr "Offline-Ansicht. %1"
 
-#: contents/ui/FullRepresentation.qml:181
+#: contents/ui/FullRepresentation.qml:197
 msgid "Retry"
 msgstr "Erneut versuchen"
 
-#: contents/ui/FullRepresentation.qml:206
+#: contents/ui/FullRepresentation.qml:222
 msgid "One list could not be loaded."
 msgid_plural "%1 lists could not be loaded."
 msgstr[0] "Eine Liste konnte nicht geladen werden."
 msgstr[1] "%1 Listen konnten nicht geladen werden."
 
-#: contents/ui/FullRepresentation.qml:374
-msgid "Nothing to do"
-msgstr "Nichts zu tun"
-
-#: contents/ui/FullRepresentation.qml:374 contents/ui/main.qml:785
+#: contents/ui/FullRepresentation.qml:404 contents/ui/main.qml:974
 msgid "Not set up yet"
 msgstr "Noch nicht eingerichtet"
 
-#: contents/ui/FullRepresentation.qml:376
-msgid "Type a new task into the field above."
-msgstr "Neue Aufgaben trägst du oben ins Feld ein."
+#: contents/ui/FullRepresentation.qml:404
+msgid "Nothing to do"
+msgstr "Nichts zu tun"
 
-#: contents/ui/FullRepresentation.qml:377
+#: contents/ui/FullRepresentation.qml:405
 msgid "Enter your CalDAV server and user name in the settings."
 msgstr "Trag in den Einstellungen deinen CalDAV-Server und Benutzernamen ein."
 
-#: contents/ui/FullRepresentation.qml:383
+#: contents/ui/FullRepresentation.qml:407
+msgid "Type a new task into the field above."
+msgstr "Neue Aufgaben trägst du oben ins Feld ein."
+
+#: contents/ui/FullRepresentation.qml:413
 msgid "Settings…"
 msgstr "Einstellungen …"
 
-#: contents/ui/FullRepresentation.qml:419
+#: contents/ui/FullRepresentation.qml:449
 msgid "Last synced %1 (offline)"
 msgstr "Zuletzt abgeglichen %1 (offline)"
 
-#: contents/ui/FullRepresentation.qml:419
+#: contents/ui/FullRepresentation.qml:449
 msgid "Synced %1"
 msgstr "Abgeglichen %1"
 
-#: contents/ui/FullRepresentation.qml:421
+#: contents/ui/FullRepresentation.qml:451
 msgid "saving…"
 msgstr "speichert …"
 
-#: contents/ui/FullRepresentation.qml:439
+#: contents/ui/FullRepresentation.qml:469
 msgid "Syncing…"
 msgstr "Wird abgeglichen …"
 
-#: contents/ui/FullRepresentation.qml:443
+#: contents/ui/FullRepresentation.qml:473
 msgid "Everything synced. Next sync in under a minute. Click to sync now."
 msgstr ""
 "Alles abgeglichen. Nächster Abgleich in weniger als einer Minute. Klick "
 "gleicht sofort ab."
 
-#: contents/ui/FullRepresentation.qml:444
+#: contents/ui/FullRepresentation.qml:474
 msgid "Everything synced. Next sync in about %1 minute. Click to sync now."
 msgid_plural ""
 "Everything synced. Next sync in about %1 minutes. Click to sync now."
@@ -362,63 +391,81 @@ msgstr[1] ""
 "Alles abgeglichen. Nächster Abgleich in etwa %1 Minuten. Klick gleicht "
 "sofort ab."
 
-#: contents/ui/TaskDelegate.qml:117
+#: contents/ui/SearchBar.qml:62 contents/ui/SearchBar.qml:65
+#: contents/ui/config/ConfigDisplay.qml:174
+msgid "Categories"
+msgstr "Kategorien"
+
+#: contents/ui/SearchBar.qml:62
+msgid "No categories in this list"
+msgstr "In dieser Liste gibt es keine Kategorien"
+
+#: contents/ui/SearchBar.qml:83
+msgid "Remove “%1” from the search"
+msgstr "„%1“ aus der Suche nehmen"
+
+#: contents/ui/SearchBar.qml:99
+msgctxt "category name and how many entries have it"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: contents/ui/TaskDelegate.qml:119
 msgid "Mark as not done: %1"
 msgstr "Als offen markieren: %1"
 
-#: contents/ui/TaskDelegate.qml:118
+#: contents/ui/TaskDelegate.qml:120
 msgid "Mark as done: %1"
 msgstr "Als erledigt markieren: %1"
 
-#: contents/ui/TaskDelegate.qml:256
+#: contents/ui/TaskDelegate.qml:280
 msgid "Subtask"
 msgstr "Unteraufgabe"
 
-#: contents/ui/TaskDelegate.qml:274
+#: contents/ui/TaskDelegate.qml:298
 msgid "New subtask…"
 msgstr "Neue Unteraufgabe …"
 
-#: contents/ui/TaskDelegate.qml:293
+#: contents/ui/TaskDelegate.qml:317
 msgid "Delete this task for good?"
 msgstr "Diese Aufgabe endgültig löschen?"
 
-#: contents/ui/TaskDelegate.qml:379
+#: contents/ui/TaskDelegate.qml:403
 msgid "Description"
 msgstr "Beschreibung"
 
-#: contents/ui/TaskDelegate.qml:390
+#: contents/ui/TaskDelegate.qml:414
 msgid "Due:"
 msgstr "Fällig:"
 
-#: contents/ui/TaskDelegate.qml:417 contents/ui/config/ConfigDisplay.qml:173
+#: contents/ui/TaskDelegate.qml:441 contents/ui/config/ConfigDisplay.qml:178
 msgid "Status:"
 msgstr "Status:"
 
-#: contents/ui/TaskDelegate.qml:430
+#: contents/ui/TaskDelegate.qml:454
 msgid "Priority:"
 msgstr "Priorität:"
 
-#: contents/ui/TaskDelegate.qml:436
+#: contents/ui/TaskDelegate.qml:460
 msgid "No priority"
 msgstr "Keine Priorität"
 
-#: contents/ui/TaskDelegate.qml:501
+#: contents/ui/TaskDelegate.qml:525
 msgid "Mark as not done"
 msgstr "Als offen markieren"
 
-#: contents/ui/TaskDelegate.qml:501
+#: contents/ui/TaskDelegate.qml:525
 msgid "Mark as done"
 msgstr "Als erledigt markieren"
 
-#: contents/ui/TaskDelegate.qml:514
+#: contents/ui/TaskDelegate.qml:538
 msgid "Due"
 msgstr "Fällig"
 
-#: contents/ui/TaskDelegate.qml:540
+#: contents/ui/TaskDelegate.qml:564
 msgid "Status"
 msgstr "Status"
 
-#: contents/ui/TaskDelegate.qml:574
+#: contents/ui/TaskDelegate.qml:598
 msgid "Add subtask…"
 msgstr "Unteraufgabe anlegen …"
 
@@ -579,12 +626,12 @@ msgstr "Neue Aufgaben sind fällig:"
 msgid "Status of new tasks:"
 msgstr "Status neuer Aufgaben:"
 
-#: contents/ui/config/ConfigBehavior.qml:44 contents/ui/main.qml:701
+#: contents/ui/config/ConfigBehavior.qml:44 contents/ui/main.qml:894
 msgctxt "task status"
 msgid "No status"
 msgstr "Kein Status"
 
-#: contents/ui/config/ConfigBehavior.qml:45 contents/ui/main.qml:700
+#: contents/ui/config/ConfigBehavior.qml:45 contents/ui/main.qml:893
 msgctxt "task status"
 msgid "Needs action"
 msgstr "Aktion erforderlich"
@@ -683,21 +730,21 @@ msgstr[1] "%1 Listen für Notizen und Journaleinträge gefunden."
 
 #: contents/ui/config/ConfigContent.qml:116
 #: contents/ui/config/ConfigContent.qml:157
-#: contents/ui/config/ConfigDisplay.qml:60
-#: contents/ui/config/ConfigDisplay.qml:156
+#: contents/ui/config/ConfigDisplay.qml:61
+#: contents/ui/config/ConfigDisplay.qml:161
 #: contents/ui/config/ConfigServer.qml:261
 msgid "Show:"
 msgstr "Anzeigen:"
 
-#: contents/ui/config/ConfigContent.qml:117 contents/ui/main.qml:115
+#: contents/ui/config/ConfigContent.qml:117 contents/ui/main.qml:291
 msgid "Tasks"
 msgstr "Aufgaben"
 
-#: contents/ui/config/ConfigContent.qml:122 contents/ui/main.qml:113
+#: contents/ui/config/ConfigContent.qml:122 contents/ui/main.qml:289
 msgid "Notes"
 msgstr "Notizen"
 
-#: contents/ui/config/ConfigContent.qml:127 contents/ui/main.qml:114
+#: contents/ui/config/ConfigContent.qml:127 contents/ui/main.qml:290
 msgid "Journal"
 msgstr "Journal"
 
@@ -777,207 +824,207 @@ msgid_plural "the last %1 days"
 msgstr[0] "den letzten Tag"
 msgstr[1] "die letzten %1 Tage"
 
-#: contents/ui/config/ConfigDisplay.qml:54
+#: contents/ui/config/ConfigDisplay.qml:55
 msgid "Title:"
 msgstr "Titel:"
 
-#: contents/ui/config/ConfigDisplay.qml:55
-#: contents/ui/config/ConfigDisplay.qml:194
+#: contents/ui/config/ConfigDisplay.qml:56
+#: contents/ui/config/ConfigDisplay.qml:199
 msgid "automatic"
 msgstr "automatisch"
 
-#: contents/ui/config/ConfigDisplay.qml:61
+#: contents/ui/config/ConfigDisplay.qml:62
 msgid "Header with title and buttons"
 msgstr "Kopfzeile mit Titel und Knöpfen"
 
-#: contents/ui/config/ConfigDisplay.qml:65
+#: contents/ui/config/ConfigDisplay.qml:66
 msgid "Field for new tasks"
 msgstr "Feld für neue Aufgaben"
 
-#: contents/ui/config/ConfigDisplay.qml:69
+#: contents/ui/config/ConfigDisplay.qml:70
 msgid "Time of the last sync"
 msgstr "Zeit des letzten Abgleichs"
 
 #: contents/ui/config/ConfigDisplay.qml:74
+msgid "Search button (Ctrl+F)"
+msgstr "Suchknopf (Strg+F)"
+
+#: contents/ui/config/ConfigDisplay.qml:79
 msgid "Order and filter"
 msgstr "Reihenfolge und Filter"
 
-#: contents/ui/config/ConfigDisplay.qml:78
+#: contents/ui/config/ConfigDisplay.qml:83
 msgid "Sort by:"
 msgstr "Sortieren nach:"
 
-#: contents/ui/config/ConfigDisplay.qml:85
+#: contents/ui/config/ConfigDisplay.qml:90
 msgid "Newest first"
 msgstr "Neueste zuerst"
 
-#: contents/ui/config/ConfigDisplay.qml:92
+#: contents/ui/config/ConfigDisplay.qml:97
 msgid "Group by:"
 msgstr "Gruppieren nach:"
 
-#: contents/ui/config/ConfigDisplay.qml:96
+#: contents/ui/config/ConfigDisplay.qml:101
 msgid "Due (overdue, today, tomorrow …)"
 msgstr "Fälligkeit (überfällig, heute, morgen …)"
 
-#: contents/ui/config/ConfigDisplay.qml:98
+#: contents/ui/config/ConfigDisplay.qml:103
 msgid "No groups"
 msgstr "Keine Gruppen"
 
-#: contents/ui/config/ConfigDisplay.qml:105
+#: contents/ui/config/ConfigDisplay.qml:110
 msgid "Completed tasks:"
 msgstr "Erledigte Aufgaben:"
 
-#: contents/ui/config/ConfigDisplay.qml:109
-#: contents/ui/config/ConfigDisplay.qml:143
+#: contents/ui/config/ConfigDisplay.qml:114
+#: contents/ui/config/ConfigDisplay.qml:148
 msgid "Hide"
 msgstr "Ausblenden"
 
-#: contents/ui/config/ConfigDisplay.qml:110
+#: contents/ui/config/ConfigDisplay.qml:115
 msgid "Show those completed today"
 msgstr "Heute erledigte zeigen"
 
-#: contents/ui/config/ConfigDisplay.qml:111
+#: contents/ui/config/ConfigDisplay.qml:116
 msgid "Show those of the last 7 days"
 msgstr "Die der letzten 7 Tage zeigen"
 
-#: contents/ui/config/ConfigDisplay.qml:112
+#: contents/ui/config/ConfigDisplay.qml:117
 msgid "Show all"
 msgstr "Alle zeigen"
 
-#: contents/ui/config/ConfigDisplay.qml:120
+#: contents/ui/config/ConfigDisplay.qml:125
 msgid "Only due within:"
 msgstr "Nur fällig innerhalb von:"
 
-#: contents/ui/config/ConfigDisplay.qml:123
+#: contents/ui/config/ConfigDisplay.qml:128
 msgid "no limit"
 msgstr "ohne Grenze"
 
-#: contents/ui/config/ConfigDisplay.qml:123
+#: contents/ui/config/ConfigDisplay.qml:128
 msgid "%1 day"
 msgid_plural "%1 days"
 msgstr[0] "%1 Tag"
 msgstr[1] "%1 Tagen"
 
-#: contents/ui/config/ConfigDisplay.qml:129
+#: contents/ui/config/ConfigDisplay.qml:134
 msgid "Show tasks without a due date"
 msgstr "Aufgaben ohne Fälligkeit zeigen"
 
-#: contents/ui/config/ConfigDisplay.qml:133
+#: contents/ui/config/ConfigDisplay.qml:138
 msgid "Hide tasks that start later"
 msgstr "Aufgaben ausblenden, die erst später beginnen"
 
-#: contents/ui/config/ConfigDisplay.qml:137
+#: contents/ui/config/ConfigDisplay.qml:142
 msgid "Subtasks:"
 msgstr "Unteraufgaben:"
 
-#: contents/ui/config/ConfigDisplay.qml:141
+#: contents/ui/config/ConfigDisplay.qml:146
 msgid "Indented below their parent"
 msgstr "Eingerückt unter der übergeordneten Aufgabe"
 
-#: contents/ui/config/ConfigDisplay.qml:142
+#: contents/ui/config/ConfigDisplay.qml:147
 msgid "As normal tasks"
 msgstr "Wie normale Aufgaben"
 
-#: contents/ui/config/ConfigDisplay.qml:151
+#: contents/ui/config/ConfigDisplay.qml:156
 msgid "Each task"
 msgstr "Jede Aufgabe"
 
-#: contents/ui/config/ConfigDisplay.qml:157
+#: contents/ui/config/ConfigDisplay.qml:162
 msgid "List name (with several lists)"
 msgstr "Listenname (bei mehreren Listen)"
 
-#: contents/ui/config/ConfigDisplay.qml:161
+#: contents/ui/config/ConfigDisplay.qml:166
 msgid "Priority mark"
 msgstr "Prioritätsmarke"
 
-#: contents/ui/config/ConfigDisplay.qml:165
+#: contents/ui/config/ConfigDisplay.qml:170
 msgid "First line of the notes"
 msgstr "Erste Zeile der Beschreibung"
 
-#: contents/ui/config/ConfigDisplay.qml:169
-msgid "Categories"
-msgstr "Kategorien"
-
-#: contents/ui/config/ConfigDisplay.qml:177
+#: contents/ui/config/ConfigDisplay.qml:182
 msgid "Only “In progress” and “Cancelled”"
 msgstr "Nur „In Bearbeitung“ und „Annulliert“"
 
-#: contents/ui/config/ConfigDisplay.qml:178
+#: contents/ui/config/ConfigDisplay.qml:183
 msgid "Always"
 msgstr "Immer"
 
-#: contents/ui/config/ConfigDisplay.qml:179
+#: contents/ui/config/ConfigDisplay.qml:184
 msgid "Never"
 msgstr "Nie"
 
-#: contents/ui/config/ConfigDisplay.qml:187
+#: contents/ui/config/ConfigDisplay.qml:192
 msgid "Dates:"
 msgstr "Daten:"
 
-#: contents/ui/config/ConfigDisplay.qml:188
+#: contents/ui/config/ConfigDisplay.qml:193
 msgid "Relative (today, tomorrow, 2 days overdue)"
 msgstr "Relativ (heute, morgen, seit 2 Tagen überfällig)"
 
-#: contents/ui/config/ConfigDisplay.qml:191
+#: contents/ui/config/ConfigDisplay.qml:196
 msgid "Date format:"
 msgstr "Datumsformat:"
 
-#: contents/ui/config/ConfigDisplay.qml:198
+#: contents/ui/config/ConfigDisplay.qml:203
 msgid "Example: %1"
 msgstr "Beispiel: %1"
 
-#: contents/ui/config/ConfigDisplay.qml:200 contents/ui/main.qml:615
+#: contents/ui/config/ConfigDisplay.qml:205 contents/ui/main.qml:808
 msgctxt "date format of this year, Qt syntax"
 msgid "ddd d MMM"
 msgstr "ddd, d. MMM"
 
-#: contents/ui/config/ConfigDisplay.qml:209
+#: contents/ui/config/ConfigDisplay.qml:214
 msgid "Qt date format, for example dd.MM.yyyy or ddd, d. MMMM"
 msgstr "Qt-Datumsformat, zum Beispiel dd.MM.yyyy oder ddd, d. MMMM"
 
-#: contents/ui/config/ConfigDisplay.qml:214
+#: contents/ui/config/ConfigDisplay.qml:219
 msgid "Highlight:"
 msgstr "Hervorheben:"
 
-#: contents/ui/config/ConfigDisplay.qml:215
+#: contents/ui/config/ConfigDisplay.qml:220
 msgid "Overdue tasks in red"
 msgstr "Überfällige Aufgaben rot"
 
-#: contents/ui/config/ConfigDisplay.qml:219
+#: contents/ui/config/ConfigDisplay.qml:224
 msgid "Tasks due today in orange"
 msgstr "Heute fällige Aufgaben orange"
 
-#: contents/ui/config/ConfigDisplay.qml:224
+#: contents/ui/config/ConfigDisplay.qml:229
 msgid "Colours:"
 msgstr "Farben:"
 
-#: contents/ui/config/ConfigDisplay.qml:228
+#: contents/ui/config/ConfigDisplay.qml:233
 msgid "From the colour scheme (recommended)"
 msgstr "Aus dem Farbschema (empfohlen)"
 
-#: contents/ui/config/ConfigDisplay.qml:229
+#: contents/ui/config/ConfigDisplay.qml:234
 msgid "Own colours"
 msgstr "Eigene Farben"
 
-#: contents/ui/config/ConfigDisplay.qml:239
-#: contents/ui/config/ConfigDisplay.qml:241 contents/ui/main.qml:650
+#: contents/ui/config/ConfigDisplay.qml:244
+#: contents/ui/config/ConfigDisplay.qml:246 contents/ui/main.qml:843
 msgid "Overdue"
 msgstr "Überfällig"
 
-#: contents/ui/config/ConfigDisplay.qml:249
-#: contents/ui/config/ConfigDisplay.qml:251 contents/ui/main.qml:697
+#: contents/ui/config/ConfigDisplay.qml:254
+#: contents/ui/config/ConfigDisplay.qml:256 contents/ui/main.qml:890
 msgctxt "task status"
 msgid "In progress"
 msgstr "In Bearbeitung"
 
-#: contents/ui/config/ConfigDisplay.qml:255
+#: contents/ui/config/ConfigDisplay.qml:260
 msgid "Background tint:"
 msgstr "Hintergrundtönung:"
 
-#: contents/ui/config/ConfigDisplay.qml:259
+#: contents/ui/config/ConfigDisplay.qml:264
 msgid "none, coloured text only"
 msgstr "keine, nur farbige Schrift"
 
-#: contents/ui/config/ConfigDisplay.qml:267
+#: contents/ui/config/ConfigDisplay.qml:272
 msgid ""
 "Colours from the colour scheme follow light and dark themes by themselves. "
 "On light backgrounds the text in the coloured labels is darkened for better "
@@ -987,52 +1034,52 @@ msgstr ""
 "an. Auf hellem Hintergrund wird die Schrift in den farbigen Etiketten für "
 "besseren Kontrast etwas abgedunkelt."
 
-#: contents/ui/config/ConfigDisplay.qml:272
+#: contents/ui/config/ConfigDisplay.qml:277
 msgid "Layout:"
 msgstr "Darstellung:"
 
-#: contents/ui/config/ConfigDisplay.qml:273
+#: contents/ui/config/ConfigDisplay.qml:278
 msgid "Compact rows"
 msgstr "Kompakte Zeilen"
 
-#: contents/ui/config/ConfigDisplay.qml:277
+#: contents/ui/config/ConfigDisplay.qml:282
 msgid "Text size:"
 msgstr "Schriftgröße:"
 
-#: contents/ui/config/ConfigDisplay.qml:287
+#: contents/ui/config/ConfigDisplay.qml:292
 msgid "Widget background"
 msgstr "Widget-Hintergrund"
 
-#: contents/ui/config/ConfigDisplay.qml:291
+#: contents/ui/config/ConfigDisplay.qml:296
 msgid "Background:"
 msgstr "Hintergrund:"
 
-#: contents/ui/config/ConfigDisplay.qml:296
+#: contents/ui/config/ConfigDisplay.qml:301
 msgid "Plasma theme (frosted glass with Breeze)"
 msgstr "Plasma-Design (Milchglas bei Breeze)"
 
-#: contents/ui/config/ConfigDisplay.qml:297
+#: contents/ui/config/ConfigDisplay.qml:302
 msgid "Plasma theme, translucent"
 msgstr "Plasma-Design, durchscheinend"
 
-#: contents/ui/config/ConfigDisplay.qml:298
+#: contents/ui/config/ConfigDisplay.qml:303
 msgid "Own panel with adjustable opacity"
 msgstr "Eigene Fläche mit einstellbarer Deckkraft"
 
-#: contents/ui/config/ConfigDisplay.qml:299
+#: contents/ui/config/ConfigDisplay.qml:304
 msgid "No background, with shadow"
 msgstr "Ohne Hintergrund, mit Schatten"
 
-#: contents/ui/config/ConfigDisplay.qml:300
+#: contents/ui/config/ConfigDisplay.qml:305
 msgid "No background, no shadow"
 msgstr "Ohne Hintergrund, ohne Schatten"
 
-#: contents/ui/config/ConfigDisplay.qml:306
-#: contents/ui/config/ConfigDisplay.qml:317
+#: contents/ui/config/ConfigDisplay.qml:311
+#: contents/ui/config/ConfigDisplay.qml:322
 msgid "Opacity:"
 msgstr "Deckkraft:"
 
-#: contents/ui/config/ConfigDisplay.qml:330
+#: contents/ui/config/ConfigDisplay.qml:335
 msgid ""
 "With desktop effects switched on, Breeze shows the theme background as "
 "frosted glass. The own panel takes its colour from the colour scheme. The "
@@ -1044,7 +1091,7 @@ msgstr ""
 " „Hintergrund anzeigen/ausblenden“ im Bearbeitungsmodus von Plasma ändert "
 "diese Einstellung mit."
 
-#: contents/ui/config/ConfigDisplay.qml:331
+#: contents/ui/config/ConfigDisplay.qml:336
 msgid ""
 "Only for the widget on the desktop. In the panel the popup always has the "
 "background of the Plasma theme."
@@ -1172,10 +1219,38 @@ msgstr ""
 "Abhaken auf den nächsten Termin.</li></ul>"
 
 #: contents/ui/config/ConfigHelp.qml:101
+msgctxt "help section title"
+msgid "Search"
+msgstr "Suche"
+
+#: contents/ui/config/ConfigHelp.qml:102
+msgid ""
+"<ul><li>Click the magnifier in the header or press <b>Ctrl+F</b>. The list "
+"keeps only what contains every word you type, in the title, the text or the "
+"categories. Upper and lower case and accents do not matter.</li><li>The "
+"button with the tag next to the field lists the categories of the shown "
+"list. With several chosen, an entry needs all of them. If categories are "
+"shown under the entries (Display), a click on one searches for it "
+"too.</li><li>The journal is searched as a whole, also beyond the days set "
+"under Content.</li><li><b>Esc</b> empties the field, a second Esc closes the"
+" search.</li></ul>"
+msgstr ""
+"<ul><li>Klick auf die Lupe im Kopf oder drück <b>Strg+F</b>. Die Liste "
+"behält nur, was jedes eingegebene Wort enthält, im Titel, im Text oder in "
+"den Kategorien. Groß- und Kleinschreibung und Akzente spielen keine "
+"Rolle.</li><li>Der Knopf mit dem Etikett neben dem Feld listet die "
+"Kategorien der gezeigten Liste. Wählst du mehrere, braucht ein Eintrag alle "
+"davon. Werden die Kategorien unter den Einträgen angezeigt (Anzeige), sucht "
+"ein Klick auf eine ebenfalls danach.</li><li>Das Journal wird ganz "
+"durchsucht, auch über die unter Inhalte eingestellten Tage "
+"hinaus.</li><li><b>Esc</b> leert das Feld, ein zweites Esc schließt die "
+"Suche.</li></ul>"
+
+#: contents/ui/config/ConfigHelp.qml:106
 msgid "Size"
 msgstr "Größe"
 
-#: contents/ui/config/ConfigHelp.qml:102
+#: contents/ui/config/ConfigHelp.qml:107
 msgid ""
 "<ul><li><b>On the desktop:</b> in edit mode, drag the edge of the widget. "
 "When it gets narrow, the tabs show only their symbols and the buttons for "
@@ -1190,11 +1265,11 @@ msgstr ""
 "Liste.</li><li><b>Im Panel:</b> Zieh am Rand des Aufklappfensters. Plasma "
 "merkt sich die Größe.</li></ul>"
 
-#: contents/ui/config/ConfigHelp.qml:106
+#: contents/ui/config/ConfigHelp.qml:111
 msgid "Privacy"
 msgstr "Datenschutz"
 
-#: contents/ui/config/ConfigHelp.qml:107
+#: contents/ui/config/ConfigHelp.qml:112
 msgid ""
 "Your tasks travel only between this computer and your server. The password "
 "stays in KWallet. For the offline view a copy of the last list is kept in "
@@ -1205,11 +1280,11 @@ msgstr ""
 "Kopie der letzten Liste in <tt>~/.cache/caldav-tasks/</tt>, lesbar nur für "
 "dich."
 
-#: contents/ui/config/ConfigHelp.qml:111
+#: contents/ui/config/ConfigHelp.qml:116
 msgid "License"
 msgstr "Lizenz"
 
-#: contents/ui/config/ConfigHelp.qml:112
+#: contents/ui/config/ConfigHelp.qml:117
 msgid ""
 "Free software under the GPL 3.0 or later. Source code, bug reports and "
 "translations: <a href=\"%1\">%1</a>"
@@ -1217,7 +1292,7 @@ msgstr ""
 "Freie Software unter der GPL 3.0 oder neuer. Quellcode, Fehlermeldungen und "
 "Übersetzungen: <a href=\"%1\">%1</a>"
 
-#: contents/ui/config/ConfigHelp.qml:113
+#: contents/ui/config/ConfigHelp.qml:118
 msgid "Free software under the GPL 3.0 or later."
 msgstr "Freie Software unter der GPL 3.0 oder neuer."
 
@@ -1434,102 +1509,102 @@ msgid_plural "%1 minutes"
 msgstr[0] "%1 Minute"
 msgstr[1] "%1 Minuten"
 
-#: contents/ui/main.qml:542 contents/ui/main.qml:631
+#: contents/ui/main.qml:735 contents/ui/main.qml:824
 msgid "Yesterday"
 msgstr "Gestern"
 
-#: contents/ui/main.qml:556
+#: contents/ui/main.qml:749
 msgctxt "journal day of this year, Qt syntax"
 msgid "dddd, d MMMM"
 msgstr "dddd, d. MMMM"
 
-#: contents/ui/main.qml:557
+#: contents/ui/main.qml:750
 msgctxt "journal day of another year, Qt syntax"
 msgid "dddd, d MMMM yyyy"
 msgstr "dddd, d. MMMM yyyy"
 
-#: contents/ui/main.qml:616
+#: contents/ui/main.qml:809
 msgctxt "date format of another year, Qt syntax"
 msgid "d MMM yyyy"
 msgstr "d. MMM yyyy"
 
-#: contents/ui/main.qml:633
+#: contents/ui/main.qml:826
 msgid "%1 day overdue"
 msgid_plural "%1 days overdue"
 msgstr[0] "Seit %1 Tag überfällig"
 msgstr[1] "Seit %1 Tagen überfällig"
 
-#: contents/ui/main.qml:643
+#: contents/ui/main.qml:836
 msgctxt "due date and time"
 msgid "%1, %2"
 msgstr "%1, %2"
 
-#: contents/ui/main.qml:653
+#: contents/ui/main.qml:846
 msgid "This week"
 msgstr "Diese Woche"
 
-#: contents/ui/main.qml:654
+#: contents/ui/main.qml:847
 msgid "Later"
 msgstr "Später"
 
-#: contents/ui/main.qml:655
+#: contents/ui/main.qml:848
 msgid "No due date"
 msgstr "Ohne Fälligkeit"
 
-#: contents/ui/main.qml:656
+#: contents/ui/main.qml:849
 msgid "Completed"
 msgstr "Erledigt"
 
-#: contents/ui/main.qml:698
+#: contents/ui/main.qml:891
 msgctxt "task status"
 msgid "Completed"
 msgstr "Abgeschlossen"
 
-#: contents/ui/main.qml:699
+#: contents/ui/main.qml:892
 msgctxt "task status"
 msgid "Cancelled"
 msgstr "Annulliert"
 
-#: contents/ui/main.qml:796
+#: contents/ui/main.qml:985
 msgid "%1 journal entry"
 msgid_plural "%1 journal entries"
 msgstr[0] "%1 Journaleintrag"
 msgstr[1] "%1 Journaleinträge"
 
-#: contents/ui/main.qml:801
+#: contents/ui/main.qml:990
 msgid "%1 overdue"
 msgid_plural "%1 overdue"
 msgstr[0] "%1 überfällig"
 msgstr[1] "%1 überfällig"
 
-#: contents/ui/main.qml:804
+#: contents/ui/main.qml:993
 msgid "%1 due today"
 msgid_plural "%1 due today"
 msgstr[0] "%1 heute fällig"
 msgstr[1] "%1 heute fällig"
 
-#: contents/ui/main.qml:806
+#: contents/ui/main.qml:995
 msgid "%1 open task"
 msgid_plural "%1 open tasks"
 msgstr[0] "%1 offene Aufgabe"
 msgstr[1] "%1 offene Aufgaben"
 
-#: contents/ui/main.qml:900
+#: contents/ui/main.qml:1092
 msgid "%1 task due today"
 msgid_plural "%1 tasks due today"
 msgstr[0] "%1 Aufgabe heute fällig"
 msgstr[1] "%1 Aufgaben heute fällig"
 
-#: contents/ui/main.qml:903
+#: contents/ui/main.qml:1095
 msgid "%1 task overdue"
 msgid_plural "%1 tasks overdue"
 msgstr[0] "%1 Aufgabe überfällig"
 msgstr[1] "%1 Aufgaben überfällig"
 
-#: contents/ui/main.qml:905
+#: contents/ui/main.qml:1097
 msgid "Tasks for today"
 msgstr "Aufgaben für heute"
 
-#: contents/ui/main.qml:922
+#: contents/ui/main.qml:1114
 msgid "Task due"
 msgstr "Aufgabe fällig"

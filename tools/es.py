@@ -314,4 +314,30 @@ ES = {
  'Size': 'Tamaño',
  '<ul><li><b>On the desktop:</b> in edit mode, drag the edge of the widget. When it gets narrow, the tabs show only their symbols and the buttons for new entries move below the field. Narrower still, the widget turns into its symbol, and a click opens the list.</li><li><b>In the panel:</b> drag the edge of the popup. Plasma remembers the size.</li></ul>':
    '<ul><li><b>En el escritorio:</b> en el modo de edición, arrastra el borde del widget. Cuando se estrecha, las pestañas muestran solo sus iconos y los botones para entradas nuevas pasan debajo del campo. Si lo estrechas aún más, el widget se convierte en su icono y un clic abre la lista.</li><li><b>En el panel:</b> arrastra el borde de la ventana emergente. Plasma recuerda el tamaño.</li></ul>',
+ 'Show everything with “%1”':
+   'Mostrar todo lo que tenga «%1»',
+ 'Nothing found':
+   'No se encontró nada',
+ 'Try other words or fewer categories.':
+   'Prueba con otras palabras o menos categorías.',
+ 'search hits, e.g. 12 of 340\x04%1 of %2':
+   '%1 de %2',
+ 'Close search':
+   'Cerrar la búsqueda',
+ 'Search (Ctrl+F)':
+   'Buscar (Ctrl+F)',
+ 'Search':
+   'Buscar',
+ 'No categories in this list':
+   'Esta lista no tiene categorías',
+ 'Remove “%1” from the search':
+   'Quitar «%1» de la búsqueda',
+ 'category name and how many entries have it\x04%1 (%2)':
+   '%1 (%2)',
+ 'Search button (Ctrl+F)':
+   'Botón de búsqueda (Ctrl+F)',
+ 'help section title\x04Search':
+   'Búsqueda',
+ '<ul><li>Click the magnifier in the header or press <b>Ctrl+F</b>. The list keeps only what contains every word you type, in the title, the text or the categories. Upper and lower case and accents do not matter.</li><li>The button with the tag next to the field lists the categories of the shown list. With several chosen, an entry needs all of them. If categories are shown under the entries (Display), a click on one searches for it too.</li><li>The journal is searched as a whole, also beyond the days set under Content.</li><li><b>Esc</b> empties the field, a second Esc closes the search.</li></ul>':
+   '<ul><li>Haz clic en la lupa de la cabecera o pulsa <b>Ctrl+F</b>. La lista conserva solo lo que contiene todas las palabras que escribes, en el título, el texto o las categorías. Las mayúsculas, minúsculas y los acentos no importan.</li><li>El botón con la etiqueta junto al campo muestra las categorías de la lista visible. Si eliges varias, una entrada necesita tenerlas todas. Si las categorías se muestran bajo las entradas (Visualización), un clic en una también la busca.</li><li>El diario se busca entero, también más allá de los días ajustados en Contenido.</li><li><b>Esc</b> vacía el campo; un segundo Esc cierra la búsqueda.</li></ul>',
 }

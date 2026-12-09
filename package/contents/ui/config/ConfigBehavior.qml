@@ -153,6 +153,7 @@ KCM.SimpleKCM {
     property var cfg_showPriority
     property var cfg_showDescription
     property var cfg_showCategories
+    property var cfg_showSearch
     property var cfg_statusDisplay
     property var cfg_relativeDates
     property var cfg_dateFormat
@@ -203,6 +204,7 @@ KCM.SimpleKCM {
     property var cfg_showPriorityDefault
     property var cfg_showDescriptionDefault
     property var cfg_showCategoriesDefault
+    property var cfg_showSearchDefault
     property var cfg_statusDisplayDefault
     property var cfg_relativeDatesDefault
     property var cfg_dateFormatDefault
@@ -267,6 +269,7 @@ KCM.SimpleKCM {
         cfg_showPriority = Plasmoid.configuration.showPriority
         cfg_showDescription = Plasmoid.configuration.showDescription
         cfg_showCategories = Plasmoid.configuration.showCategories
+        cfg_showSearch = Plasmoid.configuration.showSearch
         cfg_statusDisplay = Plasmoid.configuration.statusDisplay
         cfg_relativeDates = Plasmoid.configuration.relativeDates
         cfg_dateFormat = Plasmoid.configuration.dateFormat

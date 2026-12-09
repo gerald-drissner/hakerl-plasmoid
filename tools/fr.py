@@ -314,4 +314,30 @@ FR = {
  'Size': 'Taille',
  '<ul><li><b>On the desktop:</b> in edit mode, drag the edge of the widget. When it gets narrow, the tabs show only their symbols and the buttons for new entries move below the field. Narrower still, the widget turns into its symbol, and a click opens the list.</li><li><b>In the panel:</b> drag the edge of the popup. Plasma remembers the size.</li></ul>':
    '<ul><li><b>Sur le bureau\xa0:</b> en mode édition, faites glisser le bord du widget. Quand il devient étroit, les onglets n’affichent plus que leurs icônes et les boutons pour les nouvelles entrées passent sous le champ. Plus étroit encore, le widget devient son icône, et un clic ouvre la liste.</li><li><b>Dans le panneau\xa0:</b> faites glisser le bord de la fenêtre. Plasma retient la taille.</li></ul>',
+ 'Show everything with “%1”':
+   'Tout afficher avec «\xa0%1\xa0»',
+ 'Nothing found':
+   'Rien trouvé',
+ 'Try other words or fewer categories.':
+   'Essayez d’autres mots ou moins de catégories.',
+ 'search hits, e.g. 12 of 340\x04%1 of %2':
+   '%1 sur %2',
+ 'Close search':
+   'Fermer la recherche',
+ 'Search (Ctrl+F)':
+   'Rechercher (Ctrl+F)',
+ 'Search':
+   'Rechercher',
+ 'No categories in this list':
+   'Cette liste n’a pas de catégories',
+ 'Remove “%1” from the search':
+   'Retirer «\xa0%1\xa0» de la recherche',
+ 'category name and how many entries have it\x04%1 (%2)':
+   '%1 (%2)',
+ 'Search button (Ctrl+F)':
+   'Bouton de recherche (Ctrl+F)',
+ 'help section title\x04Search':
+   'Recherche',
+ '<ul><li>Click the magnifier in the header or press <b>Ctrl+F</b>. The list keeps only what contains every word you type, in the title, the text or the categories. Upper and lower case and accents do not matter.</li><li>The button with the tag next to the field lists the categories of the shown list. With several chosen, an entry needs all of them. If categories are shown under the entries (Display), a click on one searches for it too.</li><li>The journal is searched as a whole, also beyond the days set under Content.</li><li><b>Esc</b> empties the field, a second Esc closes the search.</li></ul>':
+   '<ul><li>Cliquez sur la loupe dans l’en-tête ou appuyez sur <b>Ctrl+F</b>. La liste ne garde que ce qui contient chacun des mots tapés, dans le titre, le texte ou les catégories. Majuscules, minuscules et accents ne comptent pas.</li><li>Le bouton avec l’étiquette à côté du champ affiche les catégories de la liste visible. Si vous en choisissez plusieurs, une entrée doit les avoir toutes. Si les catégories sont affichées sous les entrées (Affichage), un clic sur l’une d’elles la recherche aussi.</li><li>Le journal est parcouru en entier, même au-delà des jours réglés sous Contenu.</li><li><b>Échap</b> vide le champ, un second Échap ferme la recherche.</li></ul>',
 }

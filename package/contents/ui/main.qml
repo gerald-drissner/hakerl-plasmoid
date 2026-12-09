@@ -102,6 +102,182 @@ PlasmoidItem {
     property alias notesModel: noteModel
     property alias journalEntriesModel: journalModel
 
+    // -------------------------------------------------------------- search
+    // The three models show what the search lets through; all rows of the
+    // last sync stay in allTasks, allNotes and allJournal. Tooltip and
+    // notifications read those, so an open search never hides a due task.
+    // Every word has to appear in title, text or categories, case and
+    // accents do not matter; every chosen category has to be set. The
+    // journal is searched as a whole, not only the last journalDays days.
+    property var allTasks: []
+    property var allNotes: []
+    property var allJournal: []
+    property bool searchOpen: false
+    property string searchText: ""
+    property var searchCategories: []
+    readonly property var searchWords: fold(searchText).split(/\s+/).filter(w => w !== "")
+    readonly property bool searching: searchOpen && (searchWords.length > 0 || searchCategories.length > 0)
+    // rows per task group and hits per area, while searching
+    property var shownGroups: ({})
+    property var matchCounts: ({ tasks: 0, notes: 0, journal: 0 })
+    // folded text and categories per href, built once per sync
+    property var searchIndex: ({})
+
+    onSearchWordsChanged: filterTimer.restart()
+    onSearchCategoriesChanged: applyFilter()
+    onSearchOpenChanged: {
+        if (!searchOpen) {
+            searchText = ""
+            searchCategories = []
+        }
+        applyFilter()
+    }
+
+    Timer {
+        id: filterTimer
+        interval: 150
+        onTriggered: root.applyFilter()
+    }
+
+    function fold(text) {
+        return String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    }
+
+    function categoryList(text) {
+        const seen = []
+        const out = []
+        for (const part of String(text || "").split(",")) {
+            const name = part.trim()
+            if (name !== "" && seen.indexOf(fold(name)) < 0) {
+                seen.push(fold(name))
+                out.push(name)
+            }
+        }
+        return out
+    }
+
+    function indexRows(rows) {
+        for (const r of rows) {
+            searchIndex[r.href] = {
+                text: fold(r.summary + "\n" + r.description + "\n" + r.categories),
+                cats: categoryList(r.categories).map(c => fold(c))
+            }
+        }
+    }
+
+    function matchesSearch(row) {
+        const idx = searchIndex[row.href]
+        if (!idx) {
+            return false
+        }
+        const cats = searchCategories.map(c => fold(c))
+        return cats.every(c => idx.cats.indexOf(c) >= 0) && searchWords.every(w => idx.text.indexOf(w) >= 0)
+    }
+
+    function applyFilter() {
+        filterTimer.stop()
+        if (!searching) {
+            fillModel(taskModel, allTasks)
+            fillModel(noteModel, allNotes)
+            fillModel(journalModel, allJournal.filter(e => e.recent))
+            shownGroups = {}
+            matchCounts = { tasks: 0, notes: 0, journal: 0 }
+            return
+        }
+        // Tasks: the hits, plus their parent tasks in faint, so a subtask keeps its place.
+        const byUid = {}
+        for (const t of allTasks) {
+            if (t.uid) {
+                byUid[t.uid] = t
+            }
+        }
+        const hits = {}
+        const keep = {}
+        let taskHits = 0
+        for (const t of allTasks) {
+            const hit = matchesSearch(t)
+            if (!hit && t.href !== editingHref) {
+                continue
+            }
+            taskHits += hit ? 1 : 0
+            hits[t.href] = true
+            keep[t.href] = true
+            let parent = t.parentUid ? byUid[t.parentUid] : null
+            for (let guard = 0; parent && !keep[parent.href] && guard < 50; ++guard) {
+                keep[parent.href] = true
+                parent = parent.parentUid ? byUid[parent.parentUid] : null
+            }
+        }
+        const groups = {}
+        const rows = []
+        for (const t of allTasks) {
+            if (keep[t.href]) {
+                rows.push(Object.assign({}, t, { onlyContext: !hits[t.href] }))
+                groups[t.group] = (groups[t.group] || 0) + 1
+            }
+        }
+        // The entry being edited stays, whatever is typed into the search.
+        const notes = allNotes.filter(e => matchesSearch(e) || e.href === editingHref)
+        const journal = allJournal.filter(e => matchesSearch(e) || e.href === editingHref)
+        fillModel(taskModel, rows)
+        fillModel(noteModel, notes)
+        fillModel(journalModel, journal)
+        shownGroups = groups
+        matchCounts = {
+            tasks: taskHits,
+            notes: notes.filter(e => e.href !== editingHref || matchesSearch(e)).length,
+            journal: journal.filter(e => e.href !== editingHref || matchesSearch(e)).length
+        }
+    }
+
+    function openSearch() {
+        searchOpen = true
+    }
+
+    function closeSearch() {
+        searchOpen = false
+    }
+
+    function addSearchCategory(name) {
+        searchOpen = true
+        if (!searchCategories.some(c => fold(c) === fold(name))) {
+            searchCategories = searchCategories.concat([name])
+        }
+    }
+
+    function removeSearchCategory(name) {
+        searchCategories = searchCategories.filter(c => fold(c) !== fold(name))
+    }
+
+    function toggleSearchCategory(name) {
+        if (searchCategories.some(c => fold(c) === fold(name))) {
+            removeSearchCategory(name)
+        } else {
+            addSearchCategory(name)
+        }
+    }
+
+    // All rows of one area, for totals and the category menu.
+    function allRowsOf(view) {
+        return view === "notes" ? allNotes : view === "journal" ? allJournal : allTasks
+    }
+
+    // [{ name, count }] of the categories used in one area, by name.
+    function categoriesOf(view) {
+        const found = {}
+        for (const r of allRowsOf(view)) {
+            for (const name of categoryList(r.categories)) {
+                const key = fold(name)
+                if (!found[key]) {
+                    found[key] = { name: name, count: 0 }
+                }
+                found[key].count += 1
+            }
+        }
+        return Object.keys(found).map(k => found[k])
+            .sort((a, b) => a.name.localeCompare(b.name))
+    }
+
     function showView(view) {
         if (views.indexOf(view) >= 0 && String(cfg.lastView) !== view) {
             cfg.lastView = view
@@ -196,6 +372,8 @@ PlasmoidItem {
             journal: journalOn,
             journalLists: selectedJournalLists,
             journalDays: cfg.journalDays,
+            // older journal entries come along for the search, marked recent: false
+            journalAll: journalOn,
             notesSort: String(cfg.notesSort)
         })
     }
@@ -215,6 +393,10 @@ PlasmoidItem {
             return
         }
         if (!configured) {
+            allTasks = []
+            allNotes = []
+            allJournal = []
+            searchIndex = {}
             taskModel.clear()
             noteModel.clear()
             journalModel.clear()
@@ -290,6 +472,7 @@ PlasmoidItem {
                 listName: e.listName || "",
                 listColor: e.listColor || "",
                 recurring: !!e.recurring,
+                recent: e.recent !== false,
                 busy: false
             }))
     }
@@ -321,13 +504,19 @@ PlasmoidItem {
                 categories: (t.categories || []).join(", "),
                 recurring: !!t.recurring,
                 parentUid: t.parent || "",
+                onlyContext: false,
                 busy: false
             }))
-        fillModel(taskModel, items)
         const notes = entryItems(res.notes || [])
         const journal = entryItems(res.journal || [])
-        fillModel(noteModel, notes)
-        fillModel(journalModel, journal)
+        searchIndex = {}
+        indexRows(items)
+        indexRows(notes)
+        indexRows(journal)
+        allTasks = items
+        allNotes = notes
+        allJournal = journal
+        applyFilter()
         const hrefs = items.concat(notes, journal).map(it => it.href)
         if (expandedHref && hrefs.indexOf(expandedHref) < 0) {
             expandedHref = ""
@@ -341,6 +530,20 @@ PlasmoidItem {
         counts = res.counts || { open: 0, overdue: 0, today: 0, done: 0, notes: 0, journal: 0 }
     }
 
+    // Changes a task row before the server answers, in the model and in allTasks.
+    function patchTask(href, props) {
+        const t = allTasks.find(x => x.href === href)
+        if (t) {
+            Object.assign(t, props)
+        }
+        const i = indexOfHref(href)
+        if (i >= 0) {
+            for (const key in props) {
+                taskModel.setProperty(i, key, props[key])
+            }
+        }
+    }
+
     function indexOfHref(href) {
         for (let i = 0; i < taskModel.count; ++i) {
             if (taskModel.get(i).href === href) {
@@ -352,10 +555,7 @@ PlasmoidItem {
 
     function finishOp(res, href) {
         pendingOps = Math.max(0, pendingOps - 1)
-        const i = indexOfHref(href)
-        if (i >= 0) {
-            taskModel.setProperty(i, "busy", false)
-        }
+        patchTask(href, { busy: false })
         if (!res.ok) {
             actionError = errorText(res.error, res.message)
             reload()
@@ -366,16 +566,12 @@ PlasmoidItem {
     }
 
     function setDone(href, done) {
-        const i = indexOfHref(href)
-        if (i < 0) {
+        if (indexOfHref(href) < 0) {
             return
         }
-        taskModel.setProperty(i, "done", done)
-        taskModel.setProperty(i, "busy", true)
+        patchTask(href, done ? { done: true, busy: true }
+                             : { done: false, busy: true, status: String(cfg.newTaskStatus) })
         pendingOps += 1
-        if (!done) {
-            taskModel.setProperty(i, "status", String(cfg.newTaskStatus))
-        }
         backendItem.run("complete", Object.assign(commonArgs(), {
             href: href,
             done: done,
@@ -418,10 +614,7 @@ PlasmoidItem {
     }
 
     function updateTask(href, fields) {
-        const i = indexOfHref(href)
-        if (i >= 0) {
-            taskModel.setProperty(i, "busy", true)
-        }
+        patchTask(href, { busy: true })
         pendingOps += 1
         backendItem.run("update", Object.assign(commonArgs(), { href: href, set: fields }), function (res) {
             if (finishOp(res, href)) {
@@ -431,13 +624,11 @@ PlasmoidItem {
     }
 
     function deleteTask(href, etag) {
-        const i = indexOfHref(href)
-        if (i >= 0) {
-            taskModel.setProperty(i, "busy", true)
-        }
+        patchTask(href, { busy: true })
         pendingOps += 1
         backendItem.run("delete", Object.assign(commonArgs(), { href: href, etag: etag }), function (res) {
             if (finishOp(res, href)) {
+                allTasks = allTasks.filter(t => t.href !== href)
                 const j = indexOfHref(href)
                 if (j >= 0) {
                     taskModel.remove(j)
@@ -520,6 +711,8 @@ PlasmoidItem {
                 actionError = errorText(res.error, res.message)
             } else {
                 actionError = ""
+                allNotes = allNotes.filter(e => e.href !== href)
+                allJournal = allJournal.filter(e => e.href !== href)
                 const found = findEntry(href)
                 if (found) {
                     found.model.remove(found.index)
@@ -703,11 +896,7 @@ PlasmoidItem {
     }
 
     function setStatus(href, status) {
-        const i = indexOfHref(href)
-        if (i >= 0) {
-            taskModel.setProperty(i, "status", status)
-            taskModel.setProperty(i, "done", status === "COMPLETED" || status === "CANCELLED")
-        }
+        patchTask(href, { status: status, done: status === "COMPLETED" || status === "CANCELLED" })
         updateTask(href, { status: status })
     }
 
@@ -806,8 +995,8 @@ PlasmoidItem {
         lines.push(i18np("%1 open task", "%1 open tasks", counts.open))
         if (cfg.tooltipList) {
             let shown = 0
-            for (let i = 0; i < taskModel.count && shown < 5; ++i) {
-                const t = taskModel.get(i)
+            for (let i = 0; i < allTasks.length && shown < 5; ++i) {
+                const t = allTasks[i]
                 if (!t.done && (t.section === "overdue" || t.section === "today")) {
                     lines.push("• " + t.summary)
                     shown++
@@ -860,8 +1049,11 @@ PlasmoidItem {
     Connections {
         target: Plasmoid.configuration
         function onValueChanged(key, value) {
+            if (key === "showSearch" && !value) {
+                root.searchOpen = false
+            }
             if (["lastSummaryDate", "notifiedKeys", "newTaskStatus", "newTaskDue",
-                 "backgroundStyle", "backgroundOpacity", "lastView"].indexOf(key) < 0) {
+                 "backgroundStyle", "backgroundOpacity", "lastView", "showSearch"].indexOf(key) < 0) {
                 configTimer.restart()
             }
         }
@@ -910,8 +1102,8 @@ PlasmoidItem {
             const nowTs = Math.floor(now.getTime() / 1000)
             let keys = root.cfg.notifiedKeys ? Array.from(root.cfg.notifiedKeys) : []
             let changed = false
-            for (let i = 0; i < taskModel.count; ++i) {
-                const t = taskModel.get(i)
+            for (let i = 0; i < allTasks.length; ++i) {
+                const t = allTasks[i]
                 if (t.done || !t.hasDue || t.dueAllDay || !t.dueTime) {
                     continue
                 }

@@ -86,6 +86,8 @@ Item {
         y: row.vpad
         width: row.width - Kirigami.Units.smallSpacing * 2
         spacing: 0
+        // While searching, a parent task that does not match itself is shown faint.
+        opacity: row.model.onlyContext && !row.expanded ? 0.55 : 1
 
         RowLayout {
             Layout.fillWidth: true
@@ -186,13 +188,35 @@ Item {
                         }
                     }
 
-                    PlasmaComponents3.Label {
+                    // Each category on its own; a click searches for it.
+                    Row {
                         id: catLabel
                         visible: root.cfg.showCategories && row.model.categories !== ""
-                        text: row.model.categories
-                        color: Kirigami.Theme.disabledTextColor
-                        font.pointSize: Kirigami.Theme.smallFont.pointSize * row.fontFactor
-                        font.italic: true
+                        Repeater {
+                            id: catRepeater
+                            model: root.categoryList(row.model.categories)
+                            PlasmaComponents3.Label {
+                                id: catName
+                                required property string modelData
+                                required property int index
+                                text: modelData + (index < catRepeater.count - 1 ? ", " : "")
+                                color: catMouse.containsMouse && root.cfg.showSearch ? Kirigami.Theme.linkColor
+                                                                                     : Kirigami.Theme.disabledTextColor
+                                font.pointSize: Kirigami.Theme.smallFont.pointSize * row.fontFactor
+                                font.italic: true
+                                MouseArea {
+                                    id: catMouse
+                                    anchors.fill: parent
+                                    enabled: root.cfg.showSearch
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: root.addSearchCategory(catName.modelData)
+                                }
+                                QQC2.ToolTip.text: i18n("Show everything with “%1”", catName.modelData)
+                                QQC2.ToolTip.visible: catMouse.containsMouse
+                                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                            }
+                        }
                     }
                 }
 
