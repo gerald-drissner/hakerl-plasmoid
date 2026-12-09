@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 – 2026-12-09
+
+- On first start the “Settings…” button under “Not set up yet” was cut off. The message now sits above the list instead of inside it, and the popup and the desktop widget grow until it fits.
+
 ## 1.0.0 – 2026-12-08
 
 First release.

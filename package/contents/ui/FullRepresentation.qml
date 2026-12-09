@@ -13,17 +13,23 @@ import org.kde.kirigami as Kirigami
 PlasmaExtras.Representation {
     id: full
 
-    Layout.minimumWidth: Kirigami.Units.gridUnit * 14
-    Layout.minimumHeight: Kirigami.Units.gridUnit * 12
     // In the panel popup the height follows the content, on the desktop the
     // user decides by resizing the widget.
     readonly property bool inPopup: Plasmoid.formFactor === PlasmaCore.Types.Horizontal
                                     || Plasmoid.formFactor === PlasmaCore.Types.Vertical
+    // Height the empty-state message needs (icon, heading, text, button) plus header and margins,
+    // so its button is never cut off, neither in the popup nor on a small desktop widget.
+    readonly property real placeholderHeight: placeholder.visible
+        ? placeholder.implicitHeight + (full.header && full.header.visible ? full.header.implicitHeight : 0)
+          + Kirigami.Units.gridUnit * 3
+        : 0
+    Layout.minimumWidth: Kirigami.Units.gridUnit * 14
+    Layout.minimumHeight: Math.ceil(Math.max(Kirigami.Units.gridUnit * 12, placeholderHeight))
     Layout.preferredWidth: Kirigami.Units.gridUnit * 22
     Layout.preferredHeight: inPopup
-        ? Math.round(Math.max(Kirigami.Units.gridUnit * 14,
+        ? Math.round(Math.max(Kirigami.Units.gridUnit * 14, placeholderHeight,
                               Math.min(Kirigami.Units.gridUnit * 32, list.contentHeight + Kirigami.Units.gridUnit * 8)))
-        : Kirigami.Units.gridUnit * 28
+        : Math.max(Kirigami.Units.gridUnit * 28, placeholderHeight)
 
     collapseMarginsHint: true
     focus: true
@@ -130,78 +136,87 @@ PlasmaExtras.Representation {
             visible: root.configured && root.cfg.showAddField && root.loadedOnce
         }
 
-        PlasmaComponents3.ScrollView {
-            id: scroll
+        Item {
+            id: listArea
             Layout.fillWidth: true
             Layout.fillHeight: true
-            QQC2.ScrollBar.horizontal.policy: QQC2.ScrollBar.AlwaysOff
-            contentWidth: availableWidth
+            Layout.minimumHeight: placeholder.visible ? placeholder.implicitHeight + Kirigami.Units.largeSpacing * 2 : 0
 
-            ListView {
-                id: list
-                model: root.tasksModel
-                clip: true
-                spacing: root.cfg.compactRows ? 0 : 1
-                reuseItems: false
-                boundsBehavior: Flickable.StopAtBounds
-                keyNavigationEnabled: true
+            PlasmaComponents3.ScrollView {
+                id: scroll
+                anchors.fill: parent
+                QQC2.ScrollBar.horizontal.policy: QQC2.ScrollBar.AlwaysOff
+                contentWidth: availableWidth
 
-                delegate: TaskDelegate {}
+                ListView {
+                    id: list
+                    model: root.tasksModel
+                    clip: true
+                    spacing: root.cfg.compactRows ? 0 : 1
+                    reuseItems: false
+                    boundsBehavior: Flickable.StopAtBounds
+                    keyNavigationEnabled: true
 
-                section.property: "group"
-                section.criteria: ViewSection.FullString
-                section.delegate: Item {
-                    id: sec
-                    required property string section
-                    width: ListView.view ? ListView.view.width : 0
-                    height: sec.section !== "" ? sectionLabel.implicitHeight + Kirigami.Units.smallSpacing * 2 : 0
-                    visible: sec.section !== ""
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.leftMargin: Kirigami.Units.smallSpacing
-                        anchors.rightMargin: Kirigami.Units.smallSpacing
-                        PlasmaComponents3.Label {
-                            id: sectionLabel
-                            text: root.sectionLabel(sec.section)
-                            font.weight: Font.DemiBold
-                            font.pointSize: Kirigami.Theme.smallFont.pointSize * 1.05
-                            font.letterSpacing: 0.4
-                            color: Kirigami.Theme.textColor
-                            opacity: sec.section === "done" ? 0.5 : 0.75
-                        }
-                        PlasmaComponents3.Label {
-                            readonly property int n: root.counts.groups ? (root.counts.groups[sec.section] || 0) : 0
-                            visible: n > 0
-                            text: String(n)
-                            font.pointSize: Kirigami.Theme.smallFont.pointSize
-                            color: Kirigami.Theme.disabledTextColor
-                        }
-                        Kirigami.Separator {
-                            Layout.fillWidth: true
-                            Layout.alignment: Qt.AlignVCenter
-                            opacity: 0.35
+                    delegate: TaskDelegate {}
+
+                    section.property: "group"
+                    section.criteria: ViewSection.FullString
+                    section.delegate: Item {
+                        id: sec
+                        required property string section
+                        width: ListView.view ? ListView.view.width : 0
+                        height: sec.section !== "" ? sectionLabel.implicitHeight + Kirigami.Units.smallSpacing * 2 : 0
+                        visible: sec.section !== ""
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: Kirigami.Units.smallSpacing
+                            anchors.rightMargin: Kirigami.Units.smallSpacing
+                            PlasmaComponents3.Label {
+                                id: sectionLabel
+                                text: root.sectionLabel(sec.section)
+                                font.weight: Font.DemiBold
+                                font.pointSize: Kirigami.Theme.smallFont.pointSize * 1.05
+                                font.letterSpacing: 0.4
+                                color: Kirigami.Theme.textColor
+                                opacity: sec.section === "done" ? 0.5 : 0.75
+                            }
+                            PlasmaComponents3.Label {
+                                readonly property int n: root.counts.groups ? (root.counts.groups[sec.section] || 0) : 0
+                                visible: n > 0
+                                text: String(n)
+                                font.pointSize: Kirigami.Theme.smallFont.pointSize
+                                color: Kirigami.Theme.disabledTextColor
+                            }
+                            Kirigami.Separator {
+                                Layout.fillWidth: true
+                                Layout.alignment: Qt.AlignVCenter
+                                opacity: 0.35
+                            }
                         }
                     }
                 }
+            }
 
-                PlasmaExtras.PlaceholderMessage {
-                    anchors.centerIn: parent
-                    width: parent.width - Kirigami.Units.gridUnit * 4
-                    visible: list.count === 0 && (!root.configured || root.loadedOnce)
-                    iconName: root.configured ? "checkmark" : "view-calendar-tasks"
-                    text: root.configured ? i18n("Nothing to do") : i18n("Not set up yet")
-                    explanation: root.configured
-                                 ? (root.cfg.showAddField ? i18n("Type a new task into the field above.") : "")
-                                 : i18n("Enter your CalDAV server and user name in the settings.")
-                    helpfulAction: root.configured ? null : configureAction
-                }
+            // Outside the list on purpose: inside the ListView it was centred on the list's content and
+            // clipped with it, which cut off the settings button on first start.
+            PlasmaExtras.PlaceholderMessage {
+                id: placeholder
+                anchors.centerIn: parent
+                width: Math.min(parent.width - Kirigami.Units.gridUnit * 2, Kirigami.Units.gridUnit * 20)
+                visible: list.count === 0 && (!root.configured || root.loadedOnce)
+                iconName: root.configured ? "checkmark" : "view-calendar-tasks"
+                text: root.configured ? i18n("Nothing to do") : i18n("Not set up yet")
+                explanation: root.configured
+                             ? (root.cfg.showAddField ? i18n("Type a new task into the field above.") : "")
+                             : i18n("Enter your CalDAV server and user name in the settings.")
+                helpfulAction: root.configured ? null : configureAction
+            }
 
-                Kirigami.Action {
-                    id: configureAction
-                    text: i18n("Settings…")
-                    icon.name: "configure"
-                    onTriggered: full.openSettings()
-                }
+            Kirigami.Action {
+                id: configureAction
+                text: i18n("Settings…")
+                icon.name: "configure"
+                onTriggered: full.openSettings()
             }
         }
 

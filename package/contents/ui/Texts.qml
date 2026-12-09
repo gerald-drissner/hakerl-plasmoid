@@ -7,7 +7,7 @@ import QtQuick
 
 QtObject {
     readonly property string appName: "Hakerl"
-    readonly property string version: "1.0.0"
+    readonly property string version: "1.0.1"
     readonly property string website: "https://drissner.media"
     readonly property string projectUrl: "https://github.com/gerald-drissner/hakerl-plasmoid"
 

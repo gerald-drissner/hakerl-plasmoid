@@ -16,7 +16,7 @@
         "License": "GPL-3.0-or-later",
         "Name": "Hakerl",
         "Name[de]": "Hakerl",
-        "Version": "1.0.0",
+        "Version": "1.0.1",
         "Website": "https://github.com/gerald-drissner/hakerl-plasmoid",
         "BugReportUrl": "https://github.com/gerald-drissner/hakerl-plasmoid/issues"
     },

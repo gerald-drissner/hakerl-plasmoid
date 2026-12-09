@@ -137,89 +137,89 @@ msgstr "Abbrechen"
 msgid "OK"
 msgstr "OK"
 
-#: contents/ui/FullRepresentation.qml:43
+#: contents/ui/FullRepresentation.qml:49
 #: contents/ui/config/ConfigDisplay.qml:48 contents/ui/main.qml:63
 msgid "Tasks"
 msgstr "Aufgaben"
 
-#: contents/ui/FullRepresentation.qml:50
+#: contents/ui/FullRepresentation.qml:56
 msgid "%1 open · %2 overdue"
 msgstr "%1 offen · %2 überfällig"
 
-#: contents/ui/FullRepresentation.qml:51
+#: contents/ui/FullRepresentation.qml:57
 msgid "%1 open"
 msgid_plural "%1 open"
 msgstr[0] "%1 offen"
 msgstr[1] "%1 offen"
 
-#: contents/ui/FullRepresentation.qml:59 contents/ui/FullRepresentation.qml:62
+#: contents/ui/FullRepresentation.qml:65 contents/ui/FullRepresentation.qml:68
 #: contents/ui/main.qml:75
 msgid "Refresh"
 msgstr "Aktualisieren"
 
-#: contents/ui/FullRepresentation.qml:73 contents/ui/FullRepresentation.qml:76
-#: contents/ui/FullRepresentation.qml:94
+#: contents/ui/FullRepresentation.qml:79 contents/ui/FullRepresentation.qml:82
+#: contents/ui/FullRepresentation.qml:100
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: contents/ui/FullRepresentation.qml:89
-#: contents/ui/FullRepresentation.qml:257
+#: contents/ui/FullRepresentation.qml:95
+#: contents/ui/FullRepresentation.qml:272
 msgid "Offline view. %1"
 msgstr "Offline-Ansicht. %1"
 
-#: contents/ui/FullRepresentation.qml:99
+#: contents/ui/FullRepresentation.qml:105
 msgid "Retry"
 msgstr "Erneut versuchen"
 
-#: contents/ui/FullRepresentation.qml:124
+#: contents/ui/FullRepresentation.qml:130
 msgid "One list could not be loaded."
 msgid_plural "%1 lists could not be loaded."
 msgstr[0] "Eine Liste konnte nicht geladen werden."
 msgstr[1] "%1 Listen konnten nicht geladen werden."
 
-#: contents/ui/FullRepresentation.qml:192
+#: contents/ui/FullRepresentation.qml:208
 msgid "Nothing to do"
 msgstr "Nichts zu tun"
 
-#: contents/ui/FullRepresentation.qml:192 contents/ui/main.qml:494
+#: contents/ui/FullRepresentation.qml:208 contents/ui/main.qml:494
 msgid "Not set up yet"
 msgstr "Noch nicht eingerichtet"
 
-#: contents/ui/FullRepresentation.qml:194
+#: contents/ui/FullRepresentation.qml:210
 msgid "Type a new task into the field above."
 msgstr "Neue Aufgaben trägst du oben ins Feld ein."
 
-#: contents/ui/FullRepresentation.qml:195
+#: contents/ui/FullRepresentation.qml:211
 msgid "Enter your CalDAV server and user name in the settings."
 msgstr "Trag in den Einstellungen deinen CalDAV-Server und Benutzernamen ein."
 
-#: contents/ui/FullRepresentation.qml:201
+#: contents/ui/FullRepresentation.qml:217
 msgid "Settings…"
 msgstr "Einstellungen …"
 
-#: contents/ui/FullRepresentation.qml:238
+#: contents/ui/FullRepresentation.qml:253
 msgid "Last synced %1 (offline)"
 msgstr "Zuletzt abgeglichen %1 (offline)"
 
-#: contents/ui/FullRepresentation.qml:238
+#: contents/ui/FullRepresentation.qml:253
 msgid "Synced %1"
 msgstr "Abgeglichen %1"
 
-#: contents/ui/FullRepresentation.qml:240
+#: contents/ui/FullRepresentation.qml:255
 msgid "saving…"
 msgstr "speichert …"
 
-#: contents/ui/FullRepresentation.qml:258
+#: contents/ui/FullRepresentation.qml:273
 msgid "Syncing…"
 msgstr "Wird abgeglichen …"
 
-#: contents/ui/FullRepresentation.qml:262
+#: contents/ui/FullRepresentation.qml:277
 msgid "Everything synced. Next sync in under a minute. Click to sync now."
 msgstr ""
 "Alles abgeglichen. Nächster Abgleich in weniger als einer Minute. Klick "
 "gleicht sofort ab."
 
-#: contents/ui/FullRepresentation.qml:263
+#: contents/ui/FullRepresentation.qml:278
 msgid "Everything synced. Next sync in about %1 minute. Click to sync now."
 msgid_plural ""
 "Everything synced. Next sync in about %1 minutes. Click to sync now."
