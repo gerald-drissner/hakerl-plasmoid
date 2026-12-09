@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.1 – 2026-12-09
+
+- Categories and due dates stay readable with any colour scheme. The labels still take their colours from the theme, but the text is now drawn lighter on dark backgrounds and darker on light ones, only as far as needed for clear contrast. Before, a strong accent colour (a deep red, say) was hard to read on its own tinted background in a dark theme, and a pale accent (yellow) almost vanished in a light one.
+- The tinted background of the labels is now one solid colour mixed from the theme background and the accent, so they look the same in the popup, on the desktop and over a wallpaper.
+- Category labels use a slightly heavier font weight.
+
 ## 1.4.0 – 2026-12-09
 
 - Categories are now shown under every task, note and journal entry by default, as small rounded labels in the highlight colour of the theme, like in Hakerl Web. Before, they were off by default and the setting sat under “Each task”, so many did not find it for notes.

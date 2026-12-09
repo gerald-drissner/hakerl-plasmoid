@@ -44,7 +44,7 @@ msgid "Due date"
 msgstr ""
 
 #: contents/ui/AddBar.qml:94 contents/ui/AddBar.qml:97
-#: contents/ui/TaskDelegate.qml:563 contents/ui/config/ConfigDisplay.qml:88
+#: contents/ui/TaskDelegate.qml:566 contents/ui/config/ConfigDisplay.qml:88
 msgid "Priority"
 msgstr ""
 
@@ -62,7 +62,7 @@ msgstr ""
 msgid "Add task"
 msgstr ""
 
-#: contents/ui/AddBar.qml:137 contents/ui/TaskDelegate.qml:524
+#: contents/ui/AddBar.qml:137 contents/ui/TaskDelegate.qml:527
 #: contents/ui/config/ConfigBehavior.qml:32
 #: contents/ui/config/ConfigDisplay.qml:257
 #: contents/ui/config/ConfigDisplay.qml:259 contents/ui/main.qml:732
@@ -70,17 +70,17 @@ msgstr ""
 msgid "Today"
 msgstr ""
 
-#: contents/ui/AddBar.qml:142 contents/ui/TaskDelegate.qml:528
+#: contents/ui/AddBar.qml:142 contents/ui/TaskDelegate.qml:531
 #: contents/ui/config/ConfigBehavior.qml:33 contents/ui/main.qml:738
 #: contents/ui/main.qml:822 contents/ui/main.qml:845
 msgid "Tomorrow"
 msgstr ""
 
-#: contents/ui/AddBar.qml:146 contents/ui/TaskDelegate.qml:532
+#: contents/ui/AddBar.qml:146 contents/ui/TaskDelegate.qml:535
 msgid "This weekend"
 msgstr ""
 
-#: contents/ui/AddBar.qml:150 contents/ui/TaskDelegate.qml:536
+#: contents/ui/AddBar.qml:150 contents/ui/TaskDelegate.qml:539
 msgid "Next week"
 msgstr ""
 
@@ -89,33 +89,33 @@ msgid "Pick a date…"
 msgstr ""
 
 #: contents/ui/AddBar.qml:160 contents/ui/DatePicker.qml:181
-#: contents/ui/EntryDelegate.qml:342 contents/ui/TaskDelegate.qml:407
-#: contents/ui/TaskDelegate.qml:414 contents/ui/TaskDelegate.qml:417
-#: contents/ui/TaskDelegate.qml:541 contents/ui/config/ConfigBehavior.qml:31
+#: contents/ui/EntryDelegate.qml:342 contents/ui/TaskDelegate.qml:410
+#: contents/ui/TaskDelegate.qml:417 contents/ui/TaskDelegate.qml:420
+#: contents/ui/TaskDelegate.qml:544 contents/ui/config/ConfigBehavior.qml:31
 #: contents/ui/main.qml:728
 msgid "No date"
 msgstr ""
 
-#: contents/ui/AddBar.qml:170 contents/ui/TaskDelegate.qml:444
-#: contents/ui/TaskDelegate.qml:565
+#: contents/ui/AddBar.qml:170 contents/ui/TaskDelegate.qml:447
+#: contents/ui/TaskDelegate.qml:568
 msgid "High"
 msgstr ""
 
-#: contents/ui/AddBar.qml:176 contents/ui/TaskDelegate.qml:444
-#: contents/ui/TaskDelegate.qml:569
+#: contents/ui/AddBar.qml:176 contents/ui/TaskDelegate.qml:447
+#: contents/ui/TaskDelegate.qml:572
 msgid "Medium"
 msgstr ""
 
-#: contents/ui/AddBar.qml:182 contents/ui/TaskDelegate.qml:444
-#: contents/ui/TaskDelegate.qml:573
+#: contents/ui/AddBar.qml:182 contents/ui/TaskDelegate.qml:447
+#: contents/ui/TaskDelegate.qml:576
 msgid "Low"
 msgstr ""
 
-#: contents/ui/AddBar.qml:188 contents/ui/TaskDelegate.qml:577
+#: contents/ui/AddBar.qml:188 contents/ui/TaskDelegate.qml:580
 msgid "None"
 msgstr ""
 
-#: contents/ui/CategoryChip.qml:72
+#: contents/ui/CategoryChip.qml:84
 msgid "Show everything with “%1”"
 msgstr ""
 
@@ -137,8 +137,8 @@ msgid "hh:mm"
 msgstr ""
 
 #: contents/ui/DatePicker.qml:195 contents/ui/EntryDelegate.qml:243
-#: contents/ui/EntryDelegate.qml:375 contents/ui/TaskDelegate.qml:312
-#: contents/ui/TaskDelegate.qml:460
+#: contents/ui/EntryDelegate.qml:375 contents/ui/TaskDelegate.qml:315
+#: contents/ui/TaskDelegate.qml:463
 msgid "Cancel"
 msgstr ""
 
@@ -156,12 +156,12 @@ msgctxt "journal status"
 msgid "Draft"
 msgstr ""
 
-#: contents/ui/EntryDelegate.qml:213 contents/ui/TaskDelegate.qml:259
+#: contents/ui/EntryDelegate.qml:213 contents/ui/TaskDelegate.qml:262
 msgid "Edit"
 msgstr ""
 
 #: contents/ui/EntryDelegate.qml:218 contents/ui/EntryDelegate.qml:254
-#: contents/ui/TaskDelegate.qml:273 contents/ui/TaskDelegate.qml:323
+#: contents/ui/TaskDelegate.qml:276 contents/ui/TaskDelegate.qml:326
 msgid "Delete"
 msgstr ""
 
@@ -194,15 +194,15 @@ msgstr ""
 msgid "separated by commas"
 msgstr ""
 
-#: contents/ui/EntryDelegate.qml:370 contents/ui/TaskDelegate.qml:455
+#: contents/ui/EntryDelegate.qml:370 contents/ui/TaskDelegate.qml:458
 msgid "Save"
 msgstr ""
 
-#: contents/ui/EntryDelegate.qml:417 contents/ui/TaskDelegate.qml:514
+#: contents/ui/EntryDelegate.qml:417 contents/ui/TaskDelegate.qml:517
 msgid "Edit…"
 msgstr ""
 
-#: contents/ui/EntryDelegate.qml:426 contents/ui/TaskDelegate.qml:589
+#: contents/ui/EntryDelegate.qml:426 contents/ui/TaskDelegate.qml:592
 msgid "Delete…"
 msgstr ""
 
@@ -396,63 +396,63 @@ msgctxt "category name and how many entries have it"
 msgid "%1 (%2)"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:121
+#: contents/ui/TaskDelegate.qml:124
 msgid "Mark as not done: %1"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:122
+#: contents/ui/TaskDelegate.qml:125
 msgid "Mark as done: %1"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:264
+#: contents/ui/TaskDelegate.qml:267
 msgid "Subtask"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:282
+#: contents/ui/TaskDelegate.qml:285
 msgid "New subtask…"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:301
+#: contents/ui/TaskDelegate.qml:304
 msgid "Delete this task for good?"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:387
+#: contents/ui/TaskDelegate.qml:390
 msgid "Description"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:398
+#: contents/ui/TaskDelegate.qml:401
 msgid "Due:"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:425 contents/ui/config/ConfigDisplay.qml:186
+#: contents/ui/TaskDelegate.qml:428 contents/ui/config/ConfigDisplay.qml:186
 msgid "Status:"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:438
+#: contents/ui/TaskDelegate.qml:441
 msgid "Priority:"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:444
+#: contents/ui/TaskDelegate.qml:447
 msgid "No priority"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:509
+#: contents/ui/TaskDelegate.qml:512
 msgid "Mark as not done"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:509
+#: contents/ui/TaskDelegate.qml:512
 msgid "Mark as done"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:522
+#: contents/ui/TaskDelegate.qml:525
 msgid "Due"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:548
+#: contents/ui/TaskDelegate.qml:551
 msgid "Status"
 msgstr ""
 
-#: contents/ui/TaskDelegate.qml:582
+#: contents/ui/TaskDelegate.qml:585
 msgid "Add subtask…"
 msgstr ""
 

@@ -6,12 +6,15 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.kirigami as Kirigami
+import "Colors.js" as Colors
 
 Item {
     id: row
 
     // Small rounded label. With a tone it gets a faint tinted background,
-    // without one it is plain grey text.
+    // without one it is plain grey text. The tint is laid over the theme
+    // background as one solid colour, and the text keeps the hue of the
+    // tone but is made lighter or darker until it reads well on it.
     component Chip: Rectangle {
         id: chip
         property alias text: chipLabel.text
@@ -20,16 +23,16 @@ Item {
         property bool tinted: toneKey !== ""
         property bool strong: false
         readonly property bool padded: tinted && root.tintAlpha > 0
+        readonly property color fill: Colors.mix(Kirigami.Theme.backgroundColor, tone, root.tintAlpha)
         implicitWidth: chipLabel.implicitWidth + (padded ? Kirigami.Units.smallSpacing * 2.5 : 0)
         implicitHeight: chipLabel.implicitHeight + (padded ? 2 : 0)
         radius: height / 2
-        color: tinted && root.tintAlpha > 0 ? Qt.alpha(tone, root.tintAlpha) : "transparent"
+        color: padded ? fill : "transparent"
         PlasmaComponents3.Label {
             id: chipLabel
             anchors.centerIn: parent
-            // a bit darker on light backgrounds for contrast
             color: !chip.tinted ? Kirigami.Theme.disabledTextColor
-                 : Kirigami.Theme.backgroundColor.hslLightness > 0.5 ? Qt.darker(chip.tone, 1.45) : chip.tone
+                 : Colors.readable(chip.tone, chip.padded ? chip.fill : Kirigami.Theme.backgroundColor)
             font.pointSize: Kirigami.Theme.smallFont.pointSize * row.fontFactor
             font.weight: chip.strong ? Font.DemiBold : Font.Normal
         }
