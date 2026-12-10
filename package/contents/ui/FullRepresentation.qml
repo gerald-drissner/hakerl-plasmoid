@@ -414,6 +414,22 @@ PlasmaExtras.Representation {
                 icon.name: "configure"
                 onTriggered: full.openSettings()
             }
+
+            // Sees every press but lets it through, so rows, buttons and scrolling work
+            // as before. A press on empty space or on a group heading closes the open row.
+            MouseArea {
+                id: taskPressWatch
+                anchors.fill: parent
+                z: 1
+                acceptedButtons: Qt.LeftButton
+                onPressed: mouse => {
+                    mouse.accepted = false
+                    if (root.besideRows(list, taskPressWatch, Qt.point(mouse.x, mouse.y),
+                                        scroll.QQC2.ScrollBar.vertical)) {
+                        root.pressedBeside(taskPressWatch)
+                    }
+                }
+            }
         }
 
         RowLayout {
@@ -481,6 +497,12 @@ PlasmaExtras.Representation {
         }
     }
 
+    // Esc closes the open row first. With no row open it goes on to Plasma,
+    // which closes the popup as before.
+    Keys.onEscapePressed: event => {
+        event.accepted = root.collapseRow()
+    }
+
     // Ctrl+F opens the search; works wherever the focus is inside the widget.
     Keys.onPressed: event => {
         if (event.matches(StandardKey.Find) && root.cfg.showSearch && root.configured) {
@@ -499,9 +521,10 @@ PlasmaExtras.Representation {
         }
         function onExpandedChanged() {
             if (!root.expanded) {
-                // A popup that opens again starts with the full list.
+                // A popup that opens again starts with the full list and no open row.
                 if (full.inPopup) {
                     root.closeSearch()
+                    root.collapseRow()
                 }
                 return
             }

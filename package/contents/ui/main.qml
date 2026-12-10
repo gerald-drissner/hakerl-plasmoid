@@ -419,6 +419,54 @@ PlasmoidItem {
         }
     }
 
+    // Closes the open row with its buttons or its delete question. Not while
+    // an entry is being edited: that ends only with Save or Cancel.
+    function collapseRow() {
+        if (expandedHref === "" || editingHref !== "") {
+            return false
+        }
+        expandedHref = ""
+        deleteHref = ""
+        return true
+    }
+
+    // Is this point of `area` beside the rows of the list: empty space, a group
+    // heading, the gap between two rows? Not over a row, not over the scroll bar.
+    function besideRows(view, area, pos, scrollBar) {
+        if (scrollBar && scrollBar.visible) {
+            const onBar = area.mapToItem(scrollBar, pos.x, pos.y)
+            if (onBar.x >= 0 && onBar.y >= 0 && onBar.x < scrollBar.width && onBar.y < scrollBar.height) {
+                return false
+            }
+        }
+        const inView = area.mapToItem(view, pos.x, pos.y)
+        if (inView.x < 0 || inView.y < 0 || inView.x >= view.width || inView.y >= view.height) {
+            return false
+        }
+        const inContent = area.mapToItem(view.contentItem, pos.x, pos.y)
+        return view.itemAt(inContent.x, inContent.y) === null
+    }
+
+    // A press beside the rows closes the open row. A subtask being typed into
+    // the open row keeps it open.
+    function pressedBeside(area) {
+        if (!typingInOpenRow(area.Window.activeFocusItem)) {
+            collapseRow()
+        }
+    }
+
+    function typingInOpenRow(item) {
+        if (!item || item.readOnly || typeof item.text !== "string" || item.text.trim() === "") {
+            return false
+        }
+        for (let p = item.parent; p; p = p.parent) {
+            if (p.confirmingDelete !== undefined) {
+                return p.expanded === true
+            }
+        }
+        return false
+    }
+
     function reload(force) {
         if (editingHref !== "" && !force) {
             // Do not throw away what the user is typing.

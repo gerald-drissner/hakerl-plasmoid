@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.1 – 2026-12-10
+
+- A click on empty space or on a group heading closes the open task again, with its buttons (Edit, Subtask, Delete) or its delete question. So does Esc; a second Esc closes the popup as before. The same works for notes and journal entries. Before, the row stayed open until you clicked on it once more.
+- Clicks on rows, buttons, the scroll bar and the mouse wheel work as before. An entry being edited stays open until Save or Cancel, and a subtask you are typing is kept.
+- A popup in the panel that opens again starts with no open row.
+
 ## 1.5.0 – 2026-12-09
 
 - Categories in colour: each category gets a fixed colour from its name, the same on every computer and after every sync (Settings → Display → Category colours → Each its own colour, the new default). Twelve muted hues; case and accents of the name do not matter.

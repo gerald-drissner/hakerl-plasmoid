@@ -94,7 +94,7 @@ KCM.SimpleKCM {
 
         Section {
             title: i18n("Tips")
-            body: i18n("<ul><li>Click a task to see the details and to edit it.</li><li>Right click a task: status, due date, priority, subtask, delete.</li><li>Middle click on the panel icon syncs at once.</li><li>The dot at the bottom: <b>green</b> everything is synced, the ring fills up until the next sync. <b>Orange</b> offline view, <b>red</b> error. Click it to sync now.</li><li>Recurring tasks move to their next date when you check them off.</li></ul>")
+            body: i18n("<ul><li>Click a task to see the details and to edit it. A click on empty space, a second click on the task or <b>Esc</b> closes it again.</li><li>Right click a task: status, due date, priority, subtask, delete.</li><li>Middle click on the panel icon syncs at once.</li><li>The dot at the bottom: <b>green</b> everything is synced, the ring fills up until the next sync. <b>Orange</b> offline view, <b>red</b> error. Click it to sync now.</li><li>Recurring tasks move to their next date when you check them off.</li></ul>")
         }
 
         Section {

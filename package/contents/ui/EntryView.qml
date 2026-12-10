@@ -155,6 +155,7 @@ ColumnLayout {
         Layout.minimumHeight: empty.visible ? empty.implicitHeight + Kirigami.Units.largeSpacing * 2 : 0
 
         PlasmaComponents3.ScrollView {
+            id: entryScroll
             anchors.fill: parent
             QQC2.ScrollBar.horizontal.policy: QQC2.ScrollBar.AlwaysOff
             contentWidth: availableWidth
@@ -220,6 +221,22 @@ ColumnLayout {
                 return root.cfg.showAddField ? (view.isJournal ? i18n("Write a new entry into the field above.")
                                                                : i18n("Write a new note into the field above."))
                                              : ""
+            }
+        }
+
+        // Sees every press but lets it through. A press on empty space or on a
+        // day heading closes the open entry.
+        MouseArea {
+            id: entryPressWatch
+            anchors.fill: parent
+            z: 1
+            acceptedButtons: Qt.LeftButton
+            onPressed: mouse => {
+                mouse.accepted = false
+                if (root.besideRows(entryList, entryPressWatch, Qt.point(mouse.x, mouse.y),
+                                    entryScroll.QQC2.ScrollBar.vertical)) {
+                    root.pressedBeside(entryPressWatch)
+                }
             }
         }
     }
